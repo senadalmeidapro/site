@@ -1,0 +1,4887 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#302849" />
+  <title>La collection · jeu par jeu</title>
+  <style>
+    /* 1. Tokens */
+    :root {
+      color-scheme: light;
+      --plum: #302849;
+      --violet: #6257d9;
+      --violet-ink: #4b41b8;
+      --lav: #eae6ff;
+      --bg: #f7f6fa;
+      --surface: #fff;
+      --ink: #211d32;
+      --muted: #6b6980;
+      --line: #e8e5ef;
+      --coral: #f27466;
+      --lime: #d8ef68;
+      --serif:
+        "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans:
+        "Segoe UI Variable Text", "Aptos", "Segoe UI", system-ui,
+        -apple-system, sans-serif;
+      --fs-xs: 0.78rem;
+      --fs-sm: 0.875rem;
+      --fs-md: 1rem;
+      --fs-lg: 1.25rem;
+      --fs-xl: 1.75rem;
+      --fs-2xl: clamp(2rem, 3.6vw, 3.1rem);
+      --fs-3xl: clamp(2.4rem, 5vw, 4rem);
+      --s1: 4px;
+      --s2: 8px;
+      --s3: 12px;
+      --s4: 16px;
+      --s5: 24px;
+      --s6: 32px;
+      --s7: 48px;
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 18px;
+      --shadow:
+        0 1px 2px rgba(48, 40, 73, 0.05), 0 10px 30px rgba(48, 40, 73, 0.06);
+      --shadow-cover: 0 14px 30px rgba(20, 14, 45, 0.35);
+      --page: 1440px;
+      --rail: 350px;
+      --read: 68ch;
+      --ease: 0.16s ease;
+      --h1: #2f2a55;
+      --h2: #6257d9;
+    }
+
+    /* 2. Reset & globals */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, #efecfa 0, var(--bg) 420px) no-repeat,
+        var(--bg);
+      color: var(--ink);
+      font: var(--fs-md)/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--violet-ink);
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--violet);
+      outline-offset: 2px;
+      border-radius: var(--r-sm);
+    }
+
+    body.welcome-open {
+      overflow: hidden;
+    }
+
+    .welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      padding: clamp(18px, 4vw, 56px);
+      color: #fff;
+      background:
+        radial-gradient(circle at 14% 16%, rgba(216, 239, 104, 0.2), transparent 34%),
+        radial-gradient(circle at 84% 10%, rgba(98, 87, 217, 0.55), transparent 40%),
+        radial-gradient(circle at 70% 90%, rgba(242, 116, 102, 0.18), transparent 34%),
+        linear-gradient(135deg, #211d32, #302849 52%, #4b41b8);
+    }
+
+    .welcome[hidden] {
+      display: none;
+    }
+
+    .welcome::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      position: relative;
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+      padding: clamp(28px, 5vw, 64px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 30px 90px rgba(12, 8, 30, 0.45);
+      backdrop-filter: blur(14px);
+    }
+
+    .welcome-kicker,
+    .welcome-side-kicker {
+      font-size: var(--fs-xs);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    .welcome h1 {
+      margin: var(--s4) 0 var(--s5);
+      font: 500 clamp(2.6rem, 6vw, 5rem)/1.02 var(--serif);
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+
+    .welcome-intro {
+      max-width: 58ch;
+      color: #ded9f5;
+      font-size: var(--fs-lg);
+    }
+
+    .welcome-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s5);
+      margin: var(--s6) 0;
+    }
+
+    .welcome-stats div {
+      display: grid;
+      gap: 2px;
+    }
+
+    .welcome-stats b {
+      font: 500 2rem/1 var(--serif);
+      color: var(--lime);
+    }
+
+    .welcome-stats span {
+      font-size: var(--fs-xs);
+      color: #cfc9f5;
+    }
+
+    .welcome-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s4);
+    }
+
+    .welcome-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s3);
+      min-height: 54px;
+      padding: 12px 26px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #2a3300;
+      font-weight: 750;
+      font-size: var(--fs-md);
+      box-shadow: 0 14px 30px rgba(216, 239, 104, 0.22);
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .welcome-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(216, 239, 104, 0.32);
+    }
+
+    .welcome-side {
+      display: grid;
+      gap: var(--s4);
+      padding: var(--s5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--r-lg);
+      background: rgba(19, 14, 42, 0.34);
+    }
+
+    .welcome-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s2);
+    }
+
+    .welcome-chip {
+      padding: 7px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: var(--fs-xs);
+      cursor: pointer;
+      transition: background var(--ease), border-color var(--ease);
+    }
+
+    .welcome-chip:hover {
+      background: rgba(216, 239, 104, 0.18);
+      border-color: rgba(216, 239, 104, 0.5);
+    }
+
+    .welcome-covers {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--s2);
+      margin-top: var(--s2);
+    }
+
+    .welcome-cover {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2/3;
+      border-radius: var(--r-sm);
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      font: 700 0.8rem var(--sans);
+      box-shadow: 0 10px 24px rgba(10, 6, 28, 0.35);
+    }
+
+    .welcome-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .welcome-note {
+      font-size: var(--fs-xs);
+      color: #cfc9f5;
+    }
+
+    @media (max-width: 900px) {
+      .welcome-card {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome h1 {
+        max-width: none;
+      }
+
+      .welcome-side {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .welcome-stats {
+        gap: var(--s4);
+      }
+
+      .welcome-covers {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media print {
+      .welcome {
+        display: none !important;
+      }
+    }
+
+    .app {
+      max-width: var(--page);
+      margin: auto;
+      padding: var(--s4) clamp(14px, 3.5vw, 48px) var(--s6);
+    }
+
+    /* 3. Typography */
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+    }
+
+    /* 4. Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(290px, var(--rail)) minmax(0, 1fr);
+      gap: var(--s5);
+      margin-top: var(--s5);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow);
+    }
+
+    /* 5. Common components */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s4);
+      padding: var(--s2) 0 var(--s4);
+    }
+
+    .brand {
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: var(--s3);
+      font-weight: 650;
+      font-size: var(--fs-md);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--s3);
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      min-height: 36px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--violet-ink);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      transition: background var(--ease);
+    }
+
+    .home-btn::before {
+      content: "←";
+    }
+
+    .home-btn:hover {
+      background: var(--lav);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--r-sm);
+      background: var(--plum);
+      color: var(--lime);
+      font: 600 1.15rem var(--serif);
+    }
+
+    .status {
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: var(--s2);
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+
+    .status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4fae7e;
+    }
+
+    .status.offline i {
+      background: var(--coral);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: 400px;
+      padding: clamp(24px, 3.4vw, 44px) clamp(22px, 4vw, 52px);
+      border-radius: var(--r-lg);
+      color: #fff;
+      background: linear-gradient(115deg, var(--plum) 10%, #4a3d8c 100%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: min(52%, 560px);
+    }
+
+    .hero-kicker {
+      color: #cfc9f5;
+      font-size: var(--fs-sm);
+      margin-bottom: var(--s3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      line-height: 1.04;
+      max-width: 14ch;
+    }
+
+    .hero .intro {
+      margin-top: var(--s4);
+      color: #e2def6;
+      max-width: 46ch;
+    }
+
+    .hero-count {
+      margin-top: var(--s4);
+      display: flex;
+      align-items: baseline;
+      gap: var(--s3);
+      color: #d9d4f3;
+      font-size: var(--fs-sm);
+    }
+
+    .hero-count b {
+      font: 500 2.1rem/1 var(--serif);
+      color: var(--lime);
+    }
+
+    .thumb img,
+    .cover img,
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-decoration: none;
+      transition:
+        background var(--ease),
+        color var(--ease),
+        border-color var(--ease);
+    }
+
+    .btn:hover {
+      border-color: var(--violet);
+      color: var(--violet-ink);
+    }
+
+    /* Hero reel: shuffled covers drifting in lanes */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s4) var(--s5);
+      margin-top: var(--s5);
+    }
+
+    .hero-actions .hero-count {
+      margin: 0;
+    }
+
+    .surprise {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      min-height: 44px;
+      padding: 8px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #2a3300;
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      transition:
+        transform var(--ease),
+        background var(--ease);
+    }
+
+    .surprise:hover {
+      background: #e6f58a;
+      transform: translateY(-1px);
+    }
+
+    .surprise svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .reel {
+      position: absolute;
+      z-index: 1;
+      top: -14%;
+      bottom: -14%;
+      right: clamp(12px, 3.5vw, 52px);
+      width: min(44%, 450px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      transform: rotate(8deg);
+      -webkit-mask-image: linear-gradient(transparent,
+          #000 24%,
+          #000 76%,
+          transparent);
+      mask-image: linear-gradient(transparent,
+          #000 24%,
+          #000 76%,
+          transparent);
+    }
+
+    .lane {
+      display: flex;
+      flex-direction: column;
+      animation: lane-up var(--t, 50s) linear infinite;
+      animation-delay: var(--d, 0s);
+    }
+
+    .lane:nth-child(2) {
+      animation-name: lane-down;
+      margin-top: var(--s6);
+    }
+
+    .reel:hover .lane {
+      animation-play-state: paused;
+    }
+
+    @keyframes lane-up {
+      to {
+        transform: translateY(-50%);
+      }
+    }
+
+    @keyframes lane-down {
+      from {
+        transform: translateY(-50%);
+      }
+
+      to {
+        transform: none;
+      }
+    }
+
+    @keyframes lane-left {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes lane-right {
+      from {
+        transform: translateX(-50%);
+      }
+
+      to {
+        transform: none;
+      }
+    }
+
+    .card {
+      display: block;
+      flex: none;
+      width: 100%;
+      margin: 0 0 16px;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      color: #fff;
+    }
+
+    .card .art {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 2/3;
+      border-radius: var(--r-sm);
+      font: 500 1.5rem var(--serif);
+      background: linear-gradient(150deg, var(--h2), var(--h1));
+      box-shadow: var(--shadow-cover);
+      outline: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform var(--ease);
+    }
+
+    .card:hover .art {
+      transform: scale(1.05);
+    }
+
+    .card .name {
+      display: -webkit-box;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: #e2def6;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow-wrap: anywhere;
+    }
+
+    /* 6. Library */
+    .library {
+      position: sticky;
+      top: var(--s4);
+      max-height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+      padding: var(--s4) var(--s3) var(--s3);
+    }
+
+    .library-head {
+      padding: var(--s2) var(--s2) var(--s3);
+    }
+
+    .library-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s3);
+    }
+
+    .library h2 {
+      font-size: var(--fs-xl);
+    }
+
+    .search {
+      position: relative;
+      display: block;
+      margin-top: var(--s3);
+    }
+
+    .search svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translateY(-50%);
+      fill: none;
+      stroke: var(--muted);
+      stroke-width: 1.8;
+    }
+
+    .search input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px 0 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--bg);
+      transition:
+        border-color var(--ease),
+        box-shadow var(--ease);
+    }
+
+    .search input:focus {
+      outline: none;
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(98, 87, 217, 0.16);
+      background: #fff;
+    }
+
+    .select {
+      width: 100%;
+      height: 42px;
+      margin-top: var(--s2);
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: #fff;
+      font-size: var(--fs-sm);
+    }
+
+    .game-list {
+      overflow: auto;
+      padding: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbc5e2 transparent;
+    }
+
+    .row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: center;
+      gap: var(--s3);
+      padding: var(--s2) var(--s3) var(--s2) var(--s2);
+      margin: 1px 0;
+      border: 0;
+      border-radius: var(--r-md);
+      background: transparent;
+      text-align: left;
+      position: relative;
+      transition: background var(--ease);
+    }
+
+    .row:hover {
+      background: var(--bg);
+    }
+
+    .row[aria-current="true"] {
+      background: var(--lav);
+    }
+
+    .row[aria-current="true"]::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--violet);
+    }
+
+    .thumb {
+      position: relative;
+      overflow: hidden;
+      width: 44px;
+      aspect-ratio: 2/3;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font: 600 0.78rem var(--sans);
+      color: #fff;
+      background: linear-gradient(150deg, var(--h2), var(--h1));
+    }
+
+    .row-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+      min-width: 0;
+    }
+
+    .row-heading .row-title {
+      flex: 1 1 12ch;
+    }
+
+    .row-title {
+      display: block;
+      font-weight: 600;
+      font-size: var(--fs-sm);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .row-meta {
+      display: block;
+      margin-top: 2px;
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-flag {
+      color: #a2473c;
+    }
+
+    .row-price {
+      color: var(--violet-ink);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .empty,
+    .loading {
+      padding: var(--s5) var(--s3);
+      color: var(--muted);
+      font-size: var(--fs-sm);
+    }
+
+    .skeleton {
+      height: 48px;
+      margin-top: var(--s2);
+      border-radius: var(--r-md);
+      background: linear-gradient(90deg, var(--bg), #fff, var(--bg));
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    /* 7. Game sheet */
+    .sheet {
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .sheet.enter {
+      animation: enter 0.28s ease both;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .sheet-head {
+      display: grid;
+      grid-template-columns: clamp(130px, 17vw, 190px) minmax(0, 1fr);
+      gap: var(--s6);
+      align-items: end;
+      padding: clamp(22px, 3.5vw, 44px);
+      color: #fff;
+      background: linear-gradient(120deg, var(--h1), var(--h2));
+    }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: var(--r-md);
+      display: grid;
+      place-items: center;
+      font: 500 2.6rem var(--serif);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-cover);
+      outline: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+    }
+
+    .tag.warn {
+      background: var(--lime);
+      color: #2a3300;
+    }
+
+    .sheet-head h2 {
+      margin: var(--s3) 0 var(--s4);
+      font-size: var(--fs-2xl);
+      line-height: 1.08;
+      overflow-wrap: anywhere;
+      max-width: 24ch;
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s2) var(--s6);
+      margin: 0;
+      font-size: var(--fs-sm);
+    }
+
+    .facts div {
+      min-width: 0;
+      max-width: 34ch;
+    }
+
+    .facts dt {
+      color: #cfc9f5;
+      font-size: var(--fs-xs);
+    }
+
+    .facts dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .facts small {
+      display: block;
+      color: #cfc9f5;
+      font-size: var(--fs-xs);
+      line-height: 1.4;
+    }
+
+    .facts .price dd {
+      color: var(--lime);
+      font-size: var(--fs-md);
+      font-weight: 750;
+    }
+
+    .head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s3);
+      margin-top: var(--s5);
+    }
+
+    .official {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--plum);
+      font-weight: 650;
+      font-size: var(--fs-sm);
+      text-decoration: none;
+      transition: background var(--ease);
+    }
+
+    .official:hover {
+      background: var(--lime);
+    }
+
+    .official::after {
+      content: "↗";
+      color: var(--violet-ink);
+    }
+
+    .contact {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 650;
+      font-size: var(--fs-sm);
+      text-decoration: none;
+      transition: filter var(--ease), transform var(--ease);
+    }
+
+    .contact::after {
+      content: "↗";
+    }
+
+    .contact:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .contact.whatsapp {
+      background: #25d366;
+      color: #06351d;
+    }
+
+    .contact.telegram {
+      background: #229ed9;
+      color: #fff;
+    }
+
+    .anchor-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-weight: 650;
+      font-size: var(--fs-sm);
+      text-decoration: none;
+      transition: background var(--ease);
+    }
+
+    .anchor-link:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .cover-status {
+      font-size: var(--fs-xs);
+      color: #cfc9f5;
+    }
+
+    .sheet-body {
+      padding: 0 clamp(20px, 3.5vw, 44px) var(--s6);
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: minmax(140px, 190px) minmax(0, 1fr);
+      gap: var(--s5);
+      padding: var(--s6) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section:first-child {
+      border-top: 0;
+    }
+
+    .section h3 {
+      font-size: var(--fs-lg);
+    }
+
+    .section-note {
+      margin-top: var(--s2);
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+
+    .story summary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      min-height: 42px;
+      padding: 8px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: var(--fs-sm);
+      cursor: pointer;
+      list-style: none;
+      transition:
+        border-color var(--ease),
+        background var(--ease);
+    }
+
+    .story summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .story summary::after {
+      content: "+";
+      color: var(--violet-ink);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .story[open] summary::after {
+      content: "−";
+    }
+
+    .story summary:hover {
+      border-color: var(--violet);
+      background: var(--lav);
+    }
+
+    .spoiler {
+      margin-top: var(--s4);
+      padding: var(--s3) var(--s4);
+      border-left: 3px solid var(--coral);
+      background: #fff5f3;
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: var(--fs-sm);
+      color: #7a3a32;
+    }
+
+    .story-text {
+      margin-top: var(--s4);
+      max-width: var(--read);
+      font: 1.06rem/1.8 var(--serif);
+    }
+
+    .times {
+      margin: 0;
+      display: grid;
+      gap: var(--s3);
+    }
+
+    .time {
+      display: grid;
+      grid-template-columns: minmax(130px, 200px) minmax(0, 1fr);
+      gap: var(--s4);
+      padding-bottom: var(--s3);
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .time:last-child {
+      border: 0;
+      padding: 0;
+    }
+
+    .time dt {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+    }
+
+    .time dd {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .time.plain {
+      display: block;
+    }
+
+    .time.plain dd {
+      font-weight: 500;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s4);
+    }
+
+    .spec {
+      padding: var(--s4) var(--s5);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--bg);
+    }
+
+    .spec.rec {
+      background: var(--lav);
+      border-color: #d9d3fb;
+    }
+
+    .spec h4 {
+      font-size: var(--fs-md);
+      font-family: var(--sans);
+      font-weight: 700;
+      margin-bottom: var(--s3);
+    }
+
+    .spec dl {
+      margin: 0;
+      display: grid;
+      gap: var(--s2);
+    }
+
+    .spec dl div {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: var(--s3);
+      font-size: var(--fs-sm);
+    }
+
+    .spec dt {
+      color: var(--muted);
+    }
+
+    .spec dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .spec p {
+      font-size: var(--fs-sm);
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .repack-notes {
+      margin: var(--s4) 0 0;
+      padding-left: 1.2rem;
+      font-size: var(--fs-sm);
+      line-height: 1.7;
+    }
+
+    .repack-notes li+li {
+      margin-top: var(--s2);
+    }
+
+    .compat {
+      margin-top: var(--s4);
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      max-width: var(--read);
+    }
+
+    .inventory {
+      padding: var(--s4) var(--s5);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+    }
+
+    .inventory.missing {
+      border-style: dashed;
+      background: #fffaf9;
+      border-color: #f0c7c1;
+    }
+
+    .inventory p {
+      font-size: var(--fs-sm);
+      line-height: 1.7;
+      max-width: var(--read);
+    }
+
+    .path {
+      margin-top: var(--s3);
+      padding-top: var(--s3);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .path code {
+      font:
+        var(--fs-xs) ui-monospace,
+        Consolas,
+        monospace;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s2);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .sources a {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition:
+        border-color var(--ease),
+        background var(--ease);
+    }
+
+    .sources a:hover {
+      border-color: var(--violet);
+      background: var(--lav);
+    }
+
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s4);
+    }
+
+    .video-note {
+      margin: 0 0 var(--s3);
+      padding: 10px 12px;
+      border: 1px dashed #f0c7c1;
+      border-radius: var(--r-sm);
+      background: #fffaf9;
+      color: #7a3d36;
+      font-size: var(--fs-sm);
+      line-height: 1.55;
+    }
+
+    .video {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0b0a12;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--s3);
+      padding: 10px 12px;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+    }
+
+    .video figcaption a {
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .video figcaption a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 760px) {
+      .videos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .error-card {
+      padding: var(--s7) var(--s5);
+    }
+
+    .error-card h2 {
+      font-size: var(--fs-xl);
+    }
+
+    .error-card p {
+      margin-top: var(--s2);
+      color: var(--muted);
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s4);
+      padding: var(--s5) 4px 0;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+    }
+
+    /* 9. Responsive */
+    @media (max-width: 1100px) {
+      .hero-copy {
+        max-width: 50%;
+      }
+
+      .reel {
+        width: 46%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        display: block;
+        min-height: 0;
+        padding-bottom: var(--s4);
+        overflow: hidden;
+      }
+
+      .hero-copy {
+        max-width: none;
+      }
+
+      .hero h1 {
+        max-width: 16ch;
+      }
+
+      .reel {
+        position: relative;
+        inset: auto;
+        width: calc(100% + 2 * clamp(22px, 4vw, 52px));
+        margin: var(--s5) calc(-1 * clamp(22px, 4vw, 52px)) 0;
+        display: block;
+        transform: none;
+        padding-bottom: 4px;
+        -webkit-mask-image: linear-gradient(90deg,
+            transparent,
+            #000 8%,
+            #000 92%,
+            transparent);
+        mask-image: linear-gradient(90deg,
+            transparent,
+            #000 8%,
+            #000 92%,
+            transparent);
+      }
+
+      .lane {
+        flex-direction: row;
+        width: max-content;
+        animation-name: lane-left;
+      }
+
+      .lane:nth-child(2) {
+        animation-name: lane-right;
+        margin-top: 0;
+      }
+
+      .card {
+        width: 84px;
+        margin: 0 14px 14px 0;
+      }
+
+      .card .name {
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 24px 20px 12px;
+      }
+
+      .hero-actions {
+        gap: var(--s3) var(--s4);
+      }
+
+      .card {
+        width: 72px;
+        margin-right: 12px;
+      }
+
+      .reel {
+        width: calc(100% + 40px);
+        margin-inline: -20px;
+      }
+
+      .hero .intro {
+        font-size: var(--fs-sm);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .section {
+        grid-template-columns: 1fr;
+        gap: var(--s3);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .library {
+        position: static;
+        max-height: none;
+      }
+
+      .game-list {
+        max-height: 320px;
+      }
+
+      .specs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sheet-head {
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: var(--s4);
+        align-items: start;
+      }
+
+      .cover {
+        font-size: 1.5rem;
+      }
+
+      .sheet-head h2 {
+        font-size: 1.7rem;
+      }
+
+      .time {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .status {
+        font-size: 0.7rem;
+        padding: 5px 10px;
+      }
+
+      .foot {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .foot .btn {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .sheet-head {
+        grid-template-columns: 1fr;
+      }
+
+      .cover {
+        width: 110px;
+      }
+
+      .brand span:last-child {
+        font-size: var(--fs-sm);
+      }
+    }
+
+    /* 9b. Responsive refinements */
+    @media (min-width: 1600px) {
+      :root {
+        --page: 1680px;
+        --rail: 390px;
+      }
+
+      .app {
+        padding-inline: clamp(48px, 5vw, 76px);
+      }
+
+      .layout {
+        gap: var(--s6);
+      }
+
+      .hero {
+        min-height: 440px;
+      }
+
+      .sheet-head {
+        grid-template-columns: clamp(170px, 15vw, 220px) minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .app {
+        padding-inline: clamp(20px, 4vw, 40px);
+      }
+
+      .hero {
+        display: block;
+        min-height: 0;
+        padding-bottom: var(--s4);
+        overflow: hidden;
+      }
+
+      .hero-copy {
+        max-width: none;
+      }
+
+      .hero h1 {
+        max-width: 18ch;
+      }
+
+      .reel {
+        position: relative;
+        inset: auto;
+        width: calc(100% + 2 * clamp(22px, 4vw, 52px));
+        margin: var(--s5) calc(-1 * clamp(22px, 4vw, 52px)) 0;
+        display: block;
+        transform: none;
+        padding-bottom: 4px;
+        -webkit-mask-image: linear-gradient(90deg,
+            transparent,
+            #000 8%,
+            #000 92%,
+            transparent);
+        mask-image: linear-gradient(90deg,
+            transparent,
+            #000 8%,
+            #000 92%,
+            transparent);
+      }
+
+      .lane {
+        flex-direction: row;
+        width: max-content;
+        animation-name: lane-left;
+      }
+
+      .lane:nth-child(2) {
+        animation-name: lane-right;
+        margin-top: 0;
+      }
+
+      .card {
+        width: 84px;
+        margin: 0 14px 14px 0;
+      }
+
+      .card .name {
+        font-size: 0.7rem;
+      }
+
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s4);
+      }
+
+      .library {
+        position: static;
+        max-height: none;
+      }
+
+      .game-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px;
+        max-height: 300px;
+      }
+
+      .specs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .app {
+        padding: 12px 16px 24px;
+      }
+
+      .topbar {
+        gap: var(--s2);
+        padding-bottom: var(--s3);
+      }
+
+      .hero {
+        padding: 24px 20px 12px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+      }
+
+      .hero-actions {
+        gap: var(--s3) var(--s4);
+      }
+
+      .hero .intro {
+        font-size: var(--fs-sm);
+      }
+
+      .reel {
+        width: calc(100% + 40px);
+        margin-inline: -20px;
+      }
+
+      .card {
+        width: 72px;
+        margin-right: 12px;
+      }
+
+      .layout {
+        margin-top: var(--s4);
+      }
+
+      .library {
+        padding: 12px;
+      }
+
+      .library-head {
+        padding: 4px 4px 10px;
+      }
+
+      .game-list {
+        grid-template-columns: 1fr;
+        max-height: 280px;
+      }
+
+      .row {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: var(--s2);
+        padding: 7px;
+      }
+
+      .thumb {
+        width: 40px;
+      }
+
+      .sheet-head {
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: var(--s4);
+        align-items: start;
+        padding: 20px;
+      }
+
+      .cover {
+        font-size: 1.5rem;
+      }
+
+      .sheet-head h2 {
+        font-size: clamp(1.45rem, 6vw, 1.8rem);
+      }
+
+      .facts {
+        gap: var(--s2) var(--s4);
+      }
+
+      .facts div {
+        flex: 1 1 120px;
+      }
+
+      .head-actions {
+        gap: var(--s2);
+        margin-top: var(--s4);
+      }
+
+      .sheet-body {
+        padding: 0 20px var(--s5);
+      }
+
+      .section {
+        padding: var(--s5) 0;
+      }
+
+      .time {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .foot {
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: var(--s4);
+      }
+
+      .foot .btn {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .app {
+        padding-inline: 12px;
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: var(--fs-sm);
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .status {
+        max-width: 58%;
+        padding: 5px 8px;
+        font-size: 0.68rem;
+      }
+
+      .hero {
+        padding: 20px 16px 10px;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .reel {
+        width: calc(100% + 32px);
+        margin-inline: -16px;
+      }
+
+      .sheet-head {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: var(--s3);
+      }
+
+      .cover {
+        width: 104px;
+      }
+
+      .sheet-head h2 {
+        margin-bottom: var(--s3);
+      }
+
+      .sheet-body {
+        padding-inline: 16px;
+      }
+
+      .spec {
+        padding: var(--s3);
+      }
+
+      .spec dl div {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: var(--s2);
+      }
+
+      .inventory {
+        padding: var(--s3);
+      }
+
+      .sources {
+        gap: 6px;
+      }
+
+      .sources a {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    /* Category tint (header only; white text stays AA) */
+    [data-group="Assassin’s Creed"] {
+      --h1: #2f2a4f;
+      --h2: #4a5a8f;
+    }
+
+    [data-group="Call of Duty"] {
+      --h1: #2b2d3a;
+      --h2: #4b5266;
+    }
+
+    [data-group="Grand Theft Auto"] {
+      --h1: #3a2a48;
+      --h2: #8a4a6c;
+    }
+
+    [data-group="Hollow Knight"] {
+      --h1: #262a4a;
+      --h2: #4a4f9a;
+    }
+
+    [data-group="Tomb Raider"] {
+      --h1: #25403d;
+      --h2: #4a7664;
+    }
+
+    [data-group="Jeux de course"] {
+      --h1: #472a3a;
+      --h2: #a64e4c;
+    }
+
+    [data-group="Action et aventure"] {
+      --h1: #2f2a55;
+      --h2: #6257d9;
+    }
+
+    [data-group="Naruto"] {
+      --h1: #24123a;
+      --h2: #b3452f;
+    }
+
+
+    /* Family identities for the sheet header (Call of Duty keeps the base look) */
+    .sheet-head {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .sheet-head>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sheet-head::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sheet-head h2 {
+      font-family: var(--tf, var(--serif));
+      font-weight: var(--tw, 500);
+      font-style: var(--ti, normal);
+      letter-spacing: var(--tt, -0.02em);
+    }
+
+    .official:hover {
+      background: var(--accent, var(--lime));
+    }
+
+    .sheet-head[data-group="Assassin’s Creed"] {
+      --tf: var(--serif);
+      --tw: 400;
+      --tt: 0.01em;
+      --accent: #c9d6ff;
+      background: linear-gradient(125deg, #1c2744, #3e5a94);
+    }
+
+    .sheet-head[data-group="Assassin’s Creed"]::before {
+      background:
+        repeating-linear-gradient(60deg,
+          rgba(255, 255, 255, 0.06) 0 1px,
+          transparent 1px 26px),
+        repeating-linear-gradient(-60deg,
+          rgba(255, 255, 255, 0.06) 0 1px,
+          transparent 1px 26px);
+    }
+
+    .sheet-head[data-group="Assassin’s Creed"] .tag {
+      border-radius: 3px;
+    }
+
+    .sheet-head[data-group="Grand Theft Auto"] {
+      --tf: var(--sans);
+      --tw: 800;
+      --tt: -0.035em;
+      --accent: #ffd27a;
+      background: linear-gradient(160deg, #2a1540, #7a2e66 58%, #b8465f);
+    }
+
+    .sheet-head[data-group="Grand Theft Auto"]::before {
+      right: -8%;
+      left: auto;
+      width: 36%;
+      opacity: 0.8;
+      background: repeating-linear-gradient(0deg,
+          rgba(255, 214, 150, 0.26) 0 6px,
+          transparent 6px 16px);
+      -webkit-mask-image: radial-gradient(circle at 60% 55%,
+          #000 0 46%,
+          transparent 47%);
+      mask-image: radial-gradient(circle at 60% 55%,
+          #000 0 46%,
+          transparent 47%);
+    }
+
+    .sheet-head[data-group="Hollow Knight"] {
+      --tf: var(--serif);
+      --tw: 400;
+      --tt: 0.035em;
+      --accent: #bfc8ff;
+      background: linear-gradient(150deg, #0d1024, #2a2f66);
+    }
+
+    .sheet-head[data-group="Hollow Knight"]::before {
+      background:
+        radial-gradient(circle at 88% 18%,
+          rgba(200, 210, 255, 0.26),
+          transparent 38%),
+        repeating-linear-gradient(90deg,
+          rgba(255, 255, 255, 0.045) 0 1px,
+          transparent 1px 40px);
+    }
+
+    .sheet-head[data-group="Hollow Knight"] .tag {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .sheet-head[data-group="Tomb Raider"] {
+      --tf: var(--serif);
+      --tw: 600;
+      --tt: -0.01em;
+      --accent: #f1d27a;
+      background: linear-gradient(130deg, #12302b, #41705a 75%, #5f7a4c);
+    }
+
+    .sheet-head[data-group="Tomb Raider"]::before {
+      background: repeating-radial-gradient(circle at 92% 115%,
+          rgba(255, 255, 255, 0.09) 0 2px,
+          transparent 2px 20px);
+    }
+
+    .sheet-head[data-group="Tomb Raider"] .tag {
+      background: rgba(241, 210, 122, 0.2);
+    }
+
+    .sheet-head[data-group="Jeux de course"] {
+      --tf: var(--sans);
+      --tw: 800;
+      --ti: italic;
+      --tt: -0.03em;
+      --accent: #ffe27a;
+      background: linear-gradient(110deg, #34172a, #a5373f 70%, #c4503f);
+    }
+
+    .sheet-head[data-group="Jeux de course"]::before {
+      background: repeating-linear-gradient(105deg,
+          transparent 0 34px,
+          rgba(255, 255, 255, 0.09) 34px 48px);
+    }
+
+    .sheet-head[data-group="Jeux de course"] .tag {
+      border-radius: 4px;
+      font-style: italic;
+    }
+
+    .sheet-head[data-group="Action et aventure"] {
+      --tf: var(--serif);
+      --tw: 500;
+      --accent: var(--lime);
+      background: linear-gradient(125deg, #2f2a55, #6257d9);
+    }
+
+    .sheet-head[data-group="Action et aventure"]::before {
+      background: repeating-radial-gradient(circle at 96% 0,
+          rgba(255, 255, 255, 0.08) 0 1px,
+          transparent 1px 28px);
+    }
+
+    .sheet-head[data-group="Naruto"] {
+      --tf: var(--sans);
+      --tw: 800;
+      --tt: -0.025em;
+      --accent: #ffb347;
+      background:
+        radial-gradient(circle at 86% 18%,
+          rgba(255, 166, 70, 0.24),
+          transparent 38%),
+        linear-gradient(145deg, #1b102b, #5b1f3f 58%, #b3472f);
+    }
+
+    .sheet-head[data-group="Naruto"]::before {
+      background:
+        repeating-linear-gradient(115deg,
+          rgba(255, 255, 255, 0.055) 0 1px,
+          transparent 1px 24px),
+        radial-gradient(circle at 90% 20%,
+          rgba(255, 170, 60, 0.26),
+          transparent 40%);
+    }
+
+    .sheet-head[data-group="Naruto"] .tag {
+      background: rgba(255, 179, 71, 0.18);
+      border: 1px solid rgba(255, 190, 100, 0.45);
+    }
+
+
+
+    @media print {
+      .sheet-head::before {
+        display: none;
+      }
+
+      .sheet-head h2 {
+        font-style: normal;
+      }
+    }
+
+    /* Per-game identities: palette, motif, ambient animation. Call of Duty keeps its base gradient. */
+    .sheet-head {
+      overflow: hidden;
+    }
+
+    .sheet-head[data-game]::before {
+      inset: 0;
+      width: auto;
+      height: auto;
+      opacity: 1;
+      -webkit-mask-image: none;
+      mask-image: none;
+      clip-path: none;
+      background: none;
+    }
+
+    .sheet-head[data-game]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    [data-game="g17"] {
+      --h1: #05080f;
+      --h2: #12304a;
+    }
+
+    .sheet-head[data-game="g17"] {
+      --accent: #6dffb0;
+      --tf: ui-monospace, Consolas, "Cascadia Mono", monospace;
+      --tw: 700;
+      --tt: -0.03em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g17"]::before {
+      background:
+        repeating-linear-gradient(0deg,
+          rgba(109, 255, 176, 0.08) 0 1px,
+          transparent 1px 28px),
+        repeating-linear-gradient(90deg,
+          rgba(109, 255, 176, 0.08) 0 1px,
+          transparent 1px 28px);
+    }
+
+    .sheet-head[data-game="g17"]::after {
+      background:
+        repeating-linear-gradient(0deg,
+          rgba(0, 0, 0, 0.2) 0 1px,
+          transparent 1px 4px),
+        linear-gradient(180deg,
+          transparent 42%,
+          rgba(109, 255, 176, 0.14) 50%,
+          transparent 58%) 0 0/100% 220px;
+      animation: scan 5s linear infinite;
+    }
+
+    [data-game="g1"] {
+      --h1: #0f1c33;
+      --h2: #4d6b92;
+    }
+
+    .sheet-head[data-game="g1"] {
+      --accent: #dbe8ff;
+      --tf: var(--serif);
+      --tw: 400;
+      --tt: 0.01em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g1"]::before {
+      left: 55%;
+      background: repeating-linear-gradient(0deg,
+          rgba(255, 255, 255, 0.08) 0 8px,
+          transparent 8px 18px);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+      mask-image: linear-gradient(90deg, transparent, #000);
+    }
+
+    .sheet-head[data-game="g1"]::after {
+      background:
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.7) 0 1.6px,
+          transparent 2.2px) 0 0/90px 90px,
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.45) 0 1.1px,
+          transparent 1.7px) 40px 30px/60px 60px;
+      animation: snow 14s linear infinite;
+    }
+
+    [data-game="g2"] {
+      --h1: #04202e;
+      --h2: #0f7f86;
+    }
+
+    .sheet-head[data-game="g2"] {
+      --accent: #f4c95d;
+      --tf: var(--serif);
+      --tw: 600;
+      --tt: -0.01em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g2"]::before {
+      background: radial-gradient(circle at 92% 0,
+          rgba(244, 201, 93, 0.38),
+          transparent 42%);
+    }
+
+    .sheet-head[data-game="g2"]::after {
+      top: auto;
+      height: 46%;
+      background: radial-gradient(ellipse 30px 12px at 50% 100%,
+          transparent 0 70%,
+          rgba(255, 255, 255, 0.16) 72% 82%,
+          transparent 84%) 0 0/60px 26px;
+      animation: waves 9s linear infinite;
+    }
+
+    .sheet-head[data-game="g3"] {
+      --accent: #7fe0ff;
+    }
+
+    .sheet-head[data-game="g3"]::before {
+      background:
+        repeating-linear-gradient(0deg,
+          rgba(127, 224, 255, 0.07) 0 1px,
+          transparent 1px 26px),
+        repeating-linear-gradient(90deg,
+          rgba(127, 224, 255, 0.07) 0 1px,
+          transparent 1px 26px);
+    }
+
+    .sheet-head[data-game="g4"] {
+      --accent: #ff9a3d;
+    }
+
+    .sheet-head[data-game="g4"]::before {
+      background: repeating-linear-gradient(135deg,
+          rgba(255, 150, 60, 0.12) 0 2px,
+          transparent 2px 22px);
+    }
+
+    .sheet-head[data-game="g5"] {
+      --accent: #9dff9d;
+    }
+
+    .sheet-head[data-game="g5"]::before {
+      background:
+        linear-gradient(rgba(30, 90, 40, 0.22), rgba(30, 90, 40, 0.22)),
+        radial-gradient(circle at 50% 50%,
+          transparent 45%,
+          rgba(0, 0, 0, 0.32) 100%);
+    }
+
+    .sheet-head[data-game="g5"]::after {
+      background: repeating-linear-gradient(0deg,
+          rgba(120, 255, 140, 0.07) 0 1px,
+          transparent 1px 4px);
+      animation: scan 8s linear infinite;
+    }
+
+    .sheet-head[data-game="g6"] {
+      --accent: #ffcf6b;
+    }
+
+    .sheet-head[data-game="g6"]::before {
+      background: radial-gradient(circle at 88% 50%,
+          transparent 0 60px,
+          rgba(255, 255, 255, 0.14) 61px 62px,
+          transparent 63px 100px,
+          rgba(255, 255, 255, 0.09) 101px 102px,
+          transparent 103px 150px,
+          rgba(255, 255, 255, 0.06) 151px 152px,
+          transparent 153px);
+    }
+
+    .sheet-head[data-game="g7"] {
+      --accent: #ffbf5a;
+    }
+
+    .sheet-head[data-game="g7"]::before {
+      background:
+        linear-gradient(0deg, rgba(255, 170, 60, 0.22), transparent 55%),
+        repeating-linear-gradient(90deg,
+          rgba(255, 255, 255, 0.04) 0 1px,
+          transparent 1px 34px);
+    }
+
+
+
+
+
+    [data-game="g19"] {
+      --h1: #0c2226;
+      --h2: #2f6b66;
+    }
+
+    .sheet-head[data-game="g19"] {
+      --accent: #ffb347;
+      --tf: var(--sans);
+      --tw: 800;
+      --tt: -0.035em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g19"]::before {
+      background: repeating-linear-gradient(90deg,
+          transparent 0 37px,
+          rgba(200, 230, 230, 0.22) 37px 38px);
+      -webkit-mask-image: repeating-linear-gradient(180deg,
+          #000 0 26px,
+          transparent 26px 78px);
+      mask-image: repeating-linear-gradient(180deg,
+          #000 0 26px,
+          transparent 26px 78px);
+      animation: rain 0.9s linear infinite;
+    }
+
+    .sheet-head[data-game="g19"]::after {
+      background: linear-gradient(0deg,
+          rgba(255, 179, 71, 0.2),
+          transparent 45%);
+    }
+
+    [data-game="g9"] {
+      --h1: #151b24;
+      --h2: #55687a;
+    }
+
+    .sheet-head[data-game="g9"] {
+      --accent: #f2c14e;
+      --tf: var(--sans);
+      --tw: 800;
+      --tt: -0.035em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g9"]::before {
+      left: 55%;
+      top: auto;
+      height: 40%;
+      background: rgba(8, 12, 20, 0.34);
+      clip-path: polygon(0 100%,
+          0 62%,
+          6% 62%,
+          6% 40%,
+          10% 40%,
+          10% 55%,
+          16% 55%,
+          16% 20%,
+          21% 20%,
+          21% 48%,
+          27% 48%,
+          27% 30%,
+          33% 30%,
+          33% 58%,
+          40% 58%,
+          40% 12%,
+          45% 12%,
+          45% 50%,
+          52% 50%,
+          52% 34%,
+          58% 34%,
+          58% 60%,
+          66% 60%,
+          66% 25%,
+          71% 25%,
+          71% 52%,
+          78% 52%,
+          78% 38%,
+          84% 38%,
+          84% 62%,
+          92% 62%,
+          92% 44%,
+          100% 44%,
+          100% 100%);
+    }
+
+    .sheet-head[data-game="g9"]::after {
+      background: radial-gradient(ellipse 170px 28px at 80px 56px,
+          rgba(255, 255, 255, 0.09),
+          transparent 70%) 0 0/420px 130px;
+      animation: cloud 60s linear infinite;
+    }
+
+    [data-game="g10"] {
+      --h1: #2a1540;
+      --h2: #c24a4f;
+    }
+
+    .sheet-head[data-game="g10"] {
+      --accent: #ffd27a;
+      --tf: var(--sans);
+      --tw: 800;
+      --tt: -0.035em;
+      background: linear-gradient(160deg, #2a1540, #7a2e66 58%, #c24a4f);
+    }
+
+    .sheet-head[data-game="g10"]::before {
+      inset: 0 -8% 0 auto;
+      width: 36%;
+      opacity: 0.8;
+      background: repeating-linear-gradient(0deg,
+          rgba(255, 214, 150, 0.26) 0 6px,
+          transparent 6px 16px);
+      -webkit-mask-image: radial-gradient(circle at 60% 55%,
+          #000 0 46%,
+          transparent 47%);
+      mask-image: radial-gradient(circle at 60% 55%,
+          #000 0 46%,
+          transparent 47%);
+      animation: sun 7s ease-in-out infinite alternate;
+    }
+
+    .sheet-head[data-game="g10"]::after {
+      top: auto;
+      height: 40%;
+      background: linear-gradient(0deg,
+          rgba(255, 150, 90, 0.22),
+          transparent);
+    }
+
+    [data-game="g11"] {
+      --h1: #0b0e20;
+      --h2: #262c66;
+    }
+
+    .sheet-head[data-game="g11"] {
+      --accent: #bfc8ff;
+      --tf: var(--serif);
+      --tw: 400;
+      --tt: 0.035em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g11"]::before {
+      background:
+        radial-gradient(circle at 88% 18%,
+          rgba(200, 210, 255, 0.28),
+          transparent 38%),
+        repeating-linear-gradient(90deg,
+          rgba(255, 255, 255, 0.04) 0 1px,
+          transparent 1px 40px);
+    }
+
+    .sheet-head[data-game="g11"]::after {
+      background:
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.7) 0 1.6px,
+          transparent 2.2px) 0 0/90px 90px,
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.45) 0 1.1px,
+          transparent 1.7px) 40px 30px/60px 60px;
+      animation: ash 30s linear infinite;
+    }
+
+    [data-game="g12"] {
+      --h1: #1a0a12;
+      --h2: #8f1f35;
+    }
+
+    .sheet-head[data-game="g12"] {
+      --accent: #ff7a8a;
+      --tf: var(--serif);
+      --tw: 500;
+      --ti: italic;
+      --tt: 0.02em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g12"]::before {
+      background:
+        radial-gradient(circle at 90% 20%,
+          rgba(255, 110, 130, 0.32),
+          transparent 40%),
+        repeating-linear-gradient(72deg,
+          rgba(255, 255, 255, 0.07) 0 1px,
+          transparent 1px 40px);
+    }
+
+    .sheet-head[data-game="g12"]::after {
+      background: repeating-linear-gradient(108deg,
+          rgba(255, 255, 255, 0.1) 0 1px,
+          transparent 1px 52px);
+      animation: threads 18s linear infinite;
+    }
+
+    [data-game="g8"] {
+      --h1: #34172a;
+      --h2: #c4503f;
+    }
+
+    .sheet-head[data-game="g8"] {
+      --accent: #ffe27a;
+      --tf: var(--sans);
+      --tw: 800;
+      --ti: italic;
+      --tt: -0.03em;
+      background: linear-gradient(110deg, #34172a, #a5373f 70%, #c4503f);
+    }
+
+    .sheet-head[data-game="g8"]::before {
+      background: repeating-linear-gradient(105deg,
+          transparent 0 34px,
+          rgba(255, 255, 255, 0.09) 34px 48px);
+      animation: speed 2.4s linear infinite;
+    }
+
+    .sheet-head[data-game="g8"]::after {
+      background: radial-gradient(circle at 100% 100%,
+          rgba(255, 226, 122, 0.38),
+          transparent 45%);
+    }
+
+    [data-game="g15"] {
+      --h1: #0c2433;
+      --h2: #5f8da3;
+    }
+
+    .sheet-head[data-game="g15"] {
+      --accent: #e8f4ff;
+      --tf: var(--serif);
+      --tw: 600;
+      --tt: -0.01em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g15"]::before {
+      left: 52%;
+      top: auto;
+      height: 55%;
+      background: rgba(255, 255, 255, 0.09);
+      clip-path: polygon(0 100%,
+          0 70%,
+          18% 40%,
+          30% 62%,
+          48% 16%,
+          64% 55%,
+          78% 34%,
+          100% 66%,
+          100% 100%);
+    }
+
+    .sheet-head[data-game="g15"]::after {
+      background:
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.7) 0 1.6px,
+          transparent 2.2px) 0 0/90px 90px,
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.45) 0 1.1px,
+          transparent 1.7px) 40px 30px/60px 60px;
+      animation: snow 12s linear infinite;
+    }
+
+    [data-game="g16"] {
+      --h1: #0b2417;
+      --h2: #2f6b45;
+    }
+
+    .sheet-head[data-game="g16"] {
+      --accent: #f2c35c;
+      --tf: var(--serif);
+      --tw: 700;
+      --tt: -0.01em;
+      background: linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g16"]::before {
+      left: 50%;
+      background:
+        repeating-linear-gradient(135deg,
+          rgba(242, 195, 92, 0.18) 0 2px,
+          transparent 2px 16px),
+        repeating-linear-gradient(45deg,
+          rgba(242, 195, 92, 0.18) 0 2px,
+          transparent 2px 16px);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+      mask-image: linear-gradient(90deg, transparent, #000 70%);
+    }
+
+    .sheet-head[data-game="g16"]::after {
+      background: radial-gradient(circle at 88% 28%,
+          #0a1a10 0 34px,
+          #f5d27a 35px 38px,
+          rgba(245, 210, 122, 0.25) 39px 90px,
+          transparent 91px);
+      animation: eclipse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes snow {
+      to {
+        background-position:
+          0 180px,
+          40px 210px;
+      }
+    }
+
+    @keyframes ash {
+      to {
+        background-position:
+          0 -180px,
+          40px -150px;
+      }
+    }
+
+    @keyframes orbs {
+      to {
+        background-position:
+          0 -420px,
+          70px -320px;
+      }
+    }
+
+    @keyframes scan {
+      to {
+        background-position:
+          0 220px,
+          0 220px;
+      }
+    }
+
+    @keyframes waves {
+      to {
+        background-position: 120px 0;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rain {
+      to {
+        -webkit-mask-position: 0 78px;
+        mask-position: 0 78px;
+      }
+    }
+
+    @keyframes cloud {
+      to {
+        background-position: 420px 0;
+      }
+    }
+
+    @keyframes sun {
+      to {
+        transform: translateY(10px);
+      }
+    }
+
+    @keyframes threads {
+      to {
+        background-position: 104px 0;
+      }
+    }
+
+    @keyframes speed {
+      to {
+        background-position: 49.7px 0;
+      }
+    }
+
+    @keyframes eclipse {
+      from {
+        opacity: 0.55;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media print {
+      .sheet-head::after {
+        display: none;
+      }
+    }
+
+    /* Per-game cover and header identities */
+
+    [data-game="g20"] {
+      --h1: #120a3a;
+      --h2: #3a2a9c;
+    }
+
+    .sheet-head[data-game="g20"] {
+      --accent: #ffd23a;
+      --tf: var(--sans);
+      --tw: 900;
+      --ti: italic;
+      --tt: -0.035em;
+      background: linear-gradient(115deg, #120a3a, #2b1a7a 60%, #3a2a9c);
+    }
+
+    .sheet-head[data-game="g20"]::before {
+      left: 56%;
+      opacity: 0.42;
+      background: repeating-linear-gradient(105deg,
+          #ff4d4d 0 8px,
+          #ff9f1c 8px 16px,
+          #ffe14d 16px 24px,
+          #4ddc6a 24px 32px,
+          #3dd6f5 32px 40px,
+          #4d7cff 40px 48px,
+          #b05cff 48px 56px);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+      mask-image: linear-gradient(90deg, transparent, #000 60%);
+      animation: rainbow 2.2s linear infinite;
+    }
+
+    .sheet-head[data-game="g20"]::after {
+      background:
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.8) 0 1.6px,
+          transparent 2.2px) 0 0/90px 90px,
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.5) 0 1.1px,
+          transparent 1.7px) 40px 30px/60px 60px;
+      animation: twinkle 3.5s ease-in-out infinite alternate;
+    }
+
+    [data-game="g21"] {
+      --h1: #041c22;
+      --h2: #2f6d64;
+    }
+
+    .sheet-head[data-game="g21"] {
+      --accent: #ffcf6e;
+      --tf: var(--serif);
+      --tw: 700;
+      --tt: 0.005em;
+      background:
+        radial-gradient(circle at 12% 88%,
+          rgba(255, 178, 74, 0.28),
+          transparent 38%),
+        linear-gradient(125deg, var(--h1), var(--h2));
+    }
+
+    .sheet-head[data-game="g21"]::before {
+      left: 44%;
+      top: auto;
+      height: 62%;
+      background: linear-gradient(180deg,
+          rgba(4, 20, 24, 0.05),
+          rgba(4, 20, 24, 0.55));
+      clip-path: polygon(0 100%,
+          0 72%,
+          9% 58%,
+          17% 66%,
+          28% 34%,
+          37% 52%,
+          46% 28%,
+          58% 54%,
+          66% 44%,
+          78% 66%,
+          88% 48%,
+          100% 62%,
+          100% 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+      mask-image: linear-gradient(90deg, transparent, #000 55%);
+    }
+
+    .sheet-head[data-game="g21"]::after {
+      background: repeating-linear-gradient(103deg,
+          rgba(214, 240, 255, 0.3) 0 1px,
+          transparent 1px 10px);
+      animation: downpour 1.1s linear infinite;
+    }
+
+    [data-game="g24"] {
+      --h1: #04122e;
+      --h2: #0e6ca8;
+    }
+
+    .sheet-head[data-game="g24"] {
+      --accent: #ffe45c;
+      --tf: var(--sans);
+      --tw: 900;
+      --ti: italic;
+      --tt: -0.04em;
+      background:
+        radial-gradient(circle at 78% 14%,
+          rgba(127, 229, 255, 0.42),
+          transparent 34%),
+        linear-gradient(115deg, var(--h1), #083a78 46%, var(--h2));
+    }
+
+    .sheet-head[data-game="g24"]::before {
+      left: 52%;
+      opacity: 0.36;
+      background: repeating-linear-gradient(115deg,
+          #ff4d4d 0 7px,
+          #ff9f1c 7px 14px,
+          #ffe14d 14px 21px,
+          #4ddc6a 21px 28px,
+          #3dd6f5 28px 35px,
+          #4d7cff 35px 42px,
+          #b05cff 42px 49px);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+      mask-image: linear-gradient(90deg, transparent, #000 55%);
+      animation: rainbow 2.8s linear infinite;
+    }
+
+    .sheet-head[data-game="g24"]::after {
+      opacity: 0.32;
+      background:
+        linear-gradient(45deg,
+          rgba(255, 255, 255, 0.2) 25%,
+          transparent 25% 75%,
+          rgba(255, 255, 255, 0.2) 75%) 0 0/34px 34px,
+        linear-gradient(45deg,
+          rgba(255, 255, 255, 0.2) 25%,
+          transparent 25% 75%,
+          rgba(255, 255, 255, 0.2) 75%) 17px 17px/34px 34px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 42%, #000 92%);
+      mask-image: linear-gradient(90deg, transparent 42%, #000 92%);
+    }
+
+    [data-game="g25"] {
+      --h1: #1b0b2e;
+      --h2: #a33a20;
+    }
+
+    .sheet-head[data-game="g25"] {
+      --accent: #ffbd69;
+      --tf: var(--serif);
+      --tw: 600;
+      --tt: 0em;
+      background:
+        radial-gradient(circle at 82% 22%,
+          rgba(255, 160, 70, 0.3),
+          transparent 42%),
+        linear-gradient(125deg, var(--h1), #5f173a 56%, var(--h2));
+    }
+
+    .sheet-head[data-game="g25"]::before {
+      background:
+        repeating-linear-gradient(115deg,
+          rgba(255, 193, 112, 0.12) 0 2px,
+          transparent 2px 28px),
+        radial-gradient(circle at 16% 112%,
+          rgba(255, 120, 45, 0.3),
+          transparent 48%);
+    }
+
+    .sheet-head[data-game="g25"]::after {
+      background:
+        radial-gradient(circle,
+          rgba(255, 196, 104, 0.95) 0 1.6px,
+          transparent 2.5px) 0 0/55px 70px,
+        radial-gradient(circle,
+          rgba(255, 116, 48, 0.75) 0 1.2px,
+          transparent 2px) 28px 34px/70px 85px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 82%);
+      mask-image: linear-gradient(90deg, transparent 18%, #000 82%);
+      animation: embers 9s linear infinite;
+    }
+
+    [data-game="g26"] {
+      --h1: #130827;
+      --h2: #6e163c;
+    }
+
+    .sheet-head[data-game="g26"] {
+      --accent: #ffcf6e;
+      --tf: var(--sans);
+      --tw: 800;
+      --tt: -0.03em;
+      background:
+        radial-gradient(circle at 84% 16%,
+          rgba(212, 190, 255, 0.3),
+          transparent 24%),
+        radial-gradient(circle at 12% 90%,
+          rgba(190, 30, 70, 0.42),
+          transparent 45%),
+        linear-gradient(130deg, var(--h1), #3a1247 58%, var(--h2));
+    }
+
+    .sheet-head[data-game="g26"]::before {
+      background:
+        radial-gradient(circle at 84% 16%,
+          rgba(255, 255, 255, 0.88) 0 1.6%,
+          rgba(178, 134, 255, 0.48) 2% 7%,
+          transparent 8%),
+        radial-gradient(circle at 16% 102%,
+          rgba(210, 35, 75, 0.36),
+          transparent 50%);
+    }
+
+    .sheet-head[data-game="g26"]::after {
+      background:
+        repeating-linear-gradient(68deg,
+          transparent 0 80px,
+          rgba(222, 212, 255, 0.24) 80px 82px,
+          transparent 82px 160px);
+      -webkit-mask-image: linear-gradient(90deg, transparent 32%, #000 86%);
+      mask-image: linear-gradient(90deg, transparent 32%, #000 86%);
+      animation: stormflash 7s steps(1, end) infinite;
+    }
+
+    @keyframes embers {
+      from {
+        background-position: 0 120px, 28px 100px;
+      }
+
+      to {
+        background-position: 20px -180px, 42px -220px;
+      }
+    }
+
+    @keyframes stormflash {
+
+      0%,
+      86%,
+      100% {
+        opacity: 0.18;
+      }
+
+      88%,
+      94% {
+        opacity: 0.78;
+      }
+    }
+
+    [data-game="g27"] {
+      --h1: #032228;
+      --h2: #0f706d;
+    }
+
+    .sheet-head[data-game="g27"] {
+      --accent: #74f0d0;
+      --tf: var(--sans);
+      --tw: 700;
+      --tt: -0.01em;
+      background:
+        radial-gradient(circle at 76% 18%,
+          rgba(116, 240, 208, 0.28),
+          transparent 38%),
+        linear-gradient(130deg, var(--h1), #0b4f5e 58%, var(--h2));
+    }
+
+    .sheet-head[data-game="g27"]::before {
+      background:
+        repeating-linear-gradient(0deg,
+          rgba(116, 240, 208, 0.07) 0 1px,
+          transparent 1px 26px),
+        repeating-linear-gradient(90deg,
+          rgba(116, 240, 208, 0.07) 0 1px,
+          transparent 1px 26px);
+    }
+
+    .sheet-head[data-game="g27"]::after {
+      background:
+        radial-gradient(circle,
+          rgba(255, 255, 255, 0.72) 0 1.4px,
+          transparent 2px) 0 0/70px 70px,
+        radial-gradient(circle,
+          rgba(116, 240, 208, 0.8) 0 1px,
+          transparent 1.7px) 35px 20px/95px 95px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 42%, #000 92%);
+      mask-image: linear-gradient(90deg, transparent 42%, #000 92%);
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes downpour {
+      to {
+        background-position: -52px 124px;
+      }
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.35;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes rainbow {
+      to {
+        background-position: 57.97px 0;
+      }
+    }
+
+    /* 10. Accessibility & print */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      .app {
+        max-width: none;
+        padding: 0;
+      }
+
+      .topbar,
+      .hero,
+      .library,
+      .foot,
+      .official,
+      .cover-status {
+        display: none !important;
+      }
+
+      .layout {
+        display: block;
+        margin: 0;
+      }
+
+      .panel {
+        border: 0;
+        box-shadow: none;
+      }
+
+      .sheet-head {
+        background: none !important;
+        color: #000;
+        padding: 0 0 12pt;
+        border-bottom: 2px solid #000;
+        grid-template-columns: 110px 1fr;
+      }
+
+      .sheet-head .facts dt,
+      .sheet-head .facts small {
+        color: #444;
+      }
+
+      .tag {
+        background: #eee;
+        color: #000;
+      }
+
+      .cover {
+        box-shadow: none;
+        outline: 1px solid #999;
+      }
+
+      .section {
+        grid-template-columns: 140px 1fr;
+        break-inside: avoid;
+        padding: 14pt 0;
+      }
+
+      .sheet-body {
+        padding: 0;
+      }
+
+      .spec,
+      .spec.rec,
+      .inventory {
+        background: none;
+        border-color: #999;
+        break-inside: avoid;
+      }
+
+      .story[open] summary {
+        display: none;
+      }
+
+      .sources a::after {
+        content: " (" attr(href) ")";
+        font-size: 8pt;
+      }
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .status {
+      min-width: 0;
+      max-width: 62%;
+    }
+
+    .status span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand {
+      flex: none;
+    }
+
+    @media (max-width: 420px) {
+      .status .lg {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="welcome-copy">
+        <p class="welcome-kicker">Collection locale · édition privée</p>
+        <h1 id="welcome-title">Une collection à parcourir,<br>jeu par jeu.</h1>
+        <p class="welcome-intro">Versions, contenus, prix occasion et contacts directs : entrez pour explorer les fiches, préparez votre message et trouvez le bon titre en un geste.</p>
+        <div id="welcome-stats" class="welcome-stats"></div>
+        <div class="welcome-actions">
+          <button id="enter-catalogue" class="welcome-cta" type="button">Entrer dans le catalogue <span aria-hidden="true">→</span></button>
+          <span class="welcome-hint">Entrée ou Échap pour passer</span>
+        </div>
+      </div>
+      <div class="welcome-side">
+        <p class="welcome-side-kicker">Au sommaire</p>
+        <div id="welcome-categories" class="welcome-categories"></div>
+        <div id="welcome-covers" class="welcome-covers" aria-hidden="true"></div>
+        <p class="welcome-note">Prix indicatifs en XOF · remise en main propres</p>
+      </div>
+    </div>
+  </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span><span>La collection</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="home" class="home-btn" type="button">Accueil</button>
+        <div id="db-state" class="status" role="status">
+          <i aria-hidden="true"></i><span id="db-label">Catalogue disponible hors ligne</span>
+        </div>
+      </div>
+    </header>
+    <section class="hero" aria-label="Présentation">
+      <div class="hero-copy">
+        <p class="hero-kicker">Un catalogue, jeu par jeu</p>
+        <h1>Les histoires prennent place.</h1>
+        <p class="intro">
+          Récits, durées de jeu, exigences PC et contenu de chaque dossier,
+          réunis au même endroit.
+        </p>
+        <div class="hero-actions">
+          <p class="hero-count">
+            <b id="total">—</b><span>jeux dans la collection</span>
+          </p>
+          <button id="surprise" class="surprise" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3.5"></rect>
+              <circle cx="9" cy="9" r=".8"></circle>
+              <circle cx="15" cy="15" r=".8"></circle>
+              <circle cx="12" cy="12" r=".8"></circle>
+            </svg>Me surprendre
+          </button>
+        </div>
+        <p id="pick-status" class="sr" role="status"></p>
+      </div>
+      <div class="reel" id="reel" aria-hidden="true"></div>
+    </section>
+    <main class="layout">
+      <aside class="library panel" aria-label="Bibliothèque">
+        <div class="library-head">
+          <div class="library-title">
+            <h2>Explorer</h2>
+            <span id="match-count" class="meta" aria-live="polite"></span>
+          </div>
+          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.4"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg><input id="search" type="search" placeholder="Titre, studio, éditeur, genre…" autocomplete="off"
+              aria-label="Rechercher par titre, développeur, éditeur, genre ou catégorie" /></label>
+          <select id="category" class="select" aria-label="Filtrer par catégorie">
+            <option value="">Toutes les catégories</option>
+          </select>
+        </div>
+        <nav id="game-list" class="game-list" aria-label="Résultats des jeux">
+          <div class="loading">
+            Chargement des dossiers…
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </nav>
+      </aside>
+      <article id="dossier" class="sheet panel" aria-live="polite" aria-busy="true">
+        <div class="loading">Ouverture de la fiche…</div>
+      </article>
+    </main>
+    <footer class="foot">
+      <span>Le synopsis peut révéler l’intrigue ; ouvrez-le lorsque vous êtes
+        prêt.</span><button id="print" class="btn" type="button">Imprimer la fiche</button>
+    </footer>
+  </div>
+  <script>
+    const games = [
+        {
+          "id": 17,
+          "slug": "watch-dogs",
+          "title": "Watch Dogs",
+          "release": "27 May 2014",
+          "developer": "Ubisoft Montreal, with Ubisoft Bucharest, Reflections and other Ubisoft studios",
+          "publisher": "Ubisoft",
+          "genre": "Open-world action-adventure; stealth; third-person shooter",
+          "play_modes": "Single-player; online multiplayer features in the original release",
+          "category": "Action et aventure",
+          "synopsis": "Spoilers : Aiden Pearce, hacker et ancien criminel, perd sa nièce Lena lors d’une attaque déclenchée par un vol de données. Des années plus tard, sa quête de vengeance révèle une conspiration autour de ctOS, réseau qui relie caméras, circulation, téléphones et informations personnelles de Chicago. Aiden protège sa sœur Nicole et son neveu Jackson tout en enquêtant sur le chef criminel Lucky Quinn, la société Blume et les hackers Clara Lille et T-Bone. Quinn avait ordonné l’attaque initiale pour protéger ses secrets; Blume cherche à contrôler l’information et à réduire au silence les hacktivistes de DedSec. À mesure qu’Aiden détourne l’infrastructure de la ville, son obsession met sa famille en danger. L’histoire se conclut par une confrontation avec Quinn et la poursuite d’autres acteurs de ctOS. Piratage, infiltration, conduite et fusillades structurent l’exploration urbaine.",
+          "play_time": "Histoire : environ 20 à 25 h. Missions annexes : 35 à 45 h. Complétion complète : 60 à 80 h.",
+          "minimum_requirements": "Windows 7/8/10/11 (64-bit support on current Steam note); Core 2 Quad Q8400 2.66 GHz or Phenom II X4 940 3.0 GHz; 6 GB RAM; GTX 460 or Radeon HD 5770 (1 GB); DirectX 11; 25 GB storage.",
+          "recommended_requirements": "Eight-core Core i7-3770 3.5 GHz or FX-8350 4.0 GHz; 8 GB RAM; GTX 560 Ti or Radeon HD 7850 (2 GB); DirectX 11; 25 GB storage. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Watch Dogs",
+          "inventory_note": "27 archives BIN (jeu et audio anglais/français) et l’installateur setup-multi16.exe sont présents; aucun script de vérification ni dossier MD5. Taille relevée : 13,56 Go. Le relevé ne précise pas d’édition ni de DLC particuliers.",
+          "item_type": "game",
+          "price_xof": 1500,
+          "repack": {
+            "title": "Watch Dogs v1.06.329 + All DLCs",
+            "version": "v1.06.329",
+            "dlc": "All DLCs, indiqués dans le titre de la page",
+            "bonus": "Aucun contenu bonus séparé annoncé",
+            "size": "Original 26,8 Go ; archive 12,2/12,3 Go avec téléchargement sélectif",
+            "install": "Non indiquée dans les informations de l’édition",
+            "notes": [
+              "La page ne contient ni section « archive Features » ni durée d’installation chiffrée.",
+              "Langues RUS/ENG/MULTI16 ; fichiers de voix et vidéos sélectionnables à l’installation.",
+              "Titre de l’édition : #323 Watch Dogs v1.06.329 + All DLCs."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/243470/",
+              "url": "https://store.steampowered.com/app/243470/"
+            },
+            {
+              "label": "https://www.ubisoft.com/en-us/game/watch-dogs/watch-dogs",
+              "url": "https://www.ubisoft.com/en-us/game/watch-dogs/watch-dogs"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/243470/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/243470/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/243470/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 1,
+          "slug": "assassins-creed-iii-remastered",
+          "title": "Assassin’s Creed III Remastered",
+          "release": "29 March 2019 (PC, PS4, Xbox One; Switch 21 May 2019)",
+          "developer": "Ubisoft Montreal (original); Ubisoft Barcelona and Ubisoft Chengdu (remaster support)",
+          "publisher": "Ubisoft",
+          "genre": "Historical action-adventure; open world; stealth",
+          "play_modes": "Single-player",
+          "category": "Assassin’s Creed",
+          "synopsis": "Spoilers : Dans le présent, Desmond Miles et les Assassins cherchent dans le Grand Temple un moyen d’empêcher une catastrophe solaire. Pour accéder à ses secrets, Desmond revit les souvenirs de Ratonhnhaké:ton, dit Connor, un Kanien’kehá:ka pris dans la Révolution américaine. Le récit commence par Haytham Kenway, qui se révèle être un Templier et le père de Connor. Après la destruction de son village et la mort de sa mère, Connor est formé par Achilles Davenport. Il soutient les révolutionnaires tout en essayant de protéger sa communauté et ses terres; la victoire des Patriots ne lui apporte pas la liberté espérée. Connor finit par vaincre son père puis Charles Lee. Dans le présent, Desmond doit choisir entre sauver l’humanité et laisser Juno être libérée. Le remaster inclut aussi la campagne alternative The Tyranny of King Washington et Assassin’s Creed III: Liberation Remastered.",
+          "play_time": "Campagne : environ 16 à 20 h. Avec beaucoup d’activités annexes : 30 à 40 h. Complétion complète : souvent plus de 50 h.",
+          "minimum_requirements": "Windows 7 SP1 / 8.1 / 10 (64-bit); Intel Core i5-2400 3.1 GHz or AMD FX-6350 3.9 GHz; 8 GB RAM; GeForce GTX 660 or Radeon R9 270X (2 GB); DirectX 11; 45 GB storage (publisher spec).",
+          "recommended_requirements": "1080p/30: Intel Core i5-3470 or AMD FX-8350; 8 GB RAM; GTX 770 (4 GB) or Radeon R9 280X (3 GB). 1080p/60: Intel Core i7-3770K or AMD FX-8350; 8 GB RAM; GTX 970 or Radeon R9 290X. 4K/30: Core i7-4790 or Ryzen 5 1500X; GTX 1070 or Radeon RX Vega 56. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Assassin’s Creed 3 Remastered",
+          "inventory_note": "13 archives BIN (dont les données optionnelles Liberation et l’audio anglais/français), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 13,61 Go. La réédition officielle inclut le jeu, ses DLC originaux et Liberation Remastered.",
+          "item_type": "game",
+          "price_xof": 2000,
+          "repack": {
+            "title": "Assassin's Creed 3: Remastered + Day 1 Patch + All DLCs + AC Liberation",
+            "version": "Remastered + Day 1 Patch",
+            "dlc": "Tous les DLC solo, dont The Tyranny of King Washington ; Assassin’s Creed Liberation Remastered inclus",
+            "bonus": "Assassin’s Creed Liberation Remastered fourni avec le archive",
+            "size": "Original 43,6 Go ; archive 9,1 à 16,7 Go selon composants",
+            "install": "7-18 minutes (depending on your system and selected components)",
+            "notes": [
+              "100 % lossless et MD5 perfect ; rien n’est coupé ni réencodé.",
+              "Téléchargement sélectif : AC Liberation, voix et vidéos des langues inutiles.",
+              "Sous Windows 10, lancer le setup en mode compatibilité Windows 7.",
+              "Au moins 2 Go de RAM libre, virtuelle incluse, sont requis."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://news.ubisoft.com/en-us/article/1OkM6bUhIUP1LTz1bpPaNP/assassins-creed-iii-remastered-pc-specs-unveiled",
+              "url": "https://news.ubisoft.com/en-us/article/1OkM6bUhIUP1LTz1bpPaNP/assassins-creed-iii-remastered-pc-specs-unveiled"
+            },
+            {
+              "label": "https://news.ubisoft.com/en-us/article/3j127HkCtEhM5LPLDH3yX3/assassins-creed-iii-remastered-coming-march-29",
+              "url": "https://news.ubisoft.com/en-us/article/3j127HkCtEhM5LPLDH3yX3/assassins-creed-iii-remastered-coming-march-29"
+            },
+            {
+              "label": "https://store.steampowered.com/app/911400/",
+              "url": "https://store.steampowered.com/app/911400/"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/911400/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/911400/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/911400/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 2,
+          "slug": "assassins-creed-iv-black-flag-jackdaw-edition",
+          "title": "Assassin’s Creed IV: Black Flag (Jackdaw Edition)",
+          "release": "29 October 2013 (original North American launch; PC 19 November 2013)",
+          "developer": "Ubisoft Montreal, with Ubisoft Singapore, Sofia, Annecy, Bucharest, Quebec and Kiev",
+          "publisher": "Ubisoft",
+          "genre": "Historical action-adventure; open-world pirate exploration",
+          "play_modes": "Single-player; original release also offered multiplayer",
+          "category": "Assassin’s Creed",
+          "synopsis": "Spoilers : En 1715, le marin gallois Edward Kenway devient pirate dans l’espoir de s’enrichir. Après avoir tué un Assassin, il prend son identité et se retrouve impliqué dans le projet des Templiers visant l’Observatoire, un artefact capable d’espionner n’importe qui à travers son sang. Sa quête le rapproche de Barbe-Noire, Anne Bonny, Mary Read et d’autres pirates, ainsi que de la Confrérie des Assassins, qui veut empêcher les puissances coloniales de s’emparer de l’artefact. L’ambition d’Edward lui coûte peu à peu ses amis et son équipage. La chute de la république pirate le force à distinguer liberté et intérêt personnel. Il finit par renoncer à l’Observatoire et aide les Assassins. Dans les séquences modernes, un employé d’Abstergo explore les souvenirs d’Edward pour produire un divertissement, révélant la poursuite du conflit entre Assassins et Templiers. Le nom « Jackdaw Edition » désigne un lot dont le contenu bonus dépend de l’édition et de la plateforme.",
+          "play_time": "Campagne : environ 23 à 25 h. Avec activités annexes : autour de 40 h. Complétion complète : 60 à 80 h.",
+          "minimum_requirements": "Windows Vista SP2; Core 2 Quad Q8400 2.6 GHz or Athlon II X4 620 2.6 GHz; 2 GB RAM; GeForce GTX 260 or Radeon HD 4870 (512 MB, Shader Model 4); 30 GB storage.",
+          "recommended_requirements": "Windows Vista SP2; Core i5-2400S 2.5 GHz or Phenom II X4 940 3.0 GHz; 4 GB RAM; GeForce GTX 470 or Radeon HD 5850 (1 GB, Shader Model 5); 30 GB storage. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Assassin’s Creed IV Black Flag – Jackdaw Edition",
+          "inventory_note": "8 archives BIN (jeu, multijoueur optionnel et audio anglais/français), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 7,63 Go. La liste seule ne confirme pas les bonus exacts du lot Jackdaw.",
+          "item_type": "game",
+          "price_xof": 1500,
+          "repack": {
+            "title": "Assassin's Creed IV: Black Flag - Jackdaw Edition",
+            "version": "v1.07 HF AiO with DLC (Jackdaw Edition)",
+            "dlc": "Tous les DLC ; Freedom Cry et Avelin activés après le premier lancement",
+            "bonus": "LowSync Save fourni pour débloquer les Uplay Awards via une sauvegarde",
+            "size": "Original 29,2 Go ; archive 4,9 à 8,6 Go selon composants",
+            "install": "15-35 minutes (depending on your system and selected components)",
+            "notes": [
+              "Basé sur l’ISO RELOADED, Freedom Cry et le update v1.07 HF AiO With DLC.",
+              "Selective download : fichiers multijoueur et packs de voix inutiles.",
+              "Avelin et Freedom Cry s’activent après avoir lancé, quitté puis relancé la campagne.",
+              "Langue de l’interface, des sous-titres et des voix réglable séparément."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/242050/",
+              "url": "https://store.steampowered.com/app/242050/"
+            },
+            {
+              "label": "https://www.ubisoft.com/en-us/game/assassins-creed/iv-black-flag",
+              "url": "https://www.ubisoft.com/en-us/game/assassins-creed/iv-black-flag"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/242050/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/242050/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/242050/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 3,
+          "slug": "call-of-duty-black-ops-ii",
+          "title": "Call of Duty: Black Ops II",
+          "release": "13 November 2012 (North America; 12 November in some regions)",
+          "developer": "Treyarch",
+          "publisher": "Activision",
+          "genre": "First-person shooter; military science fiction",
+          "play_modes": "Campaign, competitive multiplayer and Zombies (mode access varies by edition)",
+          "category": "Call of Duty",
+          "synopsis": "Spoilers : La campagne alterne entre la guerre froide des années 1980 et un nouveau conflit en 2025. Dans le passé, Alex Mason et Frank Woods traquent Raul Menendez, trafiquant d’armes dont la sœur Josefina est morte lors d’une intervention américaine. Menendez transforme ce drame en projet de vengeance mondiale. En 2025, David Mason, fils d’Alex, dirige une unité JSOC contre le mouvement Cordis Die de Menendez. Celui-ci manipule les tensions sociales et détourne des drones militaires pour provoquer une guerre entre les États-Unis et la Chine. Les choix du joueur, les missions Strike Force et le sort de plusieurs personnages modifient les alliances et la conclusion. David finit par affronter Menendez, mais l’issue dépend des décisions prises dans les deux époques; il n’existe donc pas une fin unique.",
+          "play_time": "Campagne : environ 7 à 8 h. Avec missions optionnelles : 10 à 12 h. Zombies et multijoueur sont rejouables sans durée finale.",
+          "minimum_requirements": "Windows Vista SP2 / Windows 7 (XP unsupported); Core 2 Duo E8200 2.66 GHz or Phenom X3 8750 2.4 GHz; 2 GB RAM (32-bit) / 4 GB (64-bit); GeForce 8800GT or Radeon HD 3870 (512 MB); DirectX 9.0c; 16 GB storage; broadband required for activation/multiplayer.",
+          "recommended_requirements": "Steam lists no separate recommended tier. For multiplayer hosting it recommends at least a 2 GHz dual-core processor; other specs are not separately published on the store page. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Call of Duty Black Ops 2",
+          "inventory_note": "18 archives BIN (jeu, composants multijoueur/Zombies optionnels et audio anglais/français), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 17,07 Go. Leur présence ne garantit pas qu’ils sont sélectionnés ou complets.",
+          "item_type": "game",
+          "price_xof": 2500,
+          "repack": {
+            "title": "Call of Duty: Black Ops 2 + 36 DLCs + MP with Bots + Zombie Mode",
+            "version": "MULTi5 ; 36 DLCs",
+            "dlc": "36 DLCs intégrés",
+            "bonus": "Bonus OST ; mod Redacted pour multijoueur avec bots et mode Zombie",
+            "size": "Original 36,8 Go ; archive 8,4 à 26,3 Go selon composants",
+            "install": "Solo : ~15 min (8 cœurs), ~25 min (4 cœurs), ~45 min (2 cœurs). Solo + zombies/multijoueur : ~30 min (8 cœurs), ~45 min (4 cœurs), ~1 h 20 (2 cœurs).",
+            "notes": [
+              "Téléchargement sélectif des fichiers MP/Zombie et des langues.",
+              "Les trois modes doivent être lancés uniquement via les icônes du bureau.",
+              "Le dossier _Language Switcher permet de changer de langue si plusieurs sont installées.",
+              "Au moins 2 Go de RAM libre, virtuelle incluse, sont requis."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/202970/",
+              "url": "https://store.steampowered.com/app/202970/"
+            },
+            {
+              "label": "https://www.callofduty.com/blackops2",
+              "url": "https://www.callofduty.com/blackops2"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/202970/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/202970/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/202970/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 4,
+          "slug": "call-of-duty-black-ops-iii",
+          "title": "Call of Duty: Black Ops III",
+          "release": "6 November 2015",
+          "developer": "Treyarch; Beenox developed the PC version",
+          "publisher": "Activision",
+          "genre": "First-person shooter; science fiction",
+          "play_modes": "Campaign (solo or co-op), multiplayer and Zombies",
+          "category": "Call of Duty",
+          "synopsis": "Spoilers : En 2065, une opération en Éthiopie laisse le protagoniste gravement blessé. Une reconstruction cybernétique et une interface neuronale lui permettent de rejoindre l’équipe de Taylor avec Hendricks. L’enquête sur la disparition de Taylor mène aux ruines de Singapour et à des expériences de la CIA sur les interfaces neuronales. Les souvenirs et visions du protagoniste se mêlent progressivement à ceux de Taylor. L’équipe découvre que les expériences ont connecté les consciences de victimes d’une catastrophe à un réseau numérique. Le voyage raconté par le jeu se révèle finalement être une simulation dans l’interface de Taylor, façonnée par l’activité cérébrale mourante du protagoniste. Hendricks agit dans le monde réel tandis que l’identité du joueur devient incertaine. La conclusion volontairement énigmatique se distingue des récits plus réalistes des premiers Black Ops. La campagne peut se jouer seul ou en coopération jusqu’à quatre.",
+          "play_time": "Campagne : environ 8 à 10 h au premier passage; davantage en coopération, à haute difficulté ou avec les missions bonus. Zombies est un mode à rejouer.",
+          "minimum_requirements": "Windows 7 64-bit; Core i3-530 2.93 GHz or Phenom II X4 810 2.60 GHz; 6 GB RAM; GeForce GTX 470 (1 GB) or Radeon HD 6970 (1 GB); DirectX 11; 100 GB storage.",
+          "recommended_requirements": "Steam lists a four-core Core i5 at 2.3 GHz, 8 GB RAM, GeForce GTX 760 (4 GB) or Radeon R9 280 (3 GB), DirectX 11 and 100 GB storage. Confirm the current Steam page; installed DLC can change the footprint. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Call of Duty Black Ops 3",
+          "inventory_note": "20 archives BIN (jeu, données multijoueur/Zombies optionnelles et audio anglais/français), l’installateur setup-multi10.exe, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 74,65 Go. Les DLC exacts ne sont pas confirmés.",
+          "item_type": "game",
+          "price_xof": 3500,
+          "repack": {
+            "title": "Call of Duty: Black Ops 3 - v100.0.0.0 + All DLCs",
+            "version": "v100.0.0.0",
+            "dlc": "Tous les DLC publiés sont inclus et activés",
+            "bonus": "Multijoueur avec bots via le menu Mods ou l’icône du bureau",
+            "size": "Original 180,3 Go ; archive 42,4 à 113,6 Go selon composants",
+            "install": "~2 h en solo et ~3 h en solo + multijoueur + zombies, sur CPU 4 threads + HDD avec une seule langue ; beaucoup plus rapide sur SSD et CPU plus puissant.",
+            "notes": [
+              "Téléchargement sélectif : SP, SP+MP, SP+ZM ou SP+ZM+MP.",
+              "Le dossier _Language Switcher permet de remplacer localization.txt.",
+              "Le fichier de crack utilisé est PROPER bySoulFlyers.",
+              "Au moins 2 Go de RAM libre, virtuelle incluse, sont requis."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/311210/",
+              "url": "https://store.steampowered.com/app/311210/"
+            },
+            {
+              "label": "https://www.activision.com/games/call-of-duty/call-of-duty-black-ops-3",
+              "url": "https://www.activision.com/games/call-of-duty/call-of-duty-black-ops-3"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/311210/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/311210/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/311210/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 5,
+          "slug": "call-of-duty-modern-warfare-2-2009",
+          "title": "Call of Duty: Modern Warfare 2 (2009)",
+          "release": "10 November 2009 (North America; 12 November Europe)",
+          "developer": "Infinity Ward",
+          "publisher": "Activision",
+          "genre": "First-person shooter; military action",
+          "play_modes": "Campaign, Special Ops co-op and multiplayer",
+          "category": "Call of Duty",
+          "synopsis": "Spoilers : Cinq ans après le premier Modern Warfare, Vladimir Makarov organise un massacre dans un aéroport et fait accuser l’agent infiltré Joseph Allen. La Russie déclare la guerre aux États-Unis et envahit plusieurs villes. La Task Force 141, menée par Price et Soap MacTavish, poursuit Makarov tandis que les Rangers défendent le territoire américain. Le général Shepherd semble coordonner les opérations, mais cherche en réalité à fabriquer une victoire héroïque pour servir sa réputation. Il trahit son unité, tue Ghost et Roach après qu’ils ont récupéré des preuves, puis affronte Price et Soap en Afghanistan. Soap tue Shepherd; Price et Nikolai s’échappent, laissant la poursuite de Makarov ouverte pour la suite. Le jeu propose aussi des missions Spec Ops en coopération et un mode multijoueur compétitif.",
+          "play_time": "Campagne : environ 6 à 7 h. Campagne et Spec Ops : 10 à 15 h selon la difficulté et le jeu en coopération.",
+          "minimum_requirements": "Windows XP/Vista/7; Pentium 4 3.2 GHz or Athlon 64 3200+; 1 GB RAM (XP) / 2 GB (Vista/7); GeForce 6600GT or Radeon 1600XT; DirectX 9.0c; 12 GB storage.",
+          "recommended_requirements": "Steam lists higher-end targets of a dual-core 2.4 GHz CPU, 2 GB RAM, GeForce 7800 / Radeon X1800-class graphics and 12 GB storage; a dual-core 2 GHz CPU is recommended for hosting co-op/multiplayer. These are legacy specs and modern OS compatibility is not guaranteed by the original requirements. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Call of Duty Modern Warfare 2",
+          "inventory_note": "15 archives BIN (jeu, multijoueur optionnel et langues), l’installateur setup-setup7.exe, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 9,69 Go. Vérifier les composants sélectionnés dans l’installateur.",
+          "item_type": "game",
+          "price_xof": 1500,
+          "repack": {
+            "title": "Call of Duty: Modern Warfare 2 + 2 DLC",
+            "version": "MULTi7",
+            "dlc": "Stimulus Package et Resurgence Pack, soit 692 Mo de fichiers multijoueur ajoutés",
+            "bonus": "Aucun contenu bonus séparé annoncé",
+            "size": "Original 40,6 Go ; archive 6,6 à 8,4 Go pour une seule langue",
+            "install": "40-80 minutes (depending on your system, selected language and components)",
+            "notes": [
+              "Basé sur l’ISO PROPHET avec les deux DLC multijoueur ajoutés.",
+              "Téléchargement sélectif des langues, fichiers MP et vidéo d’accroche MW1.",
+              "Espace disque : 12 Go après installation, environ 22 Go pendant l’installation."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/10180/",
+              "url": "https://store.steampowered.com/app/10180/"
+            },
+            {
+              "label": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/10180/manuals/CODMW2_Manual.pdf",
+              "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/10180/manuals/CODMW2_Manual.pdf"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/10180/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/10180/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/10180/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 6,
+          "slug": "call-of-duty-modern-warfare-2-campaign-remastered",
+          "title": "Call of Duty: Modern Warfare 2 Campaign Remastered",
+          "release": "30 April 2020 on PC (PS4 31 March 2020)",
+          "developer": "Beenox (remaster); original campaign by Infinity Ward",
+          "publisher": "Activision",
+          "genre": "First-person shooter; military action",
+          "play_modes": "Single-player campaign only",
+          "category": "Call of Duty",
+          "synopsis": "Spoilers : Cette version reprend la campagne de Modern Warfare 2 (2009) avec des modèles, textures, éclairages et sons remastérisés. Le massacre organisé par Makarov avec l’agent Joseph Allen déclenche une invasion russe des États-Unis. Price et la Task Force 141 traquent Makarov pendant que les forces américaines défendent Washington. Ils découvrent que le général Shepherd a manipulé le conflit pour se fabriquer une victoire patriotique. Shepherd tue Ghost et Roach après leur découverte; Price et Soap le poursuivent jusqu’en Afghanistan. Soap le tue et s’enfuit avec Price et Nikolai. Les principales missions et scènes de la campagne originale sont conservées. Cette édition ne contient ni le multijoueur ni les missions Spec Ops du jeu de 2009 : c’est une expérience solo centrée sur l’histoire.",
+          "play_time": "Campagne : environ 6 à 7 h. Rejouer à haute difficulté et trouver les renseignements peut porter la durée à 8–10 h.",
+          "minimum_requirements": "Windows 7 64-bit; Core i3-4340 or FX-6300; 8 GB RAM; GTX 670 / GTX 1650 or Radeon HD 7950; DirectX 11; 80 GB storage (check Activision support for current detailed spec).",
+          "recommended_requirements": "Windows 10 64-bit; Core i5-2400 or Ryzen R5 1600X; 12 GB RAM; GTX 970 / GTX 1660 or Radeon R9 390 / RX 580; DirectX 11; 80 GB storage. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Call of Duty Modern Warfare 2 – Campaign Remastered",
+          "inventory_note": "9 archives BIN (sept archives de jeu et l’audio anglais/français), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 38,35 Go. La version remastérisée officielle ne comprend que la campagne solo.",
+          "item_type": "game",
+          "price_xof": 1500,
+          "repack": {
+            "title": "Call of Duty: Modern Warfare 2 - Campaign Remastered - v1.1.2.1279292",
+            "version": "v1.1.2.1279292",
+            "dlc": "Campagne remasterisée uniquement ; aucun DLC annoncé sur la page",
+            "bonus": "REG-file de changement de langue dans _Language Switcher",
+            "size": "Original 65 Go ; archive 37,4 à 43,4 Go selon langues",
+            "install": "~13 min sur CPU 16 threads, ~22 min sur 8 threads, ~40 min sur 4 threads, pour une seule langue audio.",
+            "notes": [
+              "Crack Extern V3 appliqué.",
+              "Si le jeu plante après l’écran de démarrage : exécuter MW2CR_Old_Crack_Run_Once.exe puis MW2CR.exe.",
+              "Certains antivirus suppriment .build.info à la racine du jeu.",
+              "Espace disque : 65 Go après installation, 71 Go pendant."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://blog.activision.com/call-of-duty/2020-03/Announcing-Call-of-Duty-Modern-Warfare-2-Campaign-Remastered",
+              "url": "https://blog.activision.com/call-of-duty/2020-03/Announcing-Call-of-Duty-Modern-Warfare-2-Campaign-Remastered"
+            },
+            {
+              "label": "https://support.activision.com/modern-warfare-2-remastered",
+              "url": "https://support.activision.com/modern-warfare-2-remastered"
+            },
+            {
+              "label": "https://news.blizzard.com/en-us/article/23405230/rejoin-an-epic-cast-in-modern-warfare-2-campaign-remastered",
+              "url": "https://news.blizzard.com/en-us/article/23405230/rejoin-an-epic-cast-in-modern-warfare-2-campaign-remastered"
+            }
+          ],
+          "coverUrl": "https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/callofduty/body/MW2R_SS_Battle.jpg",
+          "coverFallbackUrl": "https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/callofduty/body/MW2R_SS_FavelaGameplay.jpg",
+          "coverProvider": "Activision",
+          "officialUrl": "https://blog.activision.com/call-of-duty/2020-03/Call-of-Duty-Modern-Warfare-2-Campaign-Remastered-Returns",
+          "officialLabel": "Annonce officielle Activision"
+        },
+        {
+          "id": 7,
+          "slug": "call-of-duty-modern-warfare-3-2011",
+          "title": "Call of Duty: Modern Warfare 3 (2011)",
+          "release": "8 November 2011",
+          "developer": "Infinity Ward and Sledgehammer Games; Raven Software supported multiplayer",
+          "publisher": "Activision",
+          "genre": "First-person shooter; military action",
+          "play_modes": "Campaign, Special Ops co-op and multiplayer",
+          "category": "Call of Duty",
+          "synopsis": "Spoilers : L’histoire reprend après la trahison de Shepherd. Soap et Price échappent à leurs poursuivants alors que Makarov déclenche une guerre ouverte. Plusieurs soldats sont jouables : Yuri, un ancien allié de Makarov qui rejoint Price; Frost et Sandman, membres de Delta Force; et une équipe du SAS. Leurs opérations traversent New York, Londres, Paris et Berlin. Makarov emploie des armes chimiques et cherche à rendre le conflit entre la Russie et l’Occident irréversible. Le passé de Yuri, notamment sa présence lors du massacre de l’aéroport, nourrit la méfiance de Price. L’équipe sauve le président russe et sa fille afin d’obtenir un traité de paix, mais Makarov attaque ensuite Price dans un hôtel de Dubaï. Yuri se sacrifie; Price élimine enfin Makarov et clôt la trilogie. Spec Ops et le multijoueur prolongent la campagne.",
+          "play_time": "Campagne : environ 6 à 7 h. Avec Spec Ops : 10 à 15 h selon la difficulté. Le multijoueur est sans durée fixe.",
+          "minimum_requirements": "Windows XP/Vista/7; Core 2 Duo E6600 or Phenom X3 8750; 2 GB RAM; GeForce 8600GT (256 MB) or Radeon X1950 (256 MB); DirectX 9.0c; 16 GB storage.",
+          "recommended_requirements": "Steam's legacy requirements call for a Core 2 Duo E6600 or Phenom X3 8750 or better, 2 GB RAM, Shader Model 3.0 GPU with 256 MB VRAM and 16 GB storage. Check the linked Steam page for exact notes; this is a 2011 baseline. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Call of Duty Modern Warfare 3",
+          "inventory_note": "7 archives BIN (jeu et audio anglais/français), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 11,72 Go.",
+          "item_type": "game",
+          "price_xof": 1500,
+          "repack": {
+            "title": "Call of Duty: Modern Warfare 3 - v1.9.461 + All DLCs",
+            "version": "v1.9.461",
+            "dlc": "Tous les DLC ; campagne et toutes les missions Special Ops des DLC disponibles",
+            "bonus": "Aucun contenu bonus séparé annoncé",
+            "size": "Original 54,6 Go ; archive 10,8 à 11,1 Go pour une seule langue",
+            "install": "20-60 minutes (depending on your system and selected language)",
+            "notes": [
+              "Basé sur l’ISO MULTi6-PLAZA.",
+              "Téléchargement sélectif des packs de langues.",
+              "Espace disque après installation : 18 Go.",
+              "Au moins 2 Go de RAM libre, virtuelle incluse, sont requis."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/115300/",
+              "url": "https://store.steampowered.com/app/115300/"
+            },
+            {
+              "label": "https://investor.activision.com/news-releases/news-release-details/welcome-new-war-call-dutyr-modern-warfarer-3-2011s-most",
+              "url": "https://investor.activision.com/news-releases/news-release-details/welcome-new-war-call-dutyr-modern-warfarer-3-2011s-most"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/115300/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/115300/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/115300/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 19,
+          "slug": "grand-theft-auto-iii-the-definitive-edition",
+          "title": "Grand Theft Auto III – The Definitive Edition",
+          "release": "11 November 2021 (Definitive Edition; trilogy release)",
+          "developer": "Grove Street Games (Definitive Edition); original by DMA Design / Rockstar North",
+          "publisher": "Rockstar Games",
+          "genre": "Open-world action-adventure; crime",
+          "play_modes": "Single-player",
+          "category": "Grand Theft Auto",
+          "synopsis": "Claude is betrayed by his partner Catalina during a bank robbery and left for dead. He survives, is arrested, and escapes during a prison transfer when the Colombian Cartel attacks the convoy. In Liberty City, Claude takes jobs for the Leone crime family, corrupt officials and rival criminal groups while trying to find Catalina. His work exposes a cartel operation manufacturing the drug SPANK, and he becomes entangled with the Yakuza and with media mogul Donald Love. Claude eventually discovers Catalina’s plan to control the city through the cartel and the kidnapped Maria. He storms the dam where the cartel is operating, destroys the drug supply, and confronts Catalina. She falls from a helicopter during the escape; Claude leaves with Maria, whose fate remains ambiguous after a gunshot is heard. The remaster updates the 2001 3D open-world game with modernized controls, lighting, weather and higher-resolution assets.",
+          "play_time": "Histoire : environ 15 à 20 h. Missions annexes et objets à trouver : autour de 25 à 35 h.",
+          "minimum_requirements": "Windows 10 64-bit; Intel Core i5-6600K or AMD FX-6300; 8 GB RAM; GTX 760 (2 GB) or Radeon R9 280 (3 GB); 45 GB storage. Rockstar account and internet connection are required for activation and periodic entitlement checks in the official release.",
+          "recommended_requirements": "Windows 10 64-bit; Intel Core i7-2700K or Ryzen 5 2600; 16 GB RAM; GTX 970 (4 GB) or Radeon RX 570 (4 GB); 45 GB storage.",
+          "folder_name": "GTA III - Definitive Edition.rar",
+          "inventory_note": "Archive RAR GTA III - Definitive Edition.rar de 4 321 883 750 octets (4,32 Go) présente à la racine de la collection. Elle n'a pas été extraite ni validée; son nom ne prouve pas qu'elle contient les deux autres jeux de la trilogie.",
+          "item_type": "archive",
+          "price_xof": 2000,
+          "repack": {
+            "title": "Grand Theft Auto: The Trilogy - The Definitive Edition",
+            "version": "v1.112.48699928 ; variante « Barbra Streisand » v1.0.0.14296",
+            "dlc": "Trilogie complète incluant GTA III ; la variante Barbra Streisand ajoute No Outlines, Water Ripple Fix, Fog Distance Fix, Better Rain et le correctif de la mission Gun Runner",
+            "bonus": "Lanceur personnalisé permettant DX11 ou DX12 ; correctif Windows 7 référencé dans le titre",
+            "size": "Original 31,8/33,9 Go ; archive 22,8/21,2 Go selon variante",
+            "install": "Variante standard : 16 min sur CPU 32 threads à 1 h 30 sur CPU 4 threads. Variante Barbra Streisand : 7 min sur CPU 24 threads à 40 min sur CPU 4 threads.",
+            "notes": [
+              "Aucune page édition dédiée à GTA III seul n’a été trouvée ; cette page couvre la trilogie.",
+              "L’archive locale n’ayant pas été extraite, la variante correspondante ne peut pas être confirmée.",
+              "Alternative : Original Trilogy + Definitive Edition Project Modpack, 8-15 min, mais il s’agit de mods non officiels.",
+              "Le lanceur personnalisé permet de choisir DirectX 11 ou DirectX 12."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Rockstar: Trilogy announcement and release",
+              "url": "https://www.rockstargames.com/intl/newswire/article/25ak3481oa1384/grand-theft-auto-the-trilogy-the-definitive-edition-now-available"
+            },
+            {
+              "label": "Rockstar Support: GTA III Definitive Edition PC requirements",
+              "url": "https://support.rockstargames.com/articles/6xQSycET7v6xoNOvmRUjX1/grand-theft-auto-iii-the-definitive-edition-pc-system-requirements"
+            },
+            {
+              "label": "Steam: Grand Theft Auto III – The Definitive Edition",
+              "url": "https://store.steampowered.com/app/1546970/"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/1546970/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/1546970/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/1546970/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 9,
+          "slug": "grand-theft-auto-iv-the-complete-edition",
+          "title": "Grand Theft Auto IV: The Complete Edition",
+          "release": "29 April 2008 (initial console launch); Windows 2 December 2008; Complete Edition update 19 March 2020",
+          "developer": "Rockstar North",
+          "publisher": "Rockstar Games",
+          "genre": "Open-world action-adventure; crime drama",
+          "play_modes": "Single-player; original version included multiplayer",
+          "category": "Grand Theft Auto",
+          "synopsis": "Spoilers : Niko Bellic arrive à Liberty City après que son cousin Roman lui a promis richesse et réussite. Le rêve est mensonger : Roman est endetté et menacé par des criminels. Niko, ancien soldat hanté par un massacre de guerre, travaille pour différents gangs tout en cherchant l’homme qui a trahi son unité. Ses décisions déterminent notamment le sort de Roman ou de Kate et la manière dont il règle ses comptes avec Dimitri Rascalov. La vengeance ne peut lui rendre les personnes ni la vie qu’il a perdues. L’édition Complete Edition officielle ajoute deux histoires parallèles : The Lost and Damned, centrée sur le motard Johnny Klebitz, et The Ballad of Gay Tony, centrée sur Luis Lopez et l’imprésario Tony Prince. Le nom du dossier indique désormais The Complete Edition, sans que la liste des fichiers permette de vérifier la présence effective des deux épisodes.",
+          "play_time": "GTA IV : environ 25 à 30 h. Avec les deux épisodes de Complete Edition : 45 à 55 h. Les activités annexes augmentent le total.",
+          "minimum_requirements": "Published Complete Edition listing: Windows 10 64-bit; Core 2 Duo 1.8 GHz or Athlon X2 64 2.4 GHz; 1.5 GB RAM; GeForce 7900 / Radeon X1900 (256 MB); DirectX 9.0c; 22 GB storage.",
+          "recommended_requirements": "The current Steam listing does not provide a distinct recommended spec tier. The original game’s manuals offered higher targets, but compatibility/performance depends heavily on the PC port and current patch; treat the listed minimum as a legacy baseline, not a guarantee. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Grand Theft Auto IV The Complete Edition",
+          "inventory_note": "8 archives BIN (jeu et modpack optionnel), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 13,61 Go. Le nom du dossier indique The Complete Edition, mais la liste des fichiers ne permet pas de confirmer la présence de The Lost and Damned et The Ballad of Gay Tony; le modpack n’est pas un DLC officiel.",
+          "item_type": "game",
+          "price_xof": 2000,
+          "repack": {
+            "title": "GTA 4 / Grand Theft Auto IV: The Complete Edition + mods",
+            "version": "v1.2.0.43 (Rockstar Club) ; second bloc PROPHET Update 8 / Update 3",
+            "dlc": "Complete Edition : The Lost and Damned et The Ballad of Gay Tony ; Radio Downgrader avec anciennes et nouvelles playlists",
+            "bonus": "Vanilla Fixes Modpack v1.6.2 en option, DXVK/DxWrapper, Xliveless 0.999b7, localisation russe optionnelle",
+            "size": "Original 25,6 Go ; archive 13,2/13,6 Go ; second bloc 13,3 Go",
+            "install": "Bloc v1.2.0.43 : ~15 min sur 8 threads, ~30 min sur 4 threads. Bloc PROPHET : ~15 min sur 8 cœurs, ~30 min sur 4 cœurs, ~40 min sur 2 cœurs.",
+            "notes": [
+              "Le modpack Vanilla Fixes est un téléchargement facultatif ; les deux variantes de radio sont dans les archives principales.",
+              "Le dossier _Wrappers contient DXVK et DxWrapper pour améliorer les performances.",
+              "La langue se change en copiant commandline.txt depuis _Language Changer.",
+              "Deux blocs « archive Features » coexistent sur la page avec des base sources différentes."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/12210/",
+              "url": "https://store.steampowered.com/app/12210/"
+            },
+            {
+              "label": "https://www.rockstargames.com/games/IV",
+              "url": "https://www.rockstargames.com/games/IV"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/12210/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/12210/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/12210/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 10,
+          "slug": "grand-theft-auto-v",
+          "title": "Grand Theft Auto V (Legacy)",
+          "release": "17 September 2013 (PS3/Xbox 360); Windows 14 April 2015; later PC editions updated subsequently",
+          "developer": "Rockstar North",
+          "publisher": "Rockstar Games",
+          "genre": "Open-world action-adventure; crime satire",
+          "play_modes": "Single-player Story Mode and GTA Online (edition/service dependent)",
+          "category": "Grand Theft Auto",
+          "synopsis": "Spoilers : À Los Santos, trois hommes voient leurs trajectoires se croiser. Michael De Santa, braqueur retraité sous protection des témoins, retourne au crime par ennui et par nécessité. Franklin Clinton veut sortir d’une vie sans avenir, tandis que Trevor Philips, imprévisible et violent, croyait Michael mort depuis un braquage raté. Un premier travail réunit Franklin et Michael puis ramène Trevor en ville. Ensemble, ils réalisent des coups pour des agences gouvernementales corrompues et planifient le braquage du dépôt fédéral. Le joueur peut choisir à la fin de tuer l’un des trois ou de les aider à affronter leurs ennemis; la voie de survie réunit le trio sans changer les institutions qui exploitent Los Santos. GTA Online est une carrière criminelle multijoueur à part, évolutive et distincte de l’histoire solo.",
+          "play_time": "Histoire : environ 30 à 35 h. Avec activités et objets à trouver : 50 à 80 h. Le 100 % peut dépasser 80 h; GTA Online est sans fin fixe.",
+          "minimum_requirements": "The folder is identified as the Legacy build by its name. Legacy PC minimum: Windows 8.1/7 64-bit; Core 2 Quad Q6600 or Phenom 9850; 4 GB RAM; 1 GB GTX 9800 GT / HD 4870; 65 GB storage. The Enhanced edition uses different requirements (Windows 10, i7-4770/FX-9590, 8 GB RAM, GTX 1630/RX 6400, SSD and 105 GB), which do not apply unless the installed build is Enhanced.",
+          "recommended_requirements": "Legacy recommended-era target: Windows 8.1 64-bit; Core i5-3470 or FX-8350; 8 GB RAM; GTX 660 / Radeon HD 7870 (2 GB); 65 GB. Enhanced edition: Windows 11; i5-9600K/Ryzen 5 3600; 16 GB RAM; RTX 3060/RX 6600 XT; SSD with DirectStorage and 105 GB. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Grand Theft Auto V Legacy",
+          "inventory_note": "10 archives BIN (jeu et contenu bonus optionnel), deux lanceurs d’installation (setup.exe et setup_proper.exe), le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 53,71 Go. Le nom du dossier identifie la version PC Legacy.",
+          "item_type": "game",
+          "price_xof": 3000,
+          "repack": {
+            "title": "Grand Theft Auto V / GTA 5 (Legacy) - v1.0.3725.0/1.72 + Bonus Content",
+            "version": "v1.0.3725.0/1.72 Legacy, BuildID 21197051",
+            "dlc": "Tous les fichiers DLC et multijoueur sont conservés ; le multijoueur reste indisponible malgré le numéro de build",
+            "bonus": "Brady Guide, soundtracks et stations radio, carte satellite, fonds d’écran et 3 OST bonus, soit 3,2 Go",
+            "size": "Original 122,2 Go ; archive 51,2/53,7 Go selon composants",
+            "install": "from ~35 minutes (on 24-threads CPU + SSD) up to 1.5 hours on 8-threads CPU + HDD, depending on selected components",
+            "notes": [
+              "Émulation SCE Mr.Goldberg appliquée.",
+              "Le contenu bonus peut être ignoré au téléchargement.",
+              "Espace disque : jusqu’à 122,2 Go après installation et 134,3 Go pendant.",
+              "Au moins 6 Go de RAM libre, virtuelle incluse, sont requis."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/3240220/",
+              "url": "https://store.steampowered.com/app/3240220/"
+            },
+            {
+              "label": "https://www.rockstargames.com/gta-v",
+              "url": "https://www.rockstargames.com/gta-v"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/3240220/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/3240220/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/3240220/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 11,
+          "slug": "hollow-knight",
+          "title": "Hollow Knight",
+          "release": "24 February 2017",
+          "developer": "Team Cherry",
+          "publisher": "Team Cherry",
+          "genre": "2D action-adventure; Metroidvania",
+          "play_modes": "Single-player",
+          "category": "Hollow Knight",
+          "synopsis": "Spoilers : Un petit Chevalier sans nom descend dans Hallownest, royaume d’insectes ruiné par l’Infection. Autrefois prospère sous le Roi pâle, Hallownest a été ravagé par la Radiance, divinité ancestrale qui reprend le contrôle des esprits. Le Roi a créé le Hollow Knight pour l’enfermer, mais le réceptacle n’était pas entièrement vide et l’Infection s’est échappée. En explorant les ruines, le Chevalier rencontre Hornet et découvre qu’il est lui-même l’un des nombreux réceptacles abandonnés dans l’Abîme. Selon les révélations et les choix du joueur, il peut remplacer le Hollow Knight comme sceau, affronter la Radiance avec l’aide de Hornet ou accéder à d’autres dénouements liés au Vide. Le récit se révèle dans les lieux, les objets et les paroles parfois peu fiables des personnages. Les extensions gratuites ajoutent notamment la Troupe Grimm et le défi Godmaster.",
+          "play_time": "Fin principale : environ 25 à 35 h pour une première partie. Contenu majeur : 40 à 50 h. Complétion à 112 % : souvent plus de 60 h.",
+          "minimum_requirements": "Windows 10 version 21H1 (64-bit); Core i3-3240 or AMD FX-4300; 4 GB RAM; GTX 560 Ti (1 GB) or Radeon HD 7750 (1 GB); DirectX 10; 9 GB storage.",
+          "recommended_requirements": "Windows 10 version 21H1 (64-bit); Core i5-3470; 8 GB RAM; GTX 1050 (2 GB) or Radeon R9 380 (2 GB); DirectX 10; 9 GB storage. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Hollow Knight",
+          "inventory_note": "5 archives BIN (jeu et bande originale optionnelle), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 0,99 Go.",
+          "item_type": "game",
+          "price_xof": 500,
+          "repack": {
+            "title": "Hollow Knight - v1.5.68.11808 + 2 Bonus Soundtracks",
+            "version": "v1.5.68.11808",
+            "dlc": "Aucun DLC annoncé sur la page",
+            "bonus": "2 bandes-son bonus en MP3 en téléchargement sélectif ; OST FLAC rippée sans réencodage",
+            "size": "Original 2 Go ; archive 814 Mo/1 Go",
+            "install": "2 minutes",
+            "notes": [
+              "Basé sur l’ISO CODEX v1.5.68.11808.",
+              "100 % lossless et MD5 perfect.",
+              "Langue modifiable dans les paramètres du jeu."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/367520/",
+              "url": "https://store.steampowered.com/app/367520/"
+            },
+            {
+              "label": "https://www.teamcherry.com.au/hollowknight",
+              "url": "https://www.teamcherry.com.au/hollowknight"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/367520/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/367520/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/367520/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 12,
+          "slug": "hollow-knight-silksong",
+          "title": "Hollow Knight: Silksong",
+          "release": "4 September 2025",
+          "developer": "Team Cherry",
+          "publisher": "Team Cherry",
+          "genre": "2D action-adventure; Metroidvania",
+          "play_modes": "Single-player",
+          "category": "Hollow Knight",
+          "synopsis": "Spoilers limités au point de départ : Hornet, princesse-protectrice de Hallownest, est capturée puis emmenée à Pharloom, royaume déchu gouverné par la soie et le chant. Elle se réveille au bas de ce pays inconnu et doit gravir les régions jusqu’à la citadelle. Son pèlerinage croise des chasseurs, des voyageurs et des communautés soumises à des rites étranges. La capture de Hornet devient une enquête sur la soie, l’ordre de Pharloom et ses propres origines. Rapide et agile, elle combat avec son aiguille, du fil et des outils fabriqués, selon un style différent du Chevalier du premier jeu. Des quêtes révèlent les couches sociales du royaume. Plusieurs dénouements et défis tardifs donnent à l’histoire une portée différente selon les choix et les secrets découverts.",
+          "play_time": "Estimation communautaire encore variable : environ 20 à 30 h pour une fin principale. Les quêtes annexes et fins supplémentaires prolongent fortement l’aventure.",
+          "minimum_requirements": "Windows 10 version 21H1 or newer (64-bit); Core i3-3240 or AMD FX-4300; 4 GB RAM; GTX 560 Ti (1 GB) or Radeon HD 7750 (1 GB); DirectX 10; 8 GB storage.",
+          "recommended_requirements": "Windows 10 version 21H1 or newer (64-bit); Core i5-3470; 8 GB RAM; GTX 1050 (2 GB) or Radeon R9 380 (2 GB); DirectX 10; 8 GB storage. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Hollow Knight Silksong",
+          "inventory_note": "4 archives BIN, l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 1,65 Go. Aucune bande originale optionnelle n’est présente.",
+          "item_type": "game",
+          "price_xof": 1000,
+          "repack": {
+            "title": "Hollow Knight: Silksong - v1.0.28324",
+            "version": "v1.0.28324",
+            "dlc": "Aucun DLC annoncé sur la page",
+            "bonus": "Aucun contenu bonus annoncé",
+            "size": "Original 2,2 Go ; archive 1,6 Go",
+            "install": "1-2 minutes",
+            "notes": [
+              "Basé sur l’ISO FLT.",
+              "100 % lossless et MD5 perfect ; rien n’est coupé ni réencodé.",
+              "Espace disque après installation : 7,6 Go."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/1030300/",
+              "url": "https://store.steampowered.com/app/1030300/"
+            },
+            {
+              "label": "https://www.teamcherry.com.au/",
+              "url": "https://www.teamcherry.com.au/"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/1030300/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/1030300/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/1030300/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 8,
+          "slug": "forza-horizon-3-ultimate-edition",
+          "title": "Forza Horizon 3 Ultimate Edition",
+          "release": "27 September 2016",
+          "developer": "Playground Games",
+          "publisher": "Microsoft Studios / Xbox Game Studios",
+          "genre": "Open-world arcade/simulation racing",
+          "play_modes": "Solo; online multiplayer and campaign co-op when services are available",
+          "category": "Jeux de course",
+          "synopsis": "Vue d’ensemble : En Australie, le joueur dirige le festival Horizon au lieu d’incarner un pilote débutant. Il développe l’événement, recrute une équipe, attire des fans et choisit où installer de nouveaux avant-postes. La progression consiste à élargir le festival grâce à des courses sur route et hors-piste, des défis de cascade et des épreuves spectaculaires contre des avions ou des bateaux. Il ne s’agit pas d’un récit linéaire : la campagne est une suite d’étapes de course et de gestion qui conduit à une grande finale. La carte traverse les plages, les villes côtières, la forêt tropicale et l’Outback. La collection de voitures, les réglages, les créations de courses, les défis et les convois en ligne offrent l’essentiel des activités annexes.",
+          "play_time": "Environ 20 à 30 h pour les étapes centrales du festival; 50 h ou davantage pour une large part des courses et des voitures. La conduite libre n’a pas de fin fixe.",
+          "minimum_requirements": "Windows 10 64-bit (Anniversary Update); Core i3-4170; 8 GB RAM; GeForce GT 740 or Radeon R7 250X (2 GB); DirectX 12; 55 GB storage.",
+          "recommended_requirements": "Core i7-3820; 12 GB RAM; GeForce GTX 970 / GTX 1060 or Radeon R9 290X / RX 480 (4 GB); Windows 10 64-bit; 55 GB storage. PC requirements were published for the Windows Store version. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Forza Horizon 3 Ultimate Edition",
+          "inventory_note": "8 archives BIN (jeu, vidéos 4K optionnelles et voix française optionnelle), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 29,22 Go. Le nom du dossier indique l’Ultimate Edition; les contenus bonus ne sont pas confirmés par la liste des fichiers. Le jeu a été retiré de sa boutique numérique d’origine; l’activation peut dépendre des services du compte.",
+          "item_type": "game",
+          "price_xof": 2500,
+          "repack": {
+            "title": "Forza Horizon 3: Ultimate Edition - v1.0.125.2 + 79 DLCs",
+            "version": "v1.0.125.2",
+            "dlc": "79 DLCs inclus et activés",
+            "bonus": "Aucun contenu bonus séparé annoncé",
+            "size": "Original jusqu’à 62,5 Go ; archive 27 à 30,7 Go",
+            "install": "10-40 minutes (depending on your system)",
+            "notes": [
+              "L’installeur enregistre normalement le jeu ; sinon exécuter InstallApp.exe dans le dossier installé.",
+              "Le jeu se lance via la recherche Windows ; l’icône du bureau ne fonctionne pas.",
+              "Téléchargement sélectif des vidéos 4K et des packs de voix ; anglais inclus par défaut.",
+              "Langue modifiable dans uwp_emu.xml."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://news.xbox.com/en-us/2016/09/27/forza-horizon-3-available-worldwide-xbox-one-windows-10-pc/",
+              "url": "https://news.xbox.com/en-us/2016/09/27/forza-horizon-3-available-worldwide-xbox-one-windows-10-pc/"
+            },
+            {
+              "label": "https://news.xbox.com/en-us/2016/08/30/forza-horizon-3-gone-gold-announcement/",
+              "url": "https://news.xbox.com/en-us/2016/08/30/forza-horizon-3-gone-gold-announcement/"
+            },
+            {
+              "label": "https://www.pcgamingwiki.com/wiki/Forza_Horizon_3",
+              "url": "https://www.pcgamingwiki.com/wiki/Forza_Horizon_3"
+            }
+          ],
+          "coverUrl": "https://news.xbox.com/wp-content/uploads/sites/2/ForzaHorizon3_E3PressKit_GorgeBuggies_WM.jpg",
+          "coverFallbackUrl": "https://xboxwire.thesourcemediaassets.com/sites/2/FH3Side.jpg",
+          "coverProvider": "Xbox",
+          "officialUrl": "https://news.xbox.com/en-us/2016/06/13/forza-horizon-3-xbox-one-windows-10-pc/",
+          "officialLabel": "Informations officielles Xbox"
+        },
+        {
+          "id": 15,
+          "slug": "rise-of-the-tomb-raider-20-year-celebration",
+          "title": "Rise of the Tomb Raider: 20 Year Celebration",
+          "release": "10 November 2015 (initial Xbox launch); Windows 28 January 2016; 20 Year Celebration edition 11 October 2016",
+          "developer": "Crystal Dynamics; Eidos-Montréal; PC port by Nixxes",
+          "publisher": "Square Enix (original); Crystal Dynamics on current Steam listing",
+          "genre": "Action-adventure; exploration; survival",
+          "play_modes": "Single-player; optional co-op Endurance mode",
+          "category": "Tomb Raider",
+          "synopsis": "Spoilers : Après Tomb Raider (2013), Lara cherche à prouver l’existence du secret surnaturel d’immortalité étudié par son père, discrédité puis mort. Ses recherches l’emmènent en Sibérie, où Trinity convoite la Source divine cachée dans la cité de Kitej. Lara est accompagnée de Jonah tandis que Konstantin, commandant de Trinity, capture leurs proches. Elle découvre que les descendants du Prophète protègent la Source depuis des siècles et que son pouvoir transforme les personnes exposées en êtres immortels mais tourmentés. Lara détruit l’artefact plutôt que de laisser Trinity le militariser, puis s’échappe de Kitej. L’édition 20 Year Celebration comprend le jeu et le Season Pass : le récit Blood Ties dans le manoir Croft, Lara’s Nightmare, Baba Yaga, Cold Darkness Awakened, Endurance en coopération, des tenues, des armes et une difficulté supplémentaire.",
+          "play_time": "Histoire : environ 12 à 15 h. Avec les tombeaux et quêtes : 25 à 35 h. Presque tout terminer : 40 à 50 h.",
+          "minimum_requirements": "Windows 7 64-bit; Core i3-2100 or AMD equivalent; 6 GB RAM; GTX 650 2 GB or Radeon HD 7770 2 GB; DirectX 11; 25 GB storage.",
+          "recommended_requirements": "Windows 10 64-bit; Core i7-3770K; 8 GB RAM; GTX 980 Ti at 1440p or GTX 970 at 1080p; DirectX 11; 25 GB storage. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Rise of the Tomb Raider 20 Year Celebration",
+          "inventory_note": "6 archives BIN (jeu et audio anglais/français), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 13,49 Go. Confirmer les extensions dans la liste des composants de l’installateur.",
+          "item_type": "game",
+          "price_xof": 1500,
+          "repack": {
+            "title": "Rise of the Tomb Raider: 20 Year Celebration - v1.0.1.2 GOG + All DLCs",
+            "version": "v1.0.1.2 GOG",
+            "dlc": "Tous les DLC inclus et activés",
+            "bonus": "Registre GOG conservé pour la compatibilité avec d’éventuels patchs GOG",
+            "size": "Original 31,5 Go ; archive 12,9 à 20 Go selon langues",
+            "install": "~7 minutes sur CPU 16 threads, ~12 minutes sur 8 threads, ~16 minutes sur 4 threads, pour une seule langue.",
+            "notes": [
+              "Basé sur la version GOG v1.0.1.2.",
+              "Téléchargement sélectif des langues.",
+              "Langue modifiable dans le jeu ou via le dossier _Language Switcher."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/391220/",
+              "url": "https://store.steampowered.com/app/391220/"
+            },
+            {
+              "label": "https://www.tombraider.com/games/rise-of-the-tomb-raider",
+              "url": "https://www.tombraider.com/games/rise-of-the-tomb-raider"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/391220/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/391220/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/391220/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 16,
+          "slug": "shadow-of-the-tomb-raider-definitive-edition",
+          "title": "Shadow of the Tomb Raider: Definitive Edition",
+          "release": "14 September 2018",
+          "developer": "Eidos-Montréal; Crystal Dynamics",
+          "publisher": "Square Enix; Feral Interactive for some platforms",
+          "genre": "Action-adventure; exploration; stealth; survival",
+          "play_modes": "Single-player; optional co-op challenge tombs",
+          "category": "Tomb Raider",
+          "synopsis": "Spoilers : Lara et Jonah suivent Trinity jusqu’au Mexique. En prenant une dague maya, Lara déclenche malgré elle une série de catastrophes annoncées par une prophétie. Trinity veut réunir la dague et une boîte liée au dieu Kukulkan pour remodeler le monde; son chef Dominguez agit aussi par désir de sauver son peuple après un traumatisme d’enfance. Lara doit travailler avec Paititi et son jeune dirigeant Etzli pour récupérer la boîte et stopper Trinity, tout en constatant que ses propres décisions mettent des communautés en danger. Dans l’affrontement final, elle vainc Dominguez et accomplit le rituel, mais choisit de ne pas s’emparer du pouvoir. L’aventure clôt la trilogie Survivor en insistant davantage sur l’infiltration, les tombeaux et les conséquences des actes de Lara. La Definitive Edition comprend sept tombeaux de défi et les armes, tenues et compétences téléchargeables.",
+          "play_time": "Histoire : environ 12 à 15 h. Avec les tombeaux et quêtes : 25 à 35 h. Complétion complète : souvent 40 à 50 h.",
+          "minimum_requirements": "Windows 7 64-bit; Core i3-3220 or AMD equivalent; 8 GB RAM; GTX 660 / GTX 1050 or Radeon HD 7770; DirectX 11; 40 GB storage.",
+          "recommended_requirements": "Windows 10 64-bit; Core i7-4770K or Ryzen 5 1600; 16 GB RAM; GTX 1060 6 GB or Radeon RX 480 8 GB; DirectX 12; 40 GB storage. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Shadow of the Tomb Raider Definitive Edition",
+          "inventory_note": "7 archives BIN (jeu, contenu bonus optionnel et audio anglais/français), l’installateur, le script de vérification, le dossier MD5 (fichier de contrôle, QuickSFV) et une archive de correctif Windows 7 (SOTTR_DE_CODEX_Win_7_Fix.rar) sont présents. Taille relevée : 21,51 Go. Le nom du dossier indique la Definitive Edition; la liste des fichiers ne permet pas de confirmer les sept tombeaux et DLC inclus.",
+          "item_type": "game",
+          "price_xof": 2500,
+          "repack": {
+            "title": "Shadow of the Tomb Raider: Definitive Edition - v1.0.449.0_64 + All DLCs + Bonus Content",
+            "version": "v1.0.449.0_64",
+            "dlc": "Tous les DLC inclus et activés",
+            "bonus": "Bonus Content inclus et activé",
+            "size": "Original 51,4 Go ; archive 20,1 à 33,5 Go selon composants",
+            "install": "from 5 minutes on 16-threads CPU to 13 minutes on 4-threads CPU for any single language",
+            "notes": [
+              "Un émulateur Nemertingas alternatif est fourni dans NoDVD en cas de problème avec CODEX.",
+              "Téléchargement sélectif des packs de langues et du contenu bonus.",
+              "Langue de l’interface via language.changer.exe ; langue audio dans les paramètres."
+            ]
+          },
+          "sources": [
+            {
+              "label": "https://store.steampowered.com/app/750920/",
+              "url": "https://store.steampowered.com/app/750920/"
+            },
+            {
+              "label": "https://www.tombraider.com/games/shadow-of-the-tomb-raider",
+              "url": "https://www.tombraider.com/games/shadow-of-the-tomb-raider"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/750920/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/750920/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/750920/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 21,
+          "slug": "tomb-raider-definitive-edition",
+          "title": "Tomb Raider: Definitive Edition",
+          "release": "28 January 2014 (consoles); Windows 23 April 2024",
+          "developer": "Crystal Dynamics; Definitive Edition by United Front Games",
+          "publisher": "Crystal Dynamics (Microsoft Store)",
+          "genre": "Action-adventure; survival; exploration",
+          "play_modes": "Single-player; online multiplayer (4–8)",
+          "category": "Tomb Raider",
+          "synopsis": "Spoilers : Lara Croft embarque sur l’Endurance pour retrouver Yamatai, l’île perdue où son père cherchait un royaume oublié. Une tempête détruit le navire et la laisse échouée avec l’équipage. Sur place, elle découvre les Solarii, une communauté violente dirigée par Mathias, et les Oni qui protègent le secret de la reine Himiko. Pour survivre, Lara apprend à chasser, fabriquer des armes et escalader des ruines, tout en cherchant à sauver ses compagnons, notamment Sam. Elle finit par comprendre que le pouvoir de Himiko repose sur un rituel de transmission et détruit l’emprise de la reine avant de quitter l’île. La Definitive Edition rassemble le jeu et ses contenus téléchargeables : tombeau de l’Aventurier perdu, cartes multijoueurs, tenues, armes, artbook, comic et documentaire.",
+          "play_time": "Histoire : environ 11 à 13 h. Avec les tombeaux et collectibles : 20 à 25 h. Complétion complète : souvent 35 à 45 h.",
+          "minimum_requirements": "Windows 10 version 18362; Intel Core 2 Duo 1.8 GHz or AMD Athlon 64 X2 4050+ 2.1 GHz; 1 GB RAM; GeForce 8600 / Radeon HD 2600 XT 512 MB; DirectX 9 compatible; 24.24 GB storage; 64-bit OS.",
+          "recommended_requirements": "Windows 10 64-bit; Intel Core i5-750 or AMD Phenom II X4 955; 4 GB RAM; GeForce GTX 480 / Radeon HD 5870 1 GB; DirectX 11; 24.24 GB storage. > Requirements above are the official or commonly published Windows targets for the named game version. A legacy game may run differently on current Windows, drivers and hardware; the edition distinction above matters especially for Grand Theft Auto V.",
+          "folder_name": "Tomb Raider Definitive Edition",
+          "inventory_note": "6 archives BIN (jeu, vidéos optionnelles et audio anglais/français), l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 9,47 Go. Les vidéos optionnelles et les pistes audio anglaise/française sont fournies séparément ; aucun autre contenu bonus n’est visible dans la liste des fichiers.",
+          "item_type": "game",
+          "price_xof": 1500,
+          "repack": {
+            "title": "Tomb Raider: Definitive Edition - v1.01.0.0 + All DLCs",
+            "version": "v1.01.0.0",
+            "dlc": "Tous les DLC inclus et activés",
+            "bonus": "Vidéos bonus accessibles depuis le menu Extras, en téléchargement sélectif",
+            "size": "Original 20,5 Go ; archive 6 à 11,3 Go selon composants",
+            "install": "2-9 minutes (depending on your system and selected components)",
+            "notes": [
+              "Basé sur l’ISO RUNE Definitive Edition.",
+              "Téléchargement sélectif des vidéos bonus et des packs de voix.",
+              "Langue des voix modifiable via ms_emu.json à la racine du jeu."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Microsoft Store: Tomb Raider: Definitive Edition",
+              "url": "https://apps.microsoft.com/detail/bqxts0sx4w0n"
+            },
+            {
+              "label": "https://www.pcgamingwiki.com/wiki/Tomb_Raider:_Definitive_Edition",
+              "url": "https://www.pcgamingwiki.com/wiki/Tomb_Raider:_Definitive_Edition"
+            }
+          ],
+          "coverUrl": "https://store-images.s-microsoft.com/image/apps.35283.68847167288522183.9fdea778-258f-40d6-9f9e-fab92915bc6d.98c2dd25-9180-49e5-bdd3-6bdb1d857889?q=90&w=600&h=900",
+          "coverFallbackUrl": "https://store-images.s-microsoft.com/image/apps.29936.68847167288522183.9fdea778-258f-40d6-9f9e-fab92915bc6d.1384d782-b7b3-4a36-bbc6-bd817e308a4f?q=90&w=1920&h=1080",
+          "coverProvider": "Microsoft Store",
+          "officialUrl": "https://apps.microsoft.com/detail/bqxts0sx4w0n",
+          "officialLabel": "Microsoft Store"
+        },
+        {
+          "id": 20,
+          "slug": "mario-kart-8-deluxe",
+          "title": "Mario Kart 8 Deluxe",
+          "release": "28 April 2017",
+          "developer": "Nintendo EPD",
+          "publisher": "Nintendo",
+          "genre": "Kart racing; party game",
+          "play_modes": "Single-player; local multiplayer; local wireless; online multiplayer",
+          "category": "Jeux de course",
+          "synopsis": "Mario et les personnages du Royaume Champignon s’affrontent sur des circuits inspirés de leurs mondes, avec karts, motos et objets. Cette édition rassemble les circuits et personnages du jeu Wii U avec ses contenus téléchargeables, ajoute de nouveaux pilotes et remanie le mode bataille. Grand Prix, contre-la-montre, courses et batailles forment l’essentiel du jeu; le Booster Course Pass ajoute d’autres circuits.",
+          "play_time": "Pas de campagne principale avec une durée fixe. Les coupes, contre-la-montre, défis et modes multijoueurs peuvent être rejoués librement.",
+          "minimum_requirements": "Non applicable sur PC : jeu conçu pour Nintendo Switch, sans configuration Windows publiée.",
+          "recommended_requirements": "Non applicable sur PC : le jeu s’exécute sur Nintendo Switch; les performances dépendent de la console.",
+          "folder_name": "Mario Kart 8 Deluxe",
+          "inventory_note": "4 archives BIN, l’installateur, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 3,52 Go. Aucune bande originale optionnelle n’est présente.",
+          "item_type": "game",
+          "price_xof": 1000,
+          "repack": {
+            "title": "Mario Kart 8 Deluxe - v1.7.1 + Yuzu Emu for PC",
+            "version": "Switch v1.7.1, Update v589824",
+            "dlc": "Aucun DLC séparé annoncé dans les informations de l’édition",
+            "bonus": "Yuzu Mainline v553 et Early Access v1498, firmware Switch 11.0.1 et cache de shaders activé par défaut",
+            "size": "Original 7,2 Go ; archive 3,5 Go",
+            "install": "8-22 minutes (depending on your system)",
+            "notes": [
+              "archive 100 % lossless mais NON MD5 perfect : chiffrement retiré et compression modifiée.",
+              "Le cache de shaders peut être supprimé depuis les propriétés du jeu dans l’émulateur.",
+              "Langue modifiable dans les paramètres du jeu ou de Yuzu."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Nintendo Store: Mario Kart 8 Deluxe",
+              "url": "https://www.nintendo.com/us/store/products/mario-kart-8-deluxe-switch/"
+            },
+            {
+              "label": "Nintendo UK: Mario Kart 8 Deluxe",
+              "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Kart-8-Deluxe-1173281.html"
+            }
+          ],
+          "officialUrl": "https://www.nintendo.com/us/store/products/mario-kart-8-deluxe-switch/",
+          "officialLabel": "Nintendo Store",
+          "coverUrl": "https://mario.wiki.gallery/images/thumb/9/9b/MK8_Deluxe_-_Box_NA.png/600px-MK8_Deluxe_-_Box_NA.png",
+          "coverFallbackUrl": "https://assets.nintendo.com/image/upload/c_fill,w_600,h_900/q_auto/f_auto/dpr_2.0/store/software/switch/70010000000153/de697f487a36d802dd9a5ff0341f717c8486221f2f1219b675af37aca63bc453",
+          "coverProvider": "Nintendo"
+        },
+        {
+          "id": 24,
+          "slug": "mario-kart-world",
+          "title": "Mario Kart World",
+          "release": "5 June 2025",
+          "developer": "Nintendo EPD",
+          "publisher": "Nintendo",
+          "genre": "Kart racing; open-world racing; party game",
+          "play_modes": "Single-player; local multiplayer; online multiplayer",
+          "category": "Jeux de course",
+          "synopsis": "Le monde entier devient un circuit : les pilotes peuvent quitter la piste, traverser routes et environnements connectés, et disputer des courses à 24. Le mode Knockout Tour enchaîne les parcours sans arrêt, tandis que Free Roam invite à explorer librement et à photographier les paysages. Les objets classiques et les bolides de la série complètent l’arcade.",
+          "play_time": "Pas de campagne principale avec une durée fixe. Les Grands Prix, Knockout Tour, Free Roam et parties multijoueurs se rejouent librement.",
+          "minimum_requirements": "Non applicable sur PC : jeu conçu pour Nintendo Switch 2, sans configuration Windows publiée.",
+          "recommended_requirements": "Non applicable sur PC : le jeu s’exécute sur Nintendo Switch 2; les performances dépendent de la console.",
+          "folder_name": "Mario Kart World",
+          "inventory_note": "3 archives BIN (01 à 03), l’installateur setup.exe, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 16,62 Go (17 841 675 367 octets). Aucun contenu optionnel séparé n’est visible.",
+          "item_type": "game",
+          "price_xof": 2000,
+          "repack": {
+            "title": "Mario Kart World - v1.8.0 + Switch 2 Emulator",
+            "version": "Switch 2 v1.8.0",
+            "dlc": "Aucun DLC séparé annoncé dans les informations de l’édition",
+            "bonus": "Émulateur Switch 2 Lichii v177, 185 Mo, inclus et préconfiguré",
+            "size": "Original 21,9 Go ; archive 16,6 Go",
+            "install": "7-20 minutes (depending on your system)",
+            "notes": [
+              "archive 100 % lossless et MD5 perfect.",
+              "Rien n’est coupé ni réencodé.",
+              "Langue modifiable dans l’émulateur : région puis langue."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Nintendo Store: Mario Kart World",
+              "url": "https://www.nintendo.com/us/store/products/mario-kart-world-switch-2/"
+            }
+          ],
+          "coverUrl": "https://mario.wiki.gallery/images/thumb/7/75/Mario_Kart_World_Box_NA.png/600px-Mario_Kart_World_Box_NA.png",
+          "coverFallbackUrl": "https://assets.nintendo.com/image/upload/c_fill,w_600,h_900/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000095431/0485f410193ca12f92a2f615ea608bb437540f321bd05e464593c33fefa09bf2",
+          "coverProvider": "Nintendo",
+          "officialUrl": "https://www.nintendo.com/us/store/products/mario-kart-world-switch-2/",
+          "officialLabel": "Nintendo Store"
+        },
+        {
+          "id": 25,
+          "slug": "naruto-shippuden-ultimate-ninja-storm-3-full-burst-hd",
+          "title": "NARUTO SHIPPUDEN: Ultimate Ninja Storm 3 Full Burst HD",
+          "release": "24 October 2013 (Europe; North America 22 October 2013)",
+          "developer": "CyberConnect2 Co. Ltd.",
+          "publisher": "BANDAI NAMCO Entertainment",
+          "genre": "Action; adventure; fighting",
+          "play_modes": "Single-player; local versus; online multiplayer",
+          "category": "Naruto",
+          "synopsis": "Spoilers : le jeu adapte une large partie de la Quatrième Grande Guerre ninja. Naruto, Killer Bee et l’Alliance shinobi affrontent l’Akatsuki, Obito et l’armée de Zetsu, puis Madara Uchiha ressuscité. Les manipulations de Kabuto Yakushi et sa technique de réincarnation raniment de nombreux ninjas légendaires. Naruto et Sasuke suivent des trajectoires opposées avant de combattre ensemble contre la menace. Full Burst ajoute le chapitre où Sasuke et Itachi affrontent Kabuto, le mode Kabuto Sage, des costumes et un mode défi. Le récit couvre la guerre jusqu’aux confrontations qui préparent les événements finaux repris dans Storm 4.",
+          "play_time": "Histoire : environ 13 h. Histoire et quêtes annexes : environ 26 h. Complétion complète : environ 36 à 37 h.",
+          "minimum_requirements": "Windows 7 64-bit or later; Intel Core 2 Duo 3.0 GHz or AMD Athlon 64 X2 Dual Core 6400+ 3.2 GHz; 2 GB RAM; 1 GB video card; DirectX 11; 23 GB available space; DirectX sound device.",
+          "recommended_requirements": "Steam lists no separate recommended tier for this version.",
+          "folder_name": "NARUTO SHIPPUDEN Ultimate Ninja Storm 3 Full Burst HD",
+          "inventory_note": "9 archives BIN : 7 archives principales (01 à 07), la vidéo de crédits optionnelle et l’audio anglais sélectif. L’installateur setup.exe, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 3,90 Go (4 185 596 593 octets).",
+          "item_type": "game",
+          "price_xof": 1500,
+          "repack": {
+            "title": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 3 Full Burst HD",
+            "version": "Full Burst HD + FIX-CODEX",
+            "dlc": "Version Full Burst HD incluse ; aucun autre DLC annoncé",
+            "bonus": "Aucun contenu bonus annoncé",
+            "size": "Original 14,8 Go ; archive 3,5 à 4,7 Go selon composants",
+            "install": "~50 minutes sur CPU 8 cœurs, ~1 h 30 sur 4 cœurs, ~2 h 30 sur 2 cœurs.",
+            "notes": [
+              "Attention : avec uniquement la VO japonaise, la version originale non-HD peut planter ; Il est recommandé les deux langues et les vidéos de crédits.",
+              "Language Selector.exe se trouve à la racine pour le jeu d’origine et dans le dossier dlc pour la version HD.",
+              "Espace disque : 17 Go après installation, jusqu’à 27 Go pendant.",
+              "Téléchargement sélectif des voix anglaises/japonaises et des vidéos de crédits."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Steam: Naruto Shippuden Ultimate Ninja Storm 3 Full Burst HD",
+              "url": "https://store.steampowered.com/app/234670/"
+            },
+            {
+              "label": "HowLongToBeat: Ultimate Ninja Storm 3 Full Burst",
+              "url": "https://howlongtobeat.com/game/15875"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/234670/header.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/234670/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/234670/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 26,
+          "slug": "naruto-shippuden-ultimate-ninja-storm-4",
+          "title": "NARUTO SHIPPUDEN: Ultimate Ninja Storm 4",
+          "release": "4 February 2016 (Steam); North America 9 February 2016",
+          "developer": "CyberConnect2 Co. Ltd.",
+          "publisher": "BANDAI NAMCO Entertainment",
+          "genre": "Action; adventure; fighting",
+          "play_modes": "Single-player; local versus; online multiplayer",
+          "category": "Naruto",
+          "synopsis": "Spoilers : Storm 4 termine l’adaptation de Naruto Shippuden avec la fin de la Quatrième Grande Guerre ninja, la résurrection de Madara, l’arrivée de Kaguya et le combat final entre Naruto et Sasuke à la Vallée de la Fin. Le jeu alterne combats d’équipe, affrontements de boss et séquences cinématiques, avec un roster couvrant les arcs de la guerre et les formes Six Paths. La présence de l’extension Road to Boruto et des autres packs annexes n’est pas confirmée par la seule liste des fichiers.",
+          "play_time": "Histoire : environ 9 h. Histoire et quêtes annexes : environ 20 h. Complétion complète : environ 39 h.",
+          "minimum_requirements": "Windows 7 64-bit or later; Intel Core 2 Duo 3.0 GHz or AMD Athlon 64 X2 Dual Core 6400+ 3.2 GHz; 2 GB RAM; 1 GB video card; DirectX 11; 40 GB available space.",
+          "recommended_requirements": "Steam lists no separate recommended tier for this version.",
+          "folder_name": "NARUTO SHIPPUDEN Ultimate Ninja Storm 4",
+          "inventory_note": "8 archives BIN : 6 archives principales (01 à 06), les crédits optionnels et l’audio anglais sélectif. L’installateur setup.exe, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 26,83 Go (28 810 756 953 octets).",
+          "item_type": "game",
+          "price_xof": 2500,
+          "repack": {
+            "title": "NARUTO SHIPPUDEN Ultimate Ninja Storm 4 - v1.08 + 8 DLCs",
+            "version": "v1.08",
+            "dlc": "8 DLC inclus et activés",
+            "bonus": "Aucun contenu bonus annoncé",
+            "size": "Original 37,4 Go ; archive 26 à 29 Go selon composants",
+            "install": "~40 minutes sur CPU 8 threads, ~1 h 20 sur CPU 4 threads.",
+            "notes": [
+              "Basé sur la version Road to Boruto: Next Generations.",
+              "Si une seule piste vocale est installée, il faut activer cette langue dans les options, sinon le jeu est muet.",
+              "Les voix portugais brésilien et espagnol ne s’activent que si le système est configuré dans ces langues.",
+              "Au moins 3 Go de RAM libre, virtuelle incluse, sont requis."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Steam: Naruto Shippuden Ultimate Ninja Storm 4",
+              "url": "https://store.steampowered.com/app/349040/"
+            },
+            {
+              "label": "HowLongToBeat: Ultimate Ninja Storm 4",
+              "url": "https://howlongtobeat.com/game/34139"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/349040/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/349040/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/349040/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 27,
+          "slug": "naruto-x-boruto-ultimate-ninja-storm-connections",
+          "title": "NARUTO X BORUTO: Ultimate Ninja Storm Connections",
+          "release": "16 November 2023 (Steam/Japan); 17 November 2023 (North America/Europe)",
+          "developer": "CyberConnect2 Co., Ltd.",
+          "publisher": "Bandai Namco Entertainment",
+          "genre": "Action; adventure; fighting",
+          "play_modes": "Single-player; local versus; online multiplayer",
+          "category": "Naruto",
+          "synopsis": "Spoilers : Connections célèbre les 20 ans de l’anime avec un mode Histoire qui retrace les arcs majeurs de Naruto et Naruto Shippuden, et un Special Story original centré sur Boruto. Cette intrigue inédite, supervisée par Masashi Kishimoto, met en scène la Cinquième Grande Guerre ninja et deux nouveaux personnages. Le roster est le plus large de la série. Le mode Histoire privilégie des images et dialogues de l’anime, tandis que les combats restent fidèles au système Storm.",
+          "play_time": "Histoire : environ 8 h 30. Histoire et quêtes annexes : environ 17 h. Complétion complète : environ 28 à 29 h.",
+          "minimum_requirements": "Windows 10 64-bit; Intel Core i7-8700 or AMD Ryzen 7 2700X; 8 GB RAM; GeForce GTX 660 Ti / Radeon R9 270X / Intel Arc A380; DirectX 11; broadband Internet; 30.36 GB available space; DirectSound; 1080p/60 fps target at Low settings.",
+          "recommended_requirements": "Windows 11 64-bit; Intel Core i7-11700K or AMD Ryzen 5 3600; 8 GB RAM; GeForce GTX 770 / Radeon RX 480 / Intel Arc A750; DirectX 11; broadband Internet; 30.36 GB available space; DirectSound; 1080p/60 fps target at High settings.",
+          "folder_name": "NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS",
+          "inventory_note": "7 archives BIN : 5 archives principales (01 à 05), les crédits optionnels et l’audio anglais sélectif. L’installateur setup.exe, le script de vérification et le dossier MD5 (fichier de contrôle, QuickSFV) sont présents. Taille relevée : 15,87 Go (17 037 648 516 octets).",
+          "item_type": "game",
+          "price_xof": 2500,
+          "repack": {
+            "title": "NARUTO X BORUTO: Ultimate Ninja STORM CONNECTIONS - v1.01 + 6 DLCs",
+            "version": "v1.01",
+            "dlc": "6 DLC inclus et activés ; un fichier DLC manquant a été ajouté dans cette édition",
+            "bonus": "Crack/émulateur Goldberg alternatif dans NoDVD en cas de problème de manette",
+            "size": "Original 27,6 Go ; archive 14,7 à 19,2 Go selon composants",
+            "install": "from 15 minutes (on 24-threads CPU) up to 1 hour 20 minutes (on 4-threads CPU)",
+            "notes": [
+              "Téléchargement sélectif des packs de voix et des vidéos de fond des crédits.",
+              "Si une seule langue vocale est installée, l’activer dans les paramètres du jeu.",
+              "Espace disque : 29,2 Go après installation, 30,4 Go pendant."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Steam: Naruto X Boruto Ultimate Ninja Storm Connections",
+              "url": "https://store.steampowered.com/app/1020790/"
+            },
+            {
+              "label": "HowLongToBeat: Ultimate Ninja Storm Connections",
+              "url": "https://howlongtobeat.com/game/124558"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/1020790/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/1020790/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://store.steampowered.com/app/1020790/",
+          "officialLabel": "Boutique Steam"
+        },
+        {
+          "id": 22,
+          "slug": "watch-dogs-2-gold-edition",
+          "title": "Watch Dogs 2: Gold Edition",
+          "release": "29 November 2016 (PC)",
+          "developer": "Ubisoft Montreal",
+          "publisher": "Ubisoft",
+          "genre": "Open-world action-adventure; hacking; stealth",
+          "play_modes": "Single-player; online co-op and multiplayer features",
+          "category": "Action et aventure",
+          "synopsis": "Marcus Holloway, a young hacker from the San Francisco Bay Area, is wrongly flagged as a criminal by ctOS 2.0. He joins DedSec to expose Blume's abuses and disrupt a surveillance system that manipulates residents. Marcus and his allies carry out operations across San Francisco, Oakland, and Silicon Valley by hacking networks, vehicles, and connected devices. The Gold Edition includes the game, the Deluxe Pack, and the Season Pass.",
+          "play_time": "Main story: about 20-25 hours. With side missions and exploration: about 40-50 hours; thorough completion takes longer.",
+          "minimum_requirements": "Windows 10 64-bit; Intel Core i5-2400S 2.5 GHz or AMD FX-6120 3.5 GHz; 6 GB RAM; GeForce GTX 660 2 GB or Radeon HD 7870 2 GB; DirectX 11; 50 GB storage.",
+          "recommended_requirements": "Windows 10 64-bit; Intel Core i5-3470 3.2 GHz or AMD FX-8120 3.9 GHz; 8 GB RAM; GeForce GTX 780 3 GB or Radeon R9 290 4 GB; DirectX 11; 50 GB storage.",
+          "folder_name": "Watch Dogs 2 Gold Edition",
+          "inventory_note": "6 main BIN archives, optional Ultra HD textures and bonus content, English and French voice data, the installer, and verification script are present. Total size: 24,596,325,439 bytes (about 22.9 GiB). The folder is named Gold Edition; the installer was not run to confirm DLC contents.",
+          "item_type": "game",
+          "price_xof": 3000,
+          "repack": {
+            "title": "Watch Dogs 2: Gold Edition - v1.17 + All DLCs + Bonus Content",
+            "version": "v1.17",
+            "dlc": "Tous les DLC publiés sont inclus et activés",
+            "bonus": "Bande-son, illustrations et fonds d’écran en téléchargement facultatif",
+            "size": "Original 61,4 Go ; archive 16,9 à 35,3 Go selon composants",
+            "install": "~1 h sur CPU 4/8 threads sans textures Ultra ; +30 min avec textures Ultra, pour une langue.",
+            "notes": [
+              "Mise à jour v1.17 et fichiers russes manquants ajoutés.",
+              "Téléchargement sélectif de la parole, des textures Ultra et du contenu bonus.",
+              "Espace disque : jusqu’à 48 Go après installation et environ 53 Go pendant.",
+              "Au moins 2 Go de RAM libre, virtuelle incluse, sont requis."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Ubisoft: Watch Dogs 2 Gold Edition and included content",
+              "url": "https://www.ubisoft.com/en-us/games/watch-dogs-2/editions/gold"
+            },
+            {
+              "label": "Ubisoft Help: Watch Dogs 2 system requirements",
+              "url": "https://www.ubisoft.com/en-ca/help/watch-dogs-2/purchases-and-rewards/article/system-requirements-for-watch-dogs-2/000061087"
+            },
+            {
+              "label": "Steam: Watch Dogs 2",
+              "url": "https://store.steampowered.com/app/447040/Watch_Dogs_2/"
+            }
+          ],
+          "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/447040/library_600x900.jpg",
+          "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/447040/header.jpg",
+          "coverProvider": "Steam",
+          "officialUrl": "https://www.ubisoft.com/en-us/games/watch-dogs-2/editions/gold",
+          "officialLabel": "Ubisoft"
+        },
+        {
+          "id": 23,
+          "slug": "pes-2017-patch-fc-2026-v2-free",
+          "title": "PES 2017 — Patch FC 2026 V2.0",
+          "release": "Version V2.0 ; mise à jour V2.1 incluse",
+          "developer": "Éditeur du patch",
+          "publisher": "Édition installée",
+          "genre": "Football patch; PES 2017 mod",
+          "play_modes": "Single-player; offline football simulation",
+          "category": "Mods et patchs",
+          "synopsis": "Ce dossier contient une édition de PES 2017 convertie en saison FC 2026 : base 25/26, notes et transferts 2026, compétitions et menus FC 2026, pack de stades, visages, leagues sud-américaines et saoudiennes, ainsi que plusieurs correctifs. La mise à jour V2.1 et une archive de langue sont présentes. Les fichiers n’ont pas été extraits : l’état exact des données locales reste à vérifier.",
+          "play_time": "Non applicable : il s’agit d’un patch complet basé sur PES 2017. La durée de jeu dépend du mode utilisé une fois installé.",
+          "minimum_requirements": "PC Windows compatible PES 2017. Garder toutes les archives du patch ensemble et suivre le guide d’installation fourni.",
+          "recommended_requirements": "Prévoir au moins 27 Go pour la V2 Free, ou 35,57 Go avec la mise à jour et l’archive de langue présentes localement. Désactiver l’antivirus pendant l’extraction si nécessaire ; installer DirectX 9 et les runtimes VC++ en cas d’erreur de lancement.",
+          "folder_name": "Patch FC 2026 V2 Free",
+          "inventory_note": "12 archives RAR : 10 volumes du patch V2 Free, une mise à jour V2.1 séparée et une archive de langue adaptée. Total local : 35 569 031 929 octets (environ 33,1 GiB). Les archives n’ont pas été extraites ; la compatibilité exacte avec la V2.1 n’a pas été vérifiée.",
+          "item_type": "patch",
+          "price_xof": 3000,
+          "repack": {
+            "title": "Patch FC 2026 V2.0 pour PES 2017",
+            "version": "V2.0 ; mise à jour V2.1 séparée présente localement",
+            "dlc": "Le patch contient le jeu complet PES 2017 ; aucune installation séparée n’est requise",
+            "bonus": "Base 25/26, notes 2026, transfers 2025/26 dont mercato hivernal, EA Sports Titans/Kings/Legacy, Warriors/Classics, +12 équipes, AFCON 2025 avec menus/kits/scoreboards/adboards/trophées/18 stades, pack de +40 stades 2026, balles 2026, GFX Superloader, menu extrait de FC 2026, +2550 visages, minifaces, entrées et trophées 2026, ML/BL 2026, MLS/Brasileirão/Argentine/Saudi/Chili 2026, AFC Champions League Elite 2026, full kitpack et commentaires anglais 2026",
+            "size": "27 Go annoncés pour les 10 parties V2 Free ; 35 569 031 929 octets relevés localement avec la mise à jour 2.1 et l’archive de langue",
+            "install": "Aucune durée chiffrée publiée ; le guide vidéo fourni détaille la procédure et le jeu complet est déjà inclus.",
+            "notes": [
+              "Base 25/26, transferts et notes 2026.",
+              "Compétitions et menus FC 2026, pack de stades et visages.",
+              "Leagues sud-américaines et saoudiennes incluses.",
+              "Mise à jour V2.1 et archive de langue présentes dans le dossier local.",
+              "Archives non extraites : vérifier l’intégrité avant installation."
+            ]
+          },
+          "sources": [],
+          "coverUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmov2w5aJoJTLNalrjoT6REopKqZ3ra5PwYA7mGkwq1BrZin0YHUWiny4BP71iTtloA5EDERqGkG-YZA6ARgiNBknTMQBM53CNO9gU3w2zPkkrIOIFS9a_3H1KuqnTQdOItpN2FwunIjpQmY1SZbEtjbnqn5gz-L8ZxgvY_JxRYaxaXiAdC85h1W7Fq7A/w640-h360-rw/Bg%20Start%20(8).png",
+          "coverProvider": "Blogger",
+          "officialUrl": "",
+          "officialLabel": "",
+          "coverFallbackUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmov2w5aJoJTLNalrjoT6REopKqZ3ra5PwYA7mGkwq1BrZin0YHUWiny4BP71iTtloA5EDERqGkG-YZA6ARgiNBknTMQBM53CNO9gU3w2zPkkrIOIFS9a_3H1KuqnTQdOItpN2FwunIjpQmY1SZbEtjbnqn5gz-L8ZxgvY_JxRYaxaXiAdC85h1W7Fq7A/w640-h360-rw/Bg%20Start%20(8).png"
+        }
+      ];
+    const gameVideos = {
+      "watch-dogs": {
+        trailer: "8nt78aTSnTY",
+        gameplay: "NZNqKt9KZvM",
+      },
+      "assassins-creed-iii-remastered": {
+        trailer: "4rWU9PB-3Ns",
+        gameplay: "pNT2j_isyBc",
+      },
+      "assassins-creed-iv-black-flag-jackdaw-edition": {
+        trailer: "MtZBuWgnkzk",
+        gameplay: "0ppfJ9Mv71Y",
+      },
+      "call-of-duty-black-ops-ii": {
+        trailer: "x3tedlWs1XY",
+        gameplay: "bjROV3rebfE",
+      },
+      "call-of-duty-black-ops-iii": {
+        trailer: "ESwS9yIpdEg",
+        gameplay: "0ABS-Dbd9iY",
+      },
+      "call-of-duty-modern-warfare-2-2009": {
+        trailer: "TiFSSpYdPuc",
+        gameplay: "uHn1K55Nv58",
+      },
+      "call-of-duty-modern-warfare-2-campaign-remastered": {
+        trailer: "x993FRC4rXA",
+        gameplay: "KQQ9bYrUyPg",
+      },
+      "call-of-duty-modern-warfare-3-2011": {
+        trailer: "1xjCdN_rWCE",
+        gameplay: "yNdUlTwgmAg",
+      },
+      "grand-theft-auto-iii-the-definitive-edition": {
+        trailer: "mtyOXKB0M5o",
+        gameplay: "hpfBpsYNwLk",
+      },
+      "grand-theft-auto-iv-the-complete-edition": {
+        trailer: "ZQzIZkxsWYw",
+        gameplay: "deqQq1X4bRI",
+      },
+      "grand-theft-auto-v": {
+        trailer: "hvoD7ehZPcM",
+        gameplay: "N-xHcvug3WI",
+      },
+      "hollow-knight": {
+        trailer: "UAO2urG23S4",
+        gameplay: "U8Wz-VwX5dw",
+      },
+      "hollow-knight-silksong": {
+        trailer: "6XGeJwsUP9c",
+        gameplay: "BFBOi-rpcFE",
+      },
+      "forza-horizon-3-ultimate-edition": {
+        trailer: "cEOMPZalKvQ",
+        gameplay: "Fz_asZWFz-Y",
+      },
+      "rise-of-the-tomb-raider-20-year-celebration": {
+        trailer: "Dcipw1aKIbc",
+        gameplay: "71mUwg7mhoQ",
+      },
+      "shadow-of-the-tomb-raider-definitive-edition": {
+        trailer: "b1FvYc3c64w",
+        gameplay: "cX7sE9PwqYY",
+      },
+      "tomb-raider-definitive-edition": {
+        trailer: "T_hYEGJxX7M",
+        gameplay: "rfv--YmBXWs",
+      },
+      "mario-kart-8-deluxe": {
+        trailer: "tKlRN2YpxRE",
+        gameplay: "vT4q6-G54s0",
+      },
+      "mario-kart-world": {
+        trailer: "RLogERrKOrU",
+        gameplay: "RnZzQztVdiQ",
+      },
+      "naruto-shippuden-ultimate-ninja-storm-3-full-burst-hd": {
+        trailer: "pfPtddaiWp8",
+        gameplay: "ncXBnqQEviM",
+      },
+      "naruto-shippuden-ultimate-ninja-storm-4": {
+        trailer: "9Vm4m15r2Xc",
+        gameplay: "CqxNJzXKAzY",
+      },
+      "naruto-x-boruto-ultimate-ninja-storm-connections": {
+        trailer: "Gw5nQaSF0CI",
+        gameplay: "5LwVEKcD8r4",
+      },
+    };
+    const groupLabels = {
+      "Assassin’s Creed": "Action historique",
+      "Call of Duty": "Tir à la première personne",
+      "Grand Theft Auto": "Monde ouvert",
+      "Hollow Knight": "Aventure 2D",
+      "Tomb Raider": "Action et exploration",
+      "Jeux de course": "Course",
+      "Action et aventure": "Action et aventure",
+      "Naruto": "Aventure ninja",
+      "Mods et patchs": "Mods et patchs",
+    };
+    let selectedId = gameFromHash()?.id ?? games[0]?.id ?? null;
+    let queryTimer;
+    const $ = (s) => document.querySelector(s);
+    const esc = (v) =>
+      String(v ?? "").replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c],
+      );
+    function initials(title) {
+      return title
+        .replace(/[^A-Za-z0-9 ]/g, "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((x) => x[0])
+        .join("")
+        .toUpperCase();
+    }
+    function normalized(value) {
+      return String(value ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("fr");
+    }
+    /* Optional remote artwork: removed on failure so the typographic fallback underneath stays visible. */
+    function coverImg(g, alt) {
+      return g.coverUrl
+        ? `<img src="${esc(g.coverUrl)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+        : "";
+    }
+    function splitRelease(r) {
+      const i = r.search(/ \(|;/);
+      return i < 0
+        ? [r, ""]
+        : [r.slice(0, i), r.slice(i).replace(/^;\s*/, "")];
+    }
+    function hostOf(u) {
+      try {
+        return new URL(u).hostname.replace(/^www\./, "");
+      } catch (e) {
+        return u;
+      }
+    }
+    function formatPrice(value) {
+      if (!value) return "";
+      return `${new Intl.NumberFormat("fr-FR").format(Number(value)).replace(/[\u202f\u00a0]/g, " ")} XOF`;
+    }
+    function contactMessage(g) {
+      const price = g.price_xof ? formatPrice(g.price_xof) : "prix à convenir";
+      return `Bonjour, je suis intéressé par « ${g.title} » (${price}). Est-ce toujours disponible ? Merci.`;
+    }
+    function renderContact(g) {
+      const text = encodeURIComponent(contactMessage(g));
+      return `<a class="contact whatsapp" href="https://wa.me/2290145740816?text=${text}" target="_blank" rel="noopener noreferrer" aria-label="Contacter par WhatsApp au sujet de ${esc(g.title)}">WhatsApp</a><a class="contact telegram" href="https://t.me/senadalmeida?text=${text}" target="_blank" rel="noopener noreferrer" aria-label="Contacter par Telegram au sujet de ${esc(g.title)}">Telegram</a>`;
+    }
+    function gameFromHash() {
+      try {
+        const raw = decodeURIComponent(location.hash.replace(/^#(jeu|fiche)-/, ""));
+        return games.find((g) => g.slug === raw) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function setHashFor(g) {
+      if (!g) return;
+      const hash = `#jeu-${encodeURIComponent(g.slug)}`;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    }
+    function showWelcome(show) {
+      const welcome = $("#welcome");
+      if (!welcome) return;
+      welcome.hidden = !show;
+      document.body.classList.toggle("welcome-open", show);
+      if (show)
+        requestAnimationFrame(() =>
+          $("#enter-catalogue").focus({ preventScroll: true }),
+        );
+    }
+    function enterCatalogue() {
+      const welcome = $("#welcome");
+      if (!welcome || welcome.hidden) return;
+      welcome.hidden = true;
+      document.body.classList.remove("welcome-open");
+      $("#search").focus({ preventScroll: true });
+    }
+    function goHome() {
+      history.replaceState(null, "", location.href.split("#")[0]);
+      $("#search").value = "";
+      $("#category").value = "";
+      renderList();
+      showWelcome(true);
+    }
+    function buildWelcome() {
+      const categories = [...new Set(games.map((g) => g.category))].sort((a, b) =>
+        a.localeCompare(b, "fr"),
+      );
+      const priced = games.filter((g) => Number(g.price_xof) > 0).length;
+      $("#welcome-stats").innerHTML = `
+        <div><b>${games.length}</b><span>jeux référencés</span></div>
+        <div><b>${priced}</b><span>prix XOF affichés</span></div>
+        <div><b>${Object.keys(gameVideos).length}</b><span>vidéos disponibles</span></div>
+        <div><b>${categories.length}</b><span>univers à explorer</span></div>`;
+      $("#welcome-categories").innerHTML = categories
+        .map(
+          (c) =>
+            `<button class="welcome-chip" type="button" data-welcome-category="${esc(c)}">${esc(groupLabels[c] || c)}</button>`,
+        )
+        .join("");
+      $("#welcome-covers").innerHTML = games
+        .slice(0, 5)
+        .map(
+          (g) =>
+            `<span class="welcome-cover">${esc(initials(g.title))}${coverImg(g, "")}</span>`,
+        )
+        .join("");
+    }
+    /* Play time: only split when sentences are clearly delimited; "Libellé : valeur" becomes a row, anything else stays as written. */
+    function renderTimes(t) {
+      const parts = String(t || "")
+        .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý])/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (!parts.length) return "";
+      return `<dl class="times">${parts
+        .map((p) => {
+          const m = p.match(/^([^:.]{3,60}) : (.+)$/);
+          return m
+            ? `<div class="time"><dt>${esc(m[1])}</dt><dd>${esc(m[2])}</dd></div>`
+            : `<div class="time plain"><dd>${esc(p)}</dd></div>`;
+        })
+        .join("")}</dl>`;
+    }
+    /* Requirements: structured only when the text is a compact "A; B; C; D" list; otherwise shown verbatim. */
+    const REQ_NOTE = /\s*>\s*Requirements above are[\s\S]*$/;
+    function renderReq(text) {
+      const body = String(text || "")
+        .replace(REQ_NOTE, "")
+        .trim();
+      if (!body) return "";
+      const segs = body
+        .split(/;\s*/)
+        .map((s) => s.replace(/\.$/, "").trim())
+        .filter(Boolean);
+      if (
+        segs.length < 4 ||
+        segs.some((s) => s.length > 110 || /\.\s/.test(s))
+      )
+        return `<p>${esc(body)}</p>`;
+      const kind = (s) =>
+        /DirectX/i.test(s)
+          ? "DirectX"
+          : /\bRAM\b/.test(s)
+            ? "Mémoire"
+            : /storage/i.test(s)
+              ? "Stockage"
+              : /Windows|Vista|\bXP\b/.test(s)
+                ? "Système"
+                : /GeForce|GTX|RTX|Radeon|Arc A|Shader|\bGT \d/.test(s)
+                  ? "Graphique"
+                  : /Core|Ryzen|Athlon|Phenom|\bFX\b|Pentium|Intel|AMD/.test(
+                    s,
+                  )
+                    ? "Processeur"
+                    : "Autre";
+      return `<dl>${segs.map((s) => `<div><dt>${kind(s)}</dt><dd>${esc(s)}</dd></div>`).join("")}</dl>`;
+    }
+    function renderRepack(g) {
+      const r = g.repack;
+      if (!r) return "";
+      const row = (label, value) =>
+        value
+          ? `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`
+          : "";
+      const notes = (r.notes || [])
+        .map((n) => `<li>${esc(n)}</li>`)
+        .join("");
+      return `<section class="section" aria-labelledby="s-repack"><div><h3 id="s-repack">Version et contenu</h3><p class="section-note">Informations déclarées par la source</p></div><div><div class="specs"><div class="spec"><h4>Édition installée</h4><dl>${row("Repack", r.title)}${row("Version", r.version)}${row("DLC", r.dlc)}${row("Bonus", r.bonus)}${row("Taille", r.size)}</dl></div><div class="spec rec"><h4>Installation</h4><dl>${row("Temps", r.install)}</dl>${notes ? `<ul class="repack-notes">${notes}</ul>` : ""}</div></div><p class="compat">Page consultée : <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(r.url))}</a>. Ces informations sont déclarées par la source et ne garantissent pas l’état réel des archives locales.</p></div></section>`;
+    }
+    function renderVideo(id, label, gameTitle) {
+      if (!id) return "";
+      const watch = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+      return `<figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0" title="${esc(`${gameTitle} — ${label}`)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><span>${esc(label)}</span><a href="${esc(watch)}" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption></figure>`;
+    }
+    function videoSection(g) {
+      const v = gameVideos[g.slug];
+      if (!v) return "";
+      const localFile =
+        typeof location !== "undefined" && location.protocol === "file:";
+      const note = localFile
+        ? `<p class="video-note">La lecture intégrée est bloquée quand le fichier est ouvert directement (erreur 153 de YouTube). Lancez « Lancer le catalogue - videos.bat » sous Windows ou « ./lancer-le-catalogue-videos.sh » sous Linux pour ouvrir le catalogue via le serveur local et lire les vidéos dans la page.</p>`
+        : "";
+      return `<section class="section" aria-labelledby="s-video"><div><h3 id="s-video">Vidéos</h3><p class="section-note">Bande-annonce et gameplay</p></div><div>${note}<div class="videos">${renderVideo(v.trailer, "Bande-annonce", g.title)}${renderVideo(v.gameplay, "Gameplay", g.title)}</div></div></section>`;
+    }
+    function renderList() {
+      const q = normalized($("#search").value.trim());
+      const cat = $("#category").value;
+      const items = games.filter((g) => {
+        const text = normalized(
+          [g.title, g.developer, g.publisher, g.genre, g.category].join(" "),
+        );
+        return (!cat || g.category === cat) && (!q || text.includes(q));
+      });
+      $("#match-count").textContent =
+        `${items.length} résultat${items.length === 1 ? "" : "s"}`;
+      $("#game-list").innerHTML = items.length
+        ? items
+          .map(
+            (g) =>
+              `<button class="row" type="button" id="jeu-${esc(g.slug)}" data-id="${g.id}" data-group="${esc(g.category)}" data-game="g${g.id}" aria-current="${g.id === selectedId}"><span class="thumb" aria-hidden="true">${esc(initials(g.title))}${coverImg(g, "")}</span><span><span class="row-heading"><span class="row-title">${esc(g.title)}</span>${g.price_xof ? `<span class="row-price">${esc(formatPrice(g.price_xof))}</span>` : ""}</span><span class="row-meta">${esc(g.release.split(" (")[0])} · ${esc(g.publisher)}${g.item_type === "missing-folder" ? ' · <span class="row-flag">dossier absent</span>' : g.item_type === "empty-folder" ? ' · <span class="row-flag">dossier vide</span>' : ""}</span></span></button>`,
+          )
+          .join("")
+        : '<p class="empty">Aucun jeu ne correspond à cette recherche. Essayez un autre terme ou une autre catégorie.</p>';
+      const activeStillVisible = items.some((g) => g.id === selectedId);
+      if (!activeStillVisible) {
+        selectedId = items[0]?.id ?? null;
+        if (selectedId) {
+          const active = games.find((g) => g.id === selectedId);
+          setHashFor(active);
+          renderDetail(active);
+        } else
+          $("#dossier").innerHTML =
+            '<div class="error-card"><h2>Aucun titre affiché</h2><p>Modifiez la recherche ou le filtre pour choisir une fiche.</p></div>';
+      }
+    }
+    function renderDetail(g) {
+      if (!g) return;
+      const label = groupLabels[g.category] || g.category;
+      const type =
+        g.item_type === "archive"
+          ? "Archive de jeu"
+          : g.item_type === "empty-folder"
+            ? "Notice conservée · dossier vide"
+            : g.item_type === "missing-folder"
+              ? "Notice conservée · dossier absent"
+              : "Dossier de jeu";
+      const missing =
+        g.item_type === "missing-folder" || g.item_type === "empty-folder";
+      const [rel, relNote] = splitRelease(g.release);
+      const sourceEntries = [...(g.sources || [])];
+      const sources = sourceEntries
+        .map(
+          (s) =>
+            `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.label)}">${esc(hostOf(s.url))}</a></li>`,
+        )
+        .join("");
+      const hasRec = !!g.recommended_requirements;
+      $("#dossier").innerHTML =
+        `<header class="sheet-head sheet enter" id="fiche-${esc(g.slug)}" data-group="${esc(g.category)}" data-game="g${g.id}"><div class="cover" aria-hidden="${g.coverUrl ? "false" : "true"}"><span aria-hidden="true">${esc(initials(g.title))}</span>${g.coverUrl ? `<img id="game-cover" src="${esc(g.coverUrl)}" data-fallback="${esc(g.coverFallbackUrl)}" alt="Jaquette officielle de ${esc(g.title)}" loading="eager" referrerpolicy="no-referrer">` : ""}</div><div><span class="tag${missing ? " warn" : ""}">${esc(label)} · ${esc(type)}</span><h2>${esc(g.title)}</h2><dl class="facts"><div><dt>Sortie</dt><dd>${esc(rel)}${relNote ? `<small>${esc(relNote)}</small>` : ""}</dd></div><div><dt>Développement</dt><dd>${esc(g.developer)}</dd></div><div><dt>Édition</dt><dd>${esc(g.publisher)}</dd></div>${g.price_xof ? `<div class="price"><dt>Prix occasion</dt><dd>${esc(formatPrice(g.price_xof))}</dd></div>` : ""}</dl><div class="head-actions">${g.officialUrl ? `<a class="official" href="${esc(g.officialUrl)}" target="_blank" rel="noopener noreferrer">${esc(g.officialLabel || "Page officielle")}</a>` : ""}${renderContact(g)}<a class="anchor-link" href="#fiche-${esc(g.slug)}" title="Lien direct vers cette fiche">Lien direct</a><span class="cover-status" id="cover-status" aria-live="polite">${g.coverUrl ? (navigator.onLine ? "Recherche de la jaquette officielle…" : "Hors connexion · visuel de secours") : "Aucune jaquette officielle référencée · visuel de secours"}</span></div></div></header><div class="sheet-body sheet enter">
+<section class="section" aria-labelledby="s-story"><div><h3 id="s-story">Histoire et univers</h3><p class="section-note">Résumé avec spoilers</p></div><details class="story"><summary>Afficher le synopsis</summary><p class="spoiler"><strong>Attention :</strong> le texte ci-dessous dévoile l’intrigue.</p><p class="story-text">${esc(g.synopsis)}</p></details></section>
+${videoSection(g)}
+<section class="section" aria-labelledby="s-time"><div><h3 id="s-time">Durée de jeu</h3><p class="section-note">Estimations indicatives</p></div><div>${renderTimes(g.play_time)}</div></section>
+${renderRepack(g)}
+<section class="section" aria-labelledby="s-pc"><div><h3 id="s-pc">Configuration PC</h3><p class="section-note">Exigences publiées pour cette édition</p></div><div><div class="specs"><div class="spec"><h4>Minimum</h4>${renderReq(g.minimum_requirements)}</div>${hasRec ? `<div class="spec rec"><h4>Recommandée</h4>${renderReq(g.recommended_requirements)}</div>` : ""}</div><p class="compat">Les spécifications historiques ne garantissent pas le fonctionnement sur un système actuel. Vérifiez l’édition installée lorsqu’il existe plusieurs versions.</p></div></section>
+<section class="section" aria-labelledby="s-inv"><div><h3 id="s-inv">Contenu du dossier</h3><p class="section-note">Inventaire relevé</p></div><div class="inventory${missing ? " missing" : ""}"><p>${esc(g.inventory_note)}</p><p class="path"><b>Emplacement :</b> <code>${esc(g.folder_name)}</code></p></div></section>
+<section class="section" aria-labelledby="s-src"><div><h3 id="s-src">Sources</h3><p class="section-note">Références de la notice</p></div><div>${sources ? `<ul class="sources">${sources}</ul>` : '<p class="meta">Aucune source enregistrée.</p>'}<p class="compat">Toutes les informations sont intégrées à ce fichier HTML.</p></div></section></div>`;
+      const image = $("#game-cover");
+      const head = $(".sheet-head");
+      const status = $("#cover-status");
+      if (image) {
+        image.addEventListener(
+          "load",
+          () => {
+            status.textContent = `Jaquette officielle · ${g.coverProvider}`;
+          },
+          { once: true },
+        );
+        image.addEventListener("error", () => {
+          if (image.dataset.fallback && !image.dataset.fallbackTried) {
+            image.dataset.fallbackTried = "true";
+            image.src = image.dataset.fallback;
+            return;
+          }
+          image.remove();
+          status.textContent = navigator.onLine
+            ? "Image indisponible · visuel de secours"
+            : "Hors connexion · visuel de secours";
+        });
+      }
+      $("#dossier").setAttribute("aria-busy", "false");
+    }
+    let shuffled = [],
+      laneCount = 0;
+    function shuffle(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const k = Math.floor(Math.random() * (i + 1));
+        [a[i], a[k]] = [a[k], a[i]];
+      }
+      return a;
+    }
+    function buildReel() {
+      const n = innerWidth > 900 ? 3 : innerWidth > 640 ? 2 : 1;
+      if (n === laneCount) return;
+      laneCount = n;
+      const card = (g, dup) =>
+        `<button class="card" type="button" tabindex="-1" data-open="${g.id}" data-group="${esc(g.category)}" data-game="g${g.id}"${dup ? ' data-dup="1"' : ""}><span class="art"><span>${esc(initials(g.title))}</span>${coverImg(g, "")}</span><span class="name">${esc(g.title)}</span></button>`;
+      $("#reel").innerHTML = Array.from({ length: n }, (_, i) => {
+        const items = shuffled.filter((_, k) => k % n === i);
+        const html =
+          items.map((g) => card(g)).join("") +
+          items.map((g) => card(g, true)).join("");
+        return `<div class="lane" style="--t:${items.length * (n === 1 ? 5 : 7) + i * 9}s;--d:-${Math.floor(Math.random() * items.length * 4)}s">${html}</div>`;
+      }).join("");
+    }
+    function openGame(id) {
+      $("#search").value = "";
+      $("#category").value = "";
+      selectGame(id);
+      $("#dossier").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function initialize() {
+      const fromHash = !!gameFromHash();
+      $("#total").textContent = games.length;
+      $("#db-label").innerHTML =
+        `<span class="lg">Collection locale · </span>${games.length} fiches`;
+      const categories = [...new Set(games.map((g) => g.category))].sort(
+        (a, b) => a.localeCompare(b, "fr"),
+      );
+      $("#category").innerHTML =
+        '<option value="">Toutes les catégories</option>' +
+        categories
+          .map(
+            (c) =>
+              `<option value="${esc(c)}">${esc(groupLabels[c] || c)}</option>`,
+          )
+          .join("");
+      shuffled = shuffle(games);
+      buildReel();
+      renderList();
+      const active = games.find((g) => g.id === selectedId);
+      renderDetail(active);
+      buildWelcome();
+      showWelcome(!fromHash);
+    }
+    function selectGame(id, focusId, keepHash) {
+      const game = games.find((g) => g.id === id);
+      if (!game) return;
+      selectedId = id;
+      if (!keepHash) setHashFor(game);
+      renderList();
+      renderDetail(game);
+      if (focusId) {
+        const b = document.querySelector(`[data-id="${id}"]`);
+        b && b.focus();
+      }
+    }
+    $("#game-list").addEventListener("click", (event) => {
+      const row = event.target.closest("[data-id]");
+      if (!row) return;
+      selectGame(Number(row.dataset.id));
+      if (matchMedia("(max-width:900px)").matches)
+        $("#dossier").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("#game-list").addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const rows = [...document.querySelectorAll(".row")],
+        i = rows.indexOf(document.activeElement);
+      if (i < 0) return;
+      event.preventDefault();
+      rows[
+        Math.max(
+          0,
+          Math.min(rows.length - 1, i + (event.key === "ArrowDown" ? 1 : -1)),
+        )
+      ].focus();
+    });
+    $("#search").addEventListener("input", () => {
+      clearTimeout(queryTimer);
+      queryTimer = setTimeout(renderList, 120);
+    });
+    $("#category").addEventListener("change", renderList);
+    $("#reel").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-open]");
+      if (c) openGame(Number(c.dataset.open));
+    });
+    $("#surprise").addEventListener("click", () => {
+      const pool = games.filter((g) => g.id !== selectedId);
+      const g = pool[Math.floor(Math.random() * pool.length)];
+      openGame(g.id);
+      $("#pick-status").textContent = `Fiche ouverte : ${g.title}`;
+    });
+    let rz;
+    addEventListener("resize", () => {
+      clearTimeout(rz);
+      rz = setTimeout(buildReel, 150);
+    });
+    $("#print").addEventListener("click", () => window.print());
+    $("#enter-catalogue").addEventListener("click", enterCatalogue);
+    $("#home").addEventListener("click", goHome);
+    $("#welcome-categories").addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-welcome-category]");
+      if (!chip) return;
+      $("#category").value = chip.dataset.welcomeCategory;
+      renderList();
+      enterCatalogue();
+    });
+    addEventListener("keydown", (event) => {
+      if ($("#welcome").hidden) return;
+      if (
+        event.key === "Escape" ||
+        (event.key === "Enter" && event.target.tagName !== "BUTTON")
+      ) {
+        event.preventDefault();
+        enterCatalogue();
+      }
+    });
+    addEventListener("hashchange", () => {
+      const game = gameFromHash();
+      if (game) {
+        showWelcome(false);
+        if (game.id !== selectedId) selectGame(game.id, false, true);
+      } else {
+        showWelcome(true);
+      }
+    });
+    initialize();
+  </script>
+</body>
+
+</html>
