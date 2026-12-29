@@ -43,7 +43,7 @@ const games = [
             "Conspiracy",
             "Access Granted Pack"
         ],
-        "tailleGo": 27,
+        "tailleGo": 18.24,
         "manettes": [
             "Xbox"
         ],
@@ -95,7 +95,7 @@ const games = [
             "Graphismes 4K et jouabilité revue"
         ],
         "addons": [],
-        "tailleGo": 45,
+        "tailleGo": 39.57,
         "manettes": [
             "Xbox"
         ],
@@ -146,7 +146,7 @@ const games = [
             "Apocalypse",
             "Nuketown Zombies"
         ],
-        "tailleGo": 37,
+        "tailleGo": 25.5,
         "manettes": [
             "Xbox"
         ],
@@ -198,7 +198,7 @@ const games = [
             "Der Eisendrache",
             "Zetsubou No Shima"
         ],
-        "tailleGo": 180,
+        "tailleGo": 172.6,
         "manettes": [
             "Xbox"
         ],
@@ -248,7 +248,7 @@ const games = [
             "Anciennes sauvegardes compatibles"
         ],
         "addons": [],
-        "tailleGo": 26,
+        "tailleGo": 30.66,
         "manettes": [
             "Xbox"
         ],
@@ -296,7 +296,7 @@ const games = [
             "Rockstar Editor"
         ],
         "addons": [],
-        "tailleGo": 125,
+        "tailleGo": 125.43,
         "manettes": [
             "Xbox"
         ],
@@ -352,7 +352,7 @@ const games = [
             "Bande-son officielle",
             "Gods & Nightmares (bande-son)"
         ],
-        "tailleGo": 8,
+        "tailleGo": 7.74,
         "manettes": [
             "Xbox"
         ],
@@ -403,7 +403,7 @@ const games = [
         "addons": [
             "Bande-son officielle"
         ],
-        "tailleGo": 8,
+        "tailleGo": 9.64,
         "manettes": [
             "Xbox",
             "PlayStation"
@@ -465,7 +465,7 @@ const games = [
             "Cold Darkness Awakened",
             "Blood Ties"
         ],
-        "tailleGo": 30,
+        "tailleGo": 25.06,
         "manettes": [
             "Xbox",
             "DualShock"
@@ -523,7 +523,7 @@ const games = [
             "Essai gratuit sur Steam"
         ],
         "addons": [],
-        "tailleGo": 40,
+        "tailleGo": 36.41,
         "manettes": [
             "Xbox",
             "PlayStation"
@@ -574,7 +574,7 @@ const games = [
             "Amélioration des armes et des outils"
         ],
         "addons": [],
-        "tailleGo": 1,
+        "tailleGo": 15.49,
         "manettes": [
             "Xbox"
         ],
@@ -616,7 +616,7 @@ const games = [
         "age": 3,
         "serie": "Mario Kart",
         "heros": null,
-        "tailleGo": 22.2
+        "tailleGo": 21.9
     },
     {
         "id": 22,
@@ -674,7 +674,7 @@ const games = [
             "T-Bone Pack",
             "Ultra Texture Pack (gratuit)"
         ],
-        "tailleGo": 27,
+        "tailleGo": 50.47,
         "manettes": [
             "Xbox"
         ],
@@ -714,7 +714,7 @@ const games = [
         "age": null,
         "serie": null,
         "heros": null,
-        "tailleGo": null,
+        "tailleGo": 64.23,
         "gratuit": true
     },
     {
@@ -756,7 +756,7 @@ const games = [
             "Recrutement et formation d’une confrérie d’assassins"
         ],
         "addons": [],
-        "tailleGo": 8,
+        "tailleGo": 9.81,
         "manettes": [
             "Xbox"
         ],
@@ -795,7 +795,7 @@ const games = [
         "age": 7,
         "serie": null,
         "heros": null,
-        "tailleGo": 14
+        "tailleGo": 7.3
     },
     {
         "id": 30,
@@ -840,7 +840,7 @@ const games = [
             "Éclairage, textures et visée modernisés"
         ],
         "addons": [],
-        "tailleGo": 34,
+        "tailleGo": 31.83,
         "manettes": [
             "Xbox"
         ],
@@ -898,7 +898,7 @@ const games = [
         "addons": [
             "Ultimate Edition : bonus Histoire"
         ],
-        "tailleGo": 150,
+        "tailleGo": 119.3,
         "manettes": [
             "Xbox"
         ],
@@ -938,6 +938,6 @@ const games = [
         "age": 18,
         "serie": "Call of Duty : Modern Warfare",
         "heros": "Capitaine Price",
-        "tailleGo": 175
+        "tailleGo": 193.36
     }
 ];
