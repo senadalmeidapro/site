@@ -3,7 +3,7 @@ const prix = (g) =>
     ? 0
     : g.tailleGo
       ? tarifs.baseXof +
-        tarifs.pasXof * (Math.ceil(g.tailleGo / tarifs.trancheGo) - 1)
+      tarifs.pasXof * (Math.ceil(g.tailleGo / tarifs.trancheGo) - 1)
       : null;
 function factTiles(g) {
   const tiles = [
@@ -38,6 +38,41 @@ function listCard(card, title, list, cls = "g-wide") {
     "<ul>" + list.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>",
   );
 }
+// Icônes Lucide (licence ISC)
+const ICONS = { "jeu": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\" /></svg>", "histoire": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v16\" /><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>", "duree": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" /></svg>", "video": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /></svg>", "Système": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" /></svg>", "Processeur": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 20v2\" /><path d=\"M12 2v2\" /><path d=\"M17 20v2\" /><path d=\"M17 2v2\" /><path d=\"M2 12h2\" /><path d=\"M2 17h2\" /><path d=\"M2 7h2\" /><path d=\"M20 12h2\" /><path d=\"M20 17h2\" /><path d=\"M20 7h2\" /><path d=\"M7 20v2\" /><path d=\"M7 2v2\" /><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" /><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" /></svg>", "Mémoire": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12v-2\" /><path d=\"M12 18v-2\" /><path d=\"M16 12v-2\" /><path d=\"M16 18v-2\" /><path d=\"M2 11h1.5\" /><path d=\"M20 18v-2\" /><path d=\"M20.5 11H22\" /><path d=\"M4 18v-2\" /><path d=\"M8 12v-2\" /><path d=\"M8 18v-2\" /><rect x=\"2\" y=\"6\" width=\"20\" height=\"10\" rx=\"2\" /></svg>", "Graphique": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 17h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H2\" /><path d=\"M2 21V3\" /><path d=\"M7 17v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3\" /><circle cx=\"16\" cy=\"11\" r=\"2\" /><circle cx=\"8\" cy=\"11\" r=\"2\" /></svg>", "Stockage": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 16h.01\" /><path d=\"M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" /><path d=\"M21.946 12.013H2.054\" /><path d=\"M6 16h.01\" /></svg>", "manette": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><line x1=\"6\" x2=\"10\" y1=\"12\" y2=\"12\" /><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /><line x1=\"15\" x2=\"15.01\" y1=\"13\" y2=\"13\" /><line x1=\"18\" x2=\"18.01\" y1=\"11\" y2=\"11\" /><rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /></svg>", "langues": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5 8 6 6\" /><path d=\"m4 14 6-6 2-3\" /><path d=\"M2 5h12\" /><path d=\"M7 2h1\" /><path d=\"m22 22-5-10-5 10\" /><path d=\"M14 18h6\" /></svg>", "joueurs": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /></svg>" };
+const badges = (icon, list) =>
+  `<ul class="badges">${list.map((x) => `<li>${ICONS[icon]}${esc(x.trim())}</li>`).join("")}</ul>`;
+const splitLang = (v) => String(v || "").replace(/\s*\(.*\)/, "").split(",").filter(Boolean);
+function preferredLanguages(value) {
+  const languages = String(value || "")
+    .replace(/\s*\(.*\)/, "")
+    .split(",")
+    .map(normalized);
+  const shown = [];
+  if (languages.some((language) => language.includes("francais") || language.includes("french")))
+    shown.push("Français");
+  if (languages.some((language) => language.includes("anglais") || language.includes("english")))
+    shown.push("anglais");
+  return shown.join(", ");
+}
+function renderSpecs(g) {
+  const parse = (text) => {
+    const html = renderReq(text, g.tailleGo);
+    const rows = [...html.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)];
+    return rows.length ? Object.fromEntries(rows.map((m) => [m[1], m[2]])) : null;
+  };
+  const min = parse(g.minimum_requirements);
+  const rec = parse(g.recommended_requirements);
+  if (!min || (g.recommended_requirements && !rec))
+    return [["Minimum", g.minimum_requirements], ["Recommandée", g.recommended_requirements]]
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<div class="spec"><h4>${k}</h4>${renderReq(v, g.tailleGo)}</div>`)
+      .join("");
+  const keys = [...new Set([...Object.keys(min), ...Object.keys(rec || {})])];
+  return `<table class="spec-table"><thead><tr><th scope="col">Composant</th><th scope="col">Minimum</th>${rec ? '<th scope="col">Recommandée</th>' : ""}</tr></thead><tbody>${keys
+    .map((k) => `<tr><th scope="row">${ICONS[k] || ""}${k}</th><td data-l="Minimum">${min[k] || "—"}</td>${rec ? `<td data-l="Recommandée">${rec[k] || "—"}</td>` : ""}</tr>`)
+    .join("")}</tbody></table>`;
+}
 const groupLabels = {
   "Assassin’s Creed": "Action historique",
   "Call of Duty": "Tir à la première personne",
@@ -51,6 +86,7 @@ const groupLabels = {
 };
 let selectedId = gameFromHash()?.id ?? games[0]?.id ?? null;
 let queryTimer;
+let coverCarouselTimer;
 const $ = (s) => document.querySelector(s);
 const esc = (v) =>
   String(v ?? "").replace(
@@ -80,10 +116,34 @@ function normalized(value) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("fr");
 }
+const localCoverSlugs = new Set([
+  "watch-dogs",
+  "assassins-creed-iii-remastered",
+  "call-of-duty-black-ops-ii",
+  "call-of-duty-black-ops-iii",
+  "grand-theft-auto-iv",
+  "grand-theft-auto-v",
+  "hollow-knight",
+  "hollow-knight-silksong",
+  "rise-of-the-tomb-raider",
+  "shadow-of-the-tomb-raider",
+  "tomb-raider",
+  "watch-dogs-2",
+  "assassins-creed-brotherhood",
+  "red-dead-redemption-ii",
+  "call-of-duty-modern-warfare",
+]);
+function coverUrl(g) {
+  if (g.coverUrls?.length) return g.coverUrls[0];
+  return localCoverSlugs.has(g.slug)
+    ? `assets/covers/hd/${g.slug}.webp`
+    : g.coverUrl;
+}
 /* Optional remote artwork: removed on failure so the typographic fallback underneath stays visible. */
 function coverImg(g, alt) {
-  return g.coverUrl
-    ? `<img src="${esc(g.coverUrl)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+  const src = coverUrl(g);
+  return src
+    ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
     : "";
 }
 function splitRelease(r) {
@@ -111,8 +171,8 @@ function renderReferences(g) {
     .join("");
   return links
     ? '<section class="section"><div><h3>Sources</h3></div><div><ul>' +
-        links +
-        "</ul></div></section>"
+    links +
+    "</ul></div></section>"
     : "";
 }
 function renderContact(g) {
@@ -186,10 +246,10 @@ function renderTimes(t) {
   const rows =
     v.length === 3
       ? [
-          ["Histoire principale", v[0]],
-          ["Histoire et contenus secondaires", v[1]],
-          ["Complétion", v[2]],
-        ].map(([k, h]) => [k, h + " h"])
+        ["Histoire principale", v[0]],
+        ["Histoire et contenus secondaires", v[1]],
+        ["Complétion", v[2]],
+      ].map(([k, h]) => [k, h + " h"])
       : [["Durée", "Illimitée (matchs et compétitions)"]];
   return (
     "<dl>" +
@@ -239,7 +299,7 @@ function videoSection(g) {
   const v = gameVideos[g.slug];
   if (!v) return "";
   const note = "";
-  return `<section class="section" aria-labelledby="s-video"><div><h3 id="s-video">Vidéos</h3></div><div>${note}<div class="videos">${renderVideo(v.trailer, "Bande-annonce", g.title)}${renderVideo(v.gameplay, "Gameplay", g.title)}</div></div></section>`;
+  return `<section class="section" aria-labelledby="s-video"><div><h3 id="s-video">${ICONS.video}Vidéos</h3></div><div>${note}<div class="videos">${renderVideo(v.trailer, "Bande-annonce", g.title)}${renderVideo(v.gameplay, "Gameplay", g.title)}</div></div></section>`;
 }
 function renderList() {
   const q = normalized($("#search").value.trim());
@@ -254,11 +314,11 @@ function renderList() {
     `${items.length} résultat${items.length === 1 ? "" : "s"}`;
   $("#game-list").innerHTML = items.length
     ? items
-        .map(
-          (g) =>
-            `<button class="row" type="button" id="jeu-${esc(g.slug)}" data-id="${g.id}" data-group="${esc(g.category)}" data-game="g${g.id}" aria-current="${g.id === selectedId}"><span class="thumb" aria-hidden="true">${esc(initials(g.title))}${coverImg(g, "")}<img class="pc-watermark" src="pc-gaming-emblem.png" alt="" aria-hidden="true"></span><span><span class="row-heading"><span class="row-title">${esc(g.title)}</span>${prix(g) ? `<span class="row-price">${esc(formatPrice(prix(g)))}</span>` : ""}</span><span class="row-meta">${esc(g.release.split(" (")[0])} · ${esc(g.publisher)}</span></span></button>`,
-        )
-        .join("")
+      .map(
+        (g) =>
+          `<button class="row" type="button" id="jeu-${esc(g.slug)}" data-id="${g.id}" data-group="${esc(g.category)}" data-game="g${g.id}" aria-current="${g.id === selectedId}"><span class="thumb" aria-hidden="true">${esc(initials(g.title))}${coverImg(g, "")}</span><span class="row-heading"><span class="row-title">${esc(g.title)}</span><span class="row-edition">${esc(g.edition?.offered || "Standard Edition")}</span></span></button>`,
+      )
+      .join("")
     : '<p class="empty">Aucun jeu ne correspond à cette recherche. Essayez un autre terme ou une autre catégorie.</p>';
   const activeStillVisible = items.some((g) => g.id === selectedId);
   if (!activeStillVisible) {
@@ -281,6 +341,7 @@ function editionKey(e) {
       ["celebration", "celebration"],
       ["ultimate", "ultimate"],
       ["gold", "gold"],
+      ["remastered", "remastered"],
       ["definitive", "definitive"],
       ["complete", "complete"],
       ["legacy", "legacy"],
@@ -288,11 +349,15 @@ function editionKey(e) {
   );
 }
 function renderDetail(g) {
+  clearInterval(coverCarouselTimer);
+  coverCarouselTimer = null;
   if (!g) return;
   const label = groupLabels[g.category] || g.category;
   const type = g.item_type === "patch" ? "Patch de contenu" : "Jeu";
   const [rel, relNote] = splitRelease(g.release);
   const hasRec = !!g.recommended_requirements;
+  const cover = coverUrl(g);
+  const covers = g.coverUrls?.length ? g.coverUrls : cover ? [cover] : [];
   $("#detail").innerHTML = (() => {
     const e = g.edition || {},
       gb = g.tailleGo,
@@ -304,112 +369,94 @@ function renderDetail(g) {
         .map(([k, v]) => "<div><dt>" + k + "</dt><dd>" + esc(v) + "</dd></div>")
         .join("") +
       "</dl>";
-    const card = (cls, title, html) =>
+    const card = (cls, title, html, edition) =>
       '<section class="g-card ' +
       cls +
-      '"><h3>' +
+      '"' +
+      (edition ? ' data-edition="' + editionKey(edition) + '"' : "") +
+      '><h3>' +
       title +
       "</h3>" +
       html +
       "</section>";
     const items = /^Standard/.test(e.offered || "") ? [] : e.included || [];
-    const hero = `<header class="sheet-head g-hero enter" id="fiche-${esc(g.slug)}" data-group="${esc(g.category)}" data-game="g${g.id}" data-edition="${editionKey(e.offered)}"><div class="cover"><span aria-hidden="true">${esc(initials(g.title))}</span>${g.coverUrl ? `<img id="game-cover" src="${esc(g.coverUrl)}" data-fallback="${esc(g.coverFallbackUrl)}" alt="Jaquette de ${esc(g.title)}" referrerpolicy="no-referrer">` : ""}</div><div class="g-id"><p class="g-kicker">${esc(groupLabels[g.category] || g.category)}${g.age ? " · PEGI " + g.age : ""}</p><h2>${esc(g.title)}</h2><p class="g-edition">${esc(e.offered)}${gb ? " · " + gb + " Go installés" : ""}</p><p class="g-price">${prix(g) ? esc(formatPrice(prix(g))) : "Gratuit"}</p><div class="head-actions">${renderContact(g)}${g.officialUrl ? `<a class="official" href="${esc(g.officialUrl)}" target="_blank" rel="noopener noreferrer">Site officiel</a>` : ""}</div><span class="sr" id="cover-status" aria-live="polite"></span></div></header>`;
+    const priceLabel = g.gratuit
+      ? "Gratuit"
+      : prix(g)
+        ? formatPrice(prix(g))
+        : "Prix à convenir";
+    const hero = `<header class="sheet-head g-hero enter" id="fiche-${esc(g.slug)}" data-group="${esc(g.category)}" data-game="g${g.id}" data-edition="${editionKey(e.offered)}">${covers.map((url, i) => `<img class="g-cover-bg${i === 0 ? " is-active" : ""}" src="${esc(url)}" alt="" aria-hidden="true" onerror="this.remove()">`).join("")}<span class="price-ribbon">${esc(priceLabel)}</span></header><section class="game-summary"><p class="g-kicker">${esc(groupLabels[g.category] || g.category)}</p></section>`;
+    const officialLink = g.officialUrl
+      ? `<a class="official" href="${esc(g.officialUrl)}" target="_blank" rel="noopener noreferrer">Site officiel</a>`
+      : "";
+    const techDetails =
+      dl([
+        ["Jeu", g.title],
+        ["Édition", e.offered],
+        ["Genre", g.genre],
+        ["Sortie", splitRelease(g.release)[0]],
+        ["Studio", g.developer],
+        ["Éditeur", g.publisher],
+        ["Série", g.serie],
+        ["Personnages", g.heros],
+        ["Taille", g.tailleGo && g.tailleGo + " Go"],
+      ]) +
+      `<div class="head-actions tech-actions">${renderContact(g)}${officialLink}</div>` +
+      `<details class="tech-more"><summary><span class="show-more">Afficher le reste</span><span class="show-less">Masquer le reste</span></summary>${dl([
+        ["Modes de jeu", g.play_modes],
+        ["Manettes", g.manettes?.join(", ")],
+        ["Interface", preferredLanguages(g.langues_interface)],
+        ["Voix", preferredLanguages(g.langues_voix)],
+        ["Âge", g.age && "PEGI " + g.age],
+        ["Contenu sensible", g.content],
+      ])}</details>`;
     const video = videoSection(g);
     return (
       hero +
       '<div class="g-grid enter">' +
-      factTiles(g) +
-      listCard(card, "Points forts", g.highlights, "g-half") +
-      card(
-        "g-half",
-        "Jouer",
-        dl([
-          ["Modes", g.play_modes],
-          ["Manettes compatibles", g.manettes?.join(", ")],
-        ]),
-      ) +
       card(
         "g-half",
         "Fiche technique",
-        dl([
-          ["Genre", g.genre],
-          ["Sortie", splitRelease(g.release)[0]],
-          ["Studio", g.developer],
-          ["Éditeur", g.publisher],
-          ["Série", g.serie],
-          ["Personnages", g.heros],
-          ["Taille", g.tailleGo && g.tailleGo + " Go"],
-        ]),
+        techDetails,
+        e.offered,
       ) +
-      (g.langues_interface || g.content || g.age
-        ? card(
-            "g-half",
-            "Langues et âge",
-            dl([
-              ["Interface et textes", g.langues_interface],
-              ["Voix", g.langues_voix],
-              ["Âge", g.age && "PEGI " + g.age],
-              ["Contenu sensible", g.content],
-            ]),
-          )
-        : "") +
       card(
         "g-wide",
-        "Histoire",
+        ICONS.histoire + "Histoire",
         '<details class="story"><summary>Afficher le synopsis</summary><p class="story-text">' +
-          esc(g.synopsis) +
-          "</p></details>",
+        esc(g.synopsis) +
+        "</p></details>",
       ) +
-      card("g-wide g-time", "Durée de jeu", renderTimes(g.play_time)) +
+      card("g-wide g-time", ICONS.duree + "Durée de jeu", renderTimes(g.play_time)) +
       (items.length
         ? card(
-            "g-wide",
-            "Inclus dans l’édition",
-            "<ul>" +
-              items.map((x) => "<li>" + esc(x) + "</li>").join("") +
-              "</ul>",
-          )
+          "g-wide",
+          "Inclus dans l’édition",
+          "<ul>" +
+          items.map((x) => "<li>" + esc(x) + "</li>").join("") +
+          "</ul>",
+        )
         : "") +
       card(
         "g-wide",
         "Configuration PC",
-        '<div class="specs"><div class="spec"><h4>Minimum</h4>' +
-          renderReq(g.minimum_requirements, g.tailleGo) +
-          "</div>" +
-          (g.recommended_requirements
-            ? '<div class="spec rec"><h4>Recommandée</h4>' +
-              renderReq(g.recommended_requirements, g.tailleGo) +
-              "</div>"
-            : "") +
-          "</div>",
+        '<div class="specs">' + renderSpecs(g) + "</div>",
       ) +
       (video ? '<div class="g-wide">' + video + "</div>" : "") +
       (full ? '<div class="g-wide">' + renderReferences(g) + "</div>" : "") +
-      "</div>"
+      "</div>" +
+      `<a class="order-bar" href="https://wa.me/2290145740816?text=${encodeURIComponent(contactMessage(g))}" target="_blank" rel="noopener noreferrer">Commander · ${prix(g) ? esc(formatPrice(prix(g))) : "Gratuit"}</a>`
     );
   })();
-  const image = $("#game-cover");
-  const head = $(".sheet-head");
-  const status = $("#cover-status");
-  if (image) {
-    image.addEventListener(
-      "load",
-      () => {
-        status.textContent = `Jaquette officielle · ${g.coverProvider}`;
-      },
-      { once: true },
-    );
-    image.addEventListener("error", () => {
-      if (image.dataset.fallback && !image.dataset.fallbackTried) {
-        image.dataset.fallbackTried = "true";
-        image.src = image.dataset.fallback;
-        return;
-      }
-      image.remove();
-      status.textContent = navigator.onLine
-        ? "Image indisponible · visuel de secours"
-        : "Hors connexion · visuel de secours";
-    });
+  if (covers.length > 1) {
+    let activeCover = 0;
+    coverCarouselTimer = setInterval(() => {
+      const slides = [...document.querySelectorAll("#detail .g-cover-bg")];
+      if (slides.length < 2) return;
+      slides[activeCover]?.classList.remove("is-active");
+      activeCover = (activeCover + 1) % slides.length;
+      slides[activeCover]?.classList.add("is-active");
+    }, 4000);
   }
   $("#detail").setAttribute("aria-busy", "false");
 }
