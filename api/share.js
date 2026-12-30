@@ -26,10 +26,11 @@ module.exports = (req, res) => {
 	const shareUrl = `${origin}/partage/${encodeURIComponent(game.slug)}`;
 	const gameUrl = `${origin}/#jeu-${encodeURIComponent(game.slug)}`;
 	const imageValue =
-		game.coverUrl || game.coverFallbackUrl || game.coverUrls?.[0] || "";
+		game.ogImageUrl || game.coverUrl || game.coverFallbackUrl || game.coverUrls?.[0] || "";
 	const image = /^https?:\/\//i.test(imageValue)
 		? imageValue
 		: new URL(imageValue, `${origin}/`).href;
+	const imageType = /\.webp(?:$|\?)/i.test(image) ? "image/webp" : "image/jpeg";
 	const description = String(
 		game.synopsis || `Découvre ${game.title} dans le catalogue OrdiGame.`,
 	).slice(0, 260);
@@ -51,8 +52,12 @@ module.exports = (req, res) => {
 	<meta property="og:title" content="${escapeHtml(game.title)} · OrdiGame">
 	<meta property="og:description" content="${escapeHtml(description)}">
 	<meta property="og:image" content="${escapeHtml(image)}">
+	<meta property="og:image:type" content="${imageType}">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
 	<meta property="og:image:alt" content="Jaquette de ${escapeHtml(game.title)}">
 	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="${escapeHtml(image)}">
 </head>
 <body>
 	<main>
