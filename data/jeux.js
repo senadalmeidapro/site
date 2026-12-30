@@ -739,62 +739,6 @@ const games = [
         "langues_interface": "Français, anglais, allemand, néerlandais, danois (14 langues au total)"
     },
     {
-        "id": 30,
-        "slug": "grand-theft-auto-the-trilogy-definitive-edition",
-        "title": "Grand Theft Auto: The Trilogy",
-        "release": "11 novembre 2021 ; Steam : 19 janvier 2023",
-        "developer": "Rockstar Games; adaptation Grove Street Games",
-        "publisher": "Rockstar Games",
-        "genre": "Action-aventure ; monde ouvert",
-        "play_modes": "Solo",
-        "category": "Grand Theft Auto",
-        "synopsis": "Compilation remastérisée de Grand Theft Auto III, Grand Theft Auto: Vice City et Grand Theft Auto: San Andreas.",
-        "play_time": "62|95|160",
-        "minimum_requirements": "Windows 10 64-bit; Core i5-6600K ou FX-6300; 8 GB RAM; GeForce GTX 760 (2 GB) ou Radeon R9 280 (3 GB); DirectX",
-        "recommended_requirements": "Windows 10 64-bit; Core i7-6600K ou Ryzen 5 2600; 16 GB RAM; GeForce GTX 970 ou Radeon RX 570 (4 GB); DirectX",
-        "item_type": "game",
-        "coverUrl": "assets/covers/hd/grand-theft-auto-iii.webp",
-        "ogImageUrl": "assets/covers/og/grand-theft-auto-the-trilogy-definitive-edition.jpg",
-        "coverUrls": [
-            "assets/covers/hd/grand-theft-auto-iii.webp",
-            "assets/covers/hd/grand-theft-auto-vice-city.webp",
-            "assets/covers/hd/grand-theft-auto-san-andreas.webp"
-        ],
-        "coverFallbackUrl": "https://media-rockstargames-com.akamaized.net/mfe-r19/prod/__common/img/fabc3ff8a64105c4d8ac1aadbeffb3a9.jpg",
-        "coverProvider": "Rockstar Games",
-        "officialUrl": "https://www.rockstargames.com/GTATrilogy",
-        "officialLabel": "Page Rockstar Games",
-        "edition": {
-            "offered": "Definitive Edition",
-            "reference": "Édition originale (référence)",
-            "included": [
-                "Grand Theft Auto III – Definitive Edition",
-                "Grand Theft Auto: Vice City – Definitive Edition",
-                "Grand Theft Auto: San Andreas – Definitive Edition"
-            ],
-            "differences": "Le dossier comprend des fichiers de très petite taille; intégrité et état de l’installation à contrôler."
-        },
-        "platform": {
-            "name": "PC Windows",
-            "pcCompatible": true
-        },
-        "age": 18,
-        "serie": "Grand Theft Auto",
-        "heros": "Claude, Tommy Vercetti, Carl Johnson",
-        "content": "Violence, langage grossier, jeux d’argent",
-        "highlights": [
-            "GTA III, Vice City et San Andreas remastérisés",
-            "Éclairage, textures et visée modernisés"
-        ],
-        "addons": [],
-        "tailleGo": 31.83,
-        "manettes": [
-            "Xbox"
-        ],
-        "langues_interface": "Français, anglais, italien, allemand, espagnol (13 langues au total)",
-        "langues_voix": "Anglais"
-    },
-    {
         "id": 32,
         "slug": "grand-theft-auto-san-andreas",
         "title": "Grand Theft Auto: San Andreas",
