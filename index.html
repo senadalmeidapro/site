@@ -2,128 +2,143 @@
 <html lang="fr">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#11111f" />
-  <meta name="description" content="Jeux PC au Bénin : vérifie ta configuration et commande en un message." />
-  <meta property="og:title" content="OrdiGame · Jeux PC" />
-  <meta property="og:description" content="Jeux PC au Bénin : vérifie ta configuration et commande en un message." />
-  <meta property="og:type" content="website" />
-  <title>La collection · jeu par jeu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@700&display=swap" />
-  <link rel="stylesheet" href="css/style.css" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<meta name="theme-color" content="#11111f" />
+	<meta name="description" content="Jeux PC au Bénin : vérifie ta configuration et commande en un message." />
+	<meta property="og:title" content="OrdiGame · Jeux PC" />
+	<meta property="og:description" content="Jeux PC au Bénin : vérifie ta configuration et commande en un message." />
+	<meta property="og:type" content="website" />
+	<title>La collection · jeu par jeu</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@700&display=swap" />
+	<link rel="stylesheet" href="css/style.css" />
+	<meta property="og:image" content="assets/og.png" />
 </head>
 
 <body>
-  <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <div class="w-page">
-      <div class="btn-text">OrdiGame</div>
-      <header class="w-hero">
-        <p class="w-kicker">Jeux PC · Bénin</p>
-        <h1 id="welcome-title">Ton prochain jeu <em>commence ici.</em></h1>
-        <p>Choisis un jeu, vérifie ta configuration et commande en un message.</p>
-        <button id="enter-catalogue" class="w-cta" type="button">
-          Voir les jeux <span aria-hidden="true">→</span>
-        </button>
-        <div id="welcome-stats" class="w-stats"></div>
-      </header>
-      <div id="welcome-covers" class="w-covers" aria-hidden="true"></div>
-      <section>
-        <h2>Explore par catégorie</h2>
-        <div id="welcome-categories" class="w-cats"></div>
-      </section>
-      <section>
-        <h2>Comment commander</h2>
-        <ol class="w-steps">
-          <li><b>Choisis</b>Parcours les fiches et les vidéos.</li>
-          <li><b>Vérifie</b>Compare ton PC à la configuration demandée.</li>
-          <li><b>Commande</b>Écris-nous par WhatsApp ou Telegram.</li>
-        </ol>
-      </section>
-    </div>
-  </div>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <span>OrdiGame</span>
-      </div>
-      <div class="topbar-actions">
-        <button id="home" class="home-btn" type="button">Accueil</button>
-        <div id="db-state" class="status" role="status">
-          <i aria-hidden="true"></i><span id="db-label">Fiches locales · médias</span>
-        </div>
-      </div>
-    </header>
-    <section class="hero" aria-label="Présentation">
-      <div class="hero-copy">
-        <div class="btn-text">OrdiGame</div>
-        <p class="hero-kicker">Un catalogue, jeu par jeu</p>
-        <h1>Les histoires prennent place.</h1>
-        <p class="intro">Contenus, modes de jeu, exigences PC et éditions réunis au même endroit.</p>
-        <div class="hero-actions">
-          <p class="hero-count"><b id="total">—</b><span>jeux dans la collection</span></p>
-          <button id="surprise" class="surprise" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="4" y="4" width="16" height="16" rx="3.5"></rect>
-              <circle cx="9" cy="9" r=".8"></circle>
-              <circle cx="15" cy="15" r=".8"></circle>
-              <circle cx="12" cy="12" r=".8"></circle>
-            </svg>Me surprendre
-          </button>
-        </div>
-        <p id="pick-status" class="sr" role="status"></p>
-      </div>
-      <div class="reel" id="reel" aria-hidden="true"></div>
-    </section>
-    <main class="layout">
-      <aside class="library panel" aria-label="Bibliothèque">
-        <div class="library-head">
-          <div class="library-title">
-            <h2>Explorer</h2>
-            <span id="match-count" class="meta" aria-live="polite"></span>
-          </div>
-          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.4"></circle>
-              <path d="m16 16 4.5 4.5"></path>
-            </svg><input id="search" type="search" placeholder="Titre, studio, éditeur, genre…" autocomplete="off"
-              aria-label="Rechercher par titre, développeur, éditeur, genre ou catégorie" /></label>
-          <select id="category" class="select" aria-label="Filtrer par catégorie">
-            <option value="">Toutes les catégories</option>
-          </select>
-        </div>
-        <nav id="game-list" class="game-list" aria-label="Résultats des jeux">
-          <div class="loading">
-            Chargement des jeux...
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
-          </div>
-        </nav>
-      </aside>
-      <article id="detail" class="sheet panel" aria-live="polite" aria-busy="true">
-        <div class="loading">Ouverture de la fiche…</div>
-      </article>
-    </main>
-    <section class="tarifs" aria-labelledby="t-tarifs">
-      <h2 id="t-tarifs">Nos tarifs</h2>
-      <p>Le prix dépend de la taille du jeu après installation.</p>
-      <ul id="grille-tarifs"></ul>
-      <p class="t-note">
-        <span id="regle-tarifs"></span> Commande par WhatsApp ou Telegram depuis la
-        fiche du jeu.
-      </p>
-    </section>
-    <footer class="foot">
-      <img class="foot-logo" src="pc-gaming-logo.png" alt="OrdiGame" />
-      <span>Le synopsis peut révéler l’intrigue ; ouvrez-le lorsque vous êtes prêt.</span><button id="print" class="btn"
-        type="button">Imprimer la fiche</button>
-    </footer>
-  </div>
-  <script src="data/jeux.js"></script>
-  <script src="data/videos.js"></script>
-  <script src="data/tarifs.js"></script>
-  <script src="js/app.js"></script>
+	<div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+		<div class="w-page">
+			<img class="w-logo" src="assets/logo.svg" alt="OrdiGame" />
+			<header class="w-hero">
+				<p class="w-kicker">Jeux PC · Bénin</p>
+				<h1 id="welcome-title">Tes jeux PC <em>à Cotonou.</em></h1>
+				<p>
+					Choisis un jeu, vérifie ta configuration et commande en un message.
+				</p>
+				<button id="enter-catalogue" class="w-cta" type="button">
+					Voir les jeux <span aria-hidden="true">→</span>
+				</button>
+				<p class="w-trust">
+					Commande par WhatsApp ou Telegram · À partir de 1 000 XOF
+				</p>
+				<div id="welcome-stats" class="w-stats"></div>
+			</header>
+			<div id="welcome-covers" class="w-covers" aria-hidden="true"></div>
+			<section>
+				<h2>Explore par catégorie</h2>
+				<div id="welcome-categories" class="w-cats"></div>
+			</section>
+			<section>
+				<h2>Comment commander</h2>
+				<ol class="w-steps">
+					<li><b>Choisis</b>Parcours les fiches et les vidéos.</li>
+					<li><b>Vérifie</b>Compare ton PC à la configuration demandée.</li>
+					<li><b>Commande</b>Écris-nous par WhatsApp ou Telegram.</li>
+				</ol>
+			</section>
+		</div>
+	</div>
+	<div class="app">
+		<header class="topbar">
+			<div class="brand">
+				<button id="home" class="home-btn" type="button">OrdiGame</button>
+			</div>
+			<div class="topbar-actions">
+				<div id="db-state" class="status" role="status">
+					<i aria-hidden="true"></i><span id="db-label">Fiches locales · médias</span>
+				</div>
+			</div>
+		</header>
+		<section class="hero" aria-label="Présentation">
+			<div class="hero-copy">
+				<p class="hero-kicker">Le catalogue</p>
+				<h1>Tes jeux PC à Cotonou, <em>à partir de 1 000 XOF.</em></h1>
+				<p class="intro">
+					Contenus, modes de jeu, exigences PC et éditions réunis au même
+					endroit.
+				</p>
+				<div class="hero-actions">
+					<p class="hero-count">
+						<b id="total">—</b><span>jeux dans la collection</span>
+					</p>
+					<button id="surprise" class="surprise" type="button">
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<rect x="4" y="4" width="16" height="16" rx="3.5"></rect>
+							<circle cx="9" cy="9" r=".8"></circle>
+							<circle cx="15" cy="15" r=".8"></circle>
+							<circle cx="12" cy="12" r=".8"></circle>
+						</svg>Me surprendre
+					</button>
+				</div>
+				<p id="pick-status" class="sr" role="status"></p>
+			</div>
+			<div class="reel" id="reel" aria-hidden="true"></div>
+		</section>
+		<main class="layout">
+			<aside class="library panel" aria-label="Bibliothèque">
+				<div class="library-head">
+					<div class="library-title">
+						<h2>Explorer</h2>
+						<span id="match-count" class="meta" aria-live="polite"></span>
+					</div>
+					<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true">
+							<circle cx="10.8" cy="10.8" r="6.4"></circle>
+							<path d="m16 16 4.5 4.5"></path>
+						</svg><input id="search" type="search" placeholder="Titre, studio, éditeur, genre…"
+							autocomplete="off"
+							aria-label="Rechercher par titre, développeur, éditeur, genre ou catégorie" /></label>
+					<select id="category" class="select" aria-label="Filtrer par catégorie">
+						<option value="">Toutes les catégories</option>
+					</select>
+				</div>
+				<nav id="game-list" class="game-list" aria-label="Résultats des jeux">
+					<div class="loading">
+						Chargement des jeux...
+						<div class="skeleton"></div>
+						<div class="skeleton"></div>
+					</div>
+				</nav>
+			</aside>
+			<article id="detail" class="sheet panel" aria-live="polite" aria-busy="true">
+				<div class="loading">Ouverture de la fiche…</div>
+			</article>
+		</main>
+		<section class="tarifs" aria-labelledby="t-tarifs">
+			<h2 id="t-tarifs">Nos tarifs</h2>
+			<p>Le prix dépend de la taille du jeu après installation.</p>
+			<ul id="grille-tarifs"></ul>
+			<p class="t-note">
+				<span id="regle-tarifs"></span> Commande par WhatsApp ou Telegram
+				depuis la fiche du jeu.
+			</p>
+		</section>
+		<footer class="foot">
+			<img class="foot-logo" src="assets/logo.svg" alt="OrdiGame" />
+			<span>Le synopsis peut révéler l’intrigue ; ouvrez-le lorsque vous êtes
+				prêt.</span><button id="print" class="btn" type="button">Imprimer la fiche</button>
+		</footer>
+	</div>
+	<script src="data/jeux.js"></script>
+	<script src="data/videos.js"></script>
+	<script src="data/tarifs.js"></script>
+	<script src="data/infos.js"></script>
+	<script src="data/captures.js"></script>
+	<script src="js/app.js"></script>
+	<script src="js/extras.js"></script>
+	<script src="js/vitrine.js"></script>
+	<script src="js/carte.js"></script>
 </body>
 
 </html>
