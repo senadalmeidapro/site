@@ -205,7 +205,8 @@ function formatPrice(value) {
 }
 function contactMessage(g) {
 	const price = prix(g) ? formatPrice(prix(g)) : "prix à convenir";
-	return `Bonjour, je suis intéressé par « ${g.title} » (${price}). Je souhaite le commander. Merci.`;
+	const fiche = new URL(`partage/${g.slug}`, location.href).href;
+	return `Bonjour, je suis intéressé par « ${g.title} » (${price}). Je souhaite le commander. Merci.\n\nFiche du jeu : ${fiche}`;
 }
 function renderReferences(g) {
 	const links = (g.documentation?.sources || [])

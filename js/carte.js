@@ -478,37 +478,6 @@
 	};
 
 	const detail = document.querySelector("#detail");
-	async function coverFile(g) {
-		const img = await load(coverUrl(g));
-		if (!img) throw new Error("Jaquette indisponible");
-		const canvas = Object.assign(document.createElement("canvas"), {
-			width: 600,
-			height: 900,
-		});
-		cover(canvas.getContext("2d"), img, 0, 0, canvas.width, canvas.height);
-		return new File([await toBlob(canvas)], `${g.slug}-jaquette.png`, {
-			type: "image/png",
-		});
-	}
-	detail.addEventListener("click", async (event) => {
-		const link = event.target.closest("a.contact.whatsapp, a.contact.telegram");
-		if (!link || !navigator.share) return;
-		const hero = detail.querySelector(".g-hero");
-		const g = hero && games.find((game) => `fiche-${game.slug}` === hero.id);
-		if (!g) return;
-		event.preventDefault();
-		try {
-			const file = await coverFile(g);
-			const data = { title: g.title, text: contactMessage(g), files: [file] };
-			if (!navigator.canShare?.({ files: data.files })) {
-				window.location.assign(link.href);
-				return;
-			}
-			await navigator.share(data);
-		} catch (error) {
-			if (error?.name !== "AbortError") window.location.assign(link.href);
-		}
-	});
 	function buttons() {
 		const hero = detail.querySelector(".g-hero"),
 			g = hero && games.find((x) => "fiche-" + x.slug === hero.id);

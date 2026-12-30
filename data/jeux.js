@@ -908,3 +908,5 @@ const games = [
         "tailleGo": 193.36
     }
 ];
+
+if (typeof module !== "undefined" && module.exports) module.exports = games;

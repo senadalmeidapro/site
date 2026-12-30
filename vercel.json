@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/partage/:slug", "destination": "/api/share?slug=:slug" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
