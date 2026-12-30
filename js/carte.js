@@ -225,7 +225,10 @@
 		const cle = editionKey(g.edition?.offered),
 			bande = BANDE[cle] || BANDE.standard,
 			nom = g.edition?.offered || "Standard Edition";
-		const cv = Object.assign(document.createElement("canvas"), { width: W, height: H });
+		const cv = Object.assign(document.createElement("canvas"), {
+			width: W,
+			height: H,
+		});
 		const c = cv.getContext("2d");
 		const bg = c.createLinearGradient(0, 0, W, H);
 		bg.addColorStop(0, "#181818");
@@ -250,9 +253,14 @@
 			{ title: "L’HISTOIRE", items: [g.synopsis || "Synopsis non renseigné."] },
 			{
 				title: "DURÉE ESTIMÉE",
-				items: duration.length === 3
-					? [`Histoire principale : ${duration[0]} h`, `Avec les contenus secondaires : ${duration[1]} h`, `Complétion : ${duration[2]} h`]
-					: [g.play_time || "Durée non renseignée"],
+				items:
+					duration.length === 3
+						? [
+							`Histoire principale : ${duration[0]} h`,
+							`Avec les contenus secondaires : ${duration[1]} h`,
+							`Complétion : ${duration[2]} h`,
+						]
+						: [g.play_time || "Durée non renseignée"],
 			},
 			{
 				title: `ÉDITION DE BASE · ${g.edition?.reference || "Standard Edition"}`,
@@ -260,7 +268,9 @@
 			},
 			{
 				title: `INCLUS DANS · ${nom}`,
-				items: g.edition?.included?.length ? g.edition.included : ["Jeu de base"],
+				items: g.edition?.included?.length
+					? g.edition.included
+					: ["Jeu de base"],
 			},
 		];
 		if (g.edition?.differences)
@@ -296,7 +306,10 @@
 		}
 
 		return pages.map((page, pageIndex) => {
-			const out = Object.assign(document.createElement("canvas"), { width: W, height: H });
+			const out = Object.assign(document.createElement("canvas"), {
+				width: W,
+				height: H,
+			});
 			const p = out.getContext("2d");
 			p.drawImage(cv, 0, 0);
 			p.textAlign = "right";
@@ -313,7 +326,11 @@
 			p.font = `700 30px ${F}`;
 			p.fillText(nom.toUpperCase(), 64, y + 5);
 			y += 62;
-			const contentHeight = page.reduce((sum, entry) => sum + (entry.heading ? 70 : lineHeight), 0) + 44;
+			const contentHeight =
+				page.reduce(
+					(sum, entry) => sum + (entry.heading ? 70 : lineHeight),
+					0,
+				) + 44;
 			p.fillStyle = "#0005";
 			p.beginPath();
 			p.roundRect(64, y - 30, 952, contentHeight, 18);
@@ -340,7 +357,12 @@
 			p.fillStyle = "#ffffffdc";
 			p.font = `500 30px ${F}`;
 			p.textAlign = "center";
-			p.fillText("WhatsApp  +229 01 45 74 08 16   ·   Telegram  @senadalmeida", W / 2, H - 55, 952);
+			p.fillText(
+				"WhatsApp  +229 01 45 74 08 16   ·   Telegram  @senadalmeida",
+				W / 2,
+				H - 55,
+				952,
+			);
 			return out;
 		});
 	}
@@ -360,10 +382,16 @@
 		const img = await load(coverUrl(g));
 		const logo = await load("assets/logo.svg");
 		try {
-			if (editionCard) return { blobs: await Promise.all(drawEdition(g, img, logo).map(toBlob)) };
+			if (editionCard)
+				return {
+					blobs: await Promise.all(drawEdition(g, img, logo).map(toBlob)),
+				};
 			return { blob: await toBlob(draw(g, img, logo)) };
 		} catch {
-			if (editionCard) return { blobs: await Promise.all(drawEdition(g, null, logo).map(toBlob)) };
+			if (editionCard)
+				return {
+					blobs: await Promise.all(drawEdition(g, null, logo).map(toBlob)),
+				};
 			return { blob: await toBlob(draw(g, null, logo)) };
 		}
 	}
@@ -385,7 +413,8 @@
 		});
 		const crc32 = (bytes) => {
 			let crc = 0xffffffff;
-			for (const byte of bytes) crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+			for (const byte of bytes)
+				crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
 			return (crc ^ 0xffffffff) >>> 0;
 		};
 		const local = [],
@@ -449,6 +478,37 @@
 	};
 
 	const detail = document.querySelector("#detail");
+	async function coverFile(g) {
+		const img = await load(coverUrl(g));
+		if (!img) throw new Error("Jaquette indisponible");
+		const canvas = Object.assign(document.createElement("canvas"), {
+			width: 600,
+			height: 900,
+		});
+		cover(canvas.getContext("2d"), img, 0, 0, canvas.width, canvas.height);
+		return new File([await toBlob(canvas)], `${g.slug}-jaquette.png`, {
+			type: "image/png",
+		});
+	}
+	detail.addEventListener("click", async (event) => {
+		const link = event.target.closest("a.contact.whatsapp, a.contact.telegram");
+		if (!link || !navigator.share) return;
+		const hero = detail.querySelector(".g-hero");
+		const g = hero && games.find((game) => `fiche-${game.slug}` === hero.id);
+		if (!g) return;
+		event.preventDefault();
+		try {
+			const file = await coverFile(g);
+			const data = { title: g.title, text: contactMessage(g), files: [file] };
+			if (!navigator.canShare?.({ files: data.files })) {
+				window.location.assign(link.href);
+				return;
+			}
+			await navigator.share(data);
+		} catch (error) {
+			if (error?.name !== "AbortError") window.location.assign(link.href);
+		}
+	});
 	function buttons() {
 		const hero = detail.querySelector(".g-hero"),
 			g = hero && games.find((x) => "fiche-" + x.slug === hero.id);
