@@ -96,7 +96,7 @@
 		if (logo) c.drawImage(logo, 64, 44, 330, 72);
 		c.fillStyle = "#fff";
 		c.textAlign = "right";
-		c.font = `400 28px ${F}`;
+		c.font = `400 30px ${F}`;
 		c.fillText("Jeux PC · Cotonou", W - 64, 92);
 		c.textAlign = "left";
 		const ih = img ? Math.min(470, (952 * img.height) / img.width) : 445;
@@ -173,11 +173,14 @@
 			c.restore();
 			c.textAlign = "center";
 			c.fillStyle = "#fff";
-			c.font = `700 27px ${F}`;
-			c.fillText(titre, x + large / 2, haut + 40);
+			c.font = `700 32px ${F}`;
+			c.fillText(titre, x + large / 2, haut + 42, large - 18);
 			c.fillStyle = bande[0];
-			c.font = `700 46px ${F}`;
-			c.fillText(valeur, x + large / 2, haut + 92);
+			let valueSize = 56;
+			c.font = `700 ${valueSize}px ${F}`;
+			while (c.measureText(valeur).width > large - 24 && valueSize > 38)
+				c.font = `700 ${(valueSize -= 2)}px ${F}`;
+			c.fillText(valeur, x + large / 2, haut + 96, large - 24);
 		});
 		c.textAlign = "left";
 		// Prix masqué sur la carte : décommente la ligne suivante pour le réafficher.
@@ -188,7 +191,7 @@
 		// Boutons de contact : même padding réduit autour du contenu
 		const PAD = 18,
 			BOUTON = 58 + 2 * PAD;
-		c.font = `700 33px ${F}`;
+		c.font = `700 40px ${F}`;
 		c.textAlign = "left";
 		const boutons = [
 			[ICONES[0], "+229 01 45 74 08 16", "#25d366"],
@@ -212,7 +215,8 @@
 			c.scale(58 / 24, 58 / 24);
 			c.fill(new Path2D(icone));
 			c.restore();
-			c.fillText(contact, x + PAD + 72, top + PAD + 41);
+			c.font = `700 40px ${F}`;
+			c.fillText(contact, x + PAD + 72, top + PAD + 45);
 			x += large + 110;
 		});
 		return cv;
@@ -264,8 +268,8 @@
 
 		const pages = [[]];
 		let used = 0;
-		const measureFont = 29;
-		const lineHeight = 50;
+		const measureFont = 34;
+		const lineHeight = 58;
 		c.font = `700 54px ${F}`;
 		const contentStart = 110 + lines(c, g.title, 952).length * 62 + 62;
 		const available = H - 100 - contentStart - 14;
@@ -275,7 +279,7 @@
 			used = 0;
 		};
 		for (const section of sections) {
-			const headingHeight = 62;
+			const headingHeight = 70;
 			if (used + headingHeight > available && pages.at(-1).length) nextPage();
 			pages.at(-1).push({ title: section.title, heading: true });
 			used += headingHeight;
@@ -306,10 +310,10 @@
 				y += 62;
 			});
 			p.fillStyle = bande[0];
-			p.font = `700 25px ${F}`;
+			p.font = `700 30px ${F}`;
 			p.fillText(nom.toUpperCase(), 64, y + 5);
 			y += 62;
-			const contentHeight = page.reduce((sum, entry) => sum + (entry.heading ? 62 : lineHeight), 0) + 44;
+			const contentHeight = page.reduce((sum, entry) => sum + (entry.heading ? 70 : lineHeight), 0) + 44;
 			p.fillStyle = "#0005";
 			p.beginPath();
 			p.roundRect(64, y - 30, 952, contentHeight, 18);
@@ -317,9 +321,9 @@
 			page.forEach((entry) => {
 				if (entry.heading) {
 					p.fillStyle = bande[0];
-					p.font = `700 27px ${F}`;
+					p.font = `700 32px ${F}`;
 					p.fillText(entry.title, 88, y + 8);
-					y += 62;
+					y += 70;
 					return;
 				}
 				if (entry.bullet) {
@@ -334,9 +338,9 @@
 				y += lineHeight;
 			});
 			p.fillStyle = "#ffffffdc";
-			p.font = `500 24px ${F}`;
+			p.font = `500 30px ${F}`;
 			p.textAlign = "center";
-			p.fillText("WhatsApp  +229 01 45 74 08 16   ·   Telegram  @senadalmeida", W / 2, H - 55);
+			p.fillText("WhatsApp  +229 01 45 74 08 16   ·   Telegram  @senadalmeida", W / 2, H - 55, 952);
 			return out;
 		});
 	}
