@@ -25,8 +25,11 @@ module.exports = (req, res) => {
 	const origin = `${protocol}://${req.headers.host}`;
 	const shareUrl = `${origin}/partage/${encodeURIComponent(game.slug)}`;
 	const gameUrl = `${origin}/#jeu-${encodeURIComponent(game.slug)}`;
-	const image =
+	const imageValue =
 		game.coverUrl || game.coverFallbackUrl || game.coverUrls?.[0] || "";
+	const image = /^https?:\/\//i.test(imageValue)
+		? imageValue
+		: new URL(imageValue, `${origin}/`).href;
 	const description = String(
 		game.synopsis || `Découvre ${game.title} dans le catalogue OrdiGame.`,
 	).slice(0, 260);

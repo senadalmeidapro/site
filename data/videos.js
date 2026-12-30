@@ -23,6 +23,18 @@ const gameVideos = {
         "trailer": "hvoD7ehZPcM",
         "gameplay": "N-xHcvug3WI"
     },
+    "grand-theft-auto-iii": {
+        "trailer": "lEQ4XD8KuUs",
+        "gameplay": "RbGUcGOW_4E",
+    },
+    "grand-theft-auto-vice-city": {
+        "trailer": "QYAMp13Yi04",
+        "gameplay": "KDxKeWmOI7I",
+    },
+    "grand-theft-auto-san-andreas": {
+        "trailer": "H4rYVsJ4v9Y",
+        "gameplay": "fKCDkZ1w_9M",
+    },
     "hollow-knight": {
         "trailer": "UAO2urG23S4",
         "gameplay": "U8Wz-VwX5dw"

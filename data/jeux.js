@@ -759,40 +759,88 @@ const games = [
         "heros": null,
         "tailleGo": 7.3
     },
+    // {
+    //     "id": 30,
+    //     "slug": "grand-theft-auto-the-trilogy-definitive-edition",
+    //     "title": "Grand Theft Auto: The Trilogy",
+    //     "release": "11 novembre 2021 ; Steam : 19 janvier 2023",
+    //     "developer": "Rockstar Games; adaptation Grove Street Games",
+    //     "publisher": "Rockstar Games",
+    //     "genre": "Action-aventure ; monde ouvert",
+    //     "play_modes": "Solo",
+    //     "category": "Grand Theft Auto",
+    //     "synopsis": "Compilation remastérisée de Grand Theft Auto III, Grand Theft Auto: Vice City et Grand Theft Auto: San Andreas.",
+    //     "play_time": "62|95|160",
+    //     "minimum_requirements": "Windows 10 64-bit; Core i5-6600K ou FX-6300; 8 GB RAM; GeForce GTX 760 (2 GB) ou Radeon R9 280 (3 GB); DirectX",
+    //     "recommended_requirements": "Windows 10 64-bit; Core i7-6600K ou Ryzen 5 2600; 16 GB RAM; GeForce GTX 970 ou Radeon RX 570 (4 GB); DirectX",
+    //     "item_type": "game",
+    //     "coverUrl": "assets/covers/hd/grand-theft-auto-iii.webp",
+    //     "coverUrls": [
+    //         "assets/covers/hd/grand-theft-auto-iii.webp",
+    //         "assets/covers/hd/grand-theft-auto-vice-city.webp",
+    //         "assets/covers/hd/grand-theft-auto-san-andreas.webp"
+    //     ],
+    //     "coverFallbackUrl": "https://media-rockstargames-com.akamaized.net/mfe-r19/prod/__common/img/fabc3ff8a64105c4d8ac1aadbeffb3a9.jpg",
+    //     "coverProvider": "Rockstar Games",
+    //     "officialUrl": "https://www.rockstargames.com/GTATrilogy",
+    //     "officialLabel": "Page Rockstar Games",
+    //     "edition": {
+    //         "offered": "Definitive Edition",
+    //         "reference": "Édition originale (référence)",
+    //         "included": [
+    //             "Grand Theft Auto III – Definitive Edition",
+    //             "Grand Theft Auto: Vice City – Definitive Edition",
+    //             "Grand Theft Auto: San Andreas – Definitive Edition"
+    //         ],
+    //         "differences": "Le dossier comprend des fichiers de très petite taille; intégrité et état de l’installation à contrôler."
+    //     },
+    //     "platform": {
+    //         "name": "PC Windows",
+    //         "pcCompatible": true
+    //     },
+    //     "age": 18,
+    //     "serie": "Grand Theft Auto",
+    //     "heros": "Claude, Tommy Vercetti, Carl Johnson",
+    //     "content": "Violence, langage grossier, jeux d’argent",
+    //     "highlights": [
+    //         "GTA III, Vice City et San Andreas remastérisés",
+    //         "Éclairage, textures et visée modernisés"
+    //     ],
+    //     "addons": [],
+    //     "tailleGo": 31.83,
+    //     "manettes": [
+    //         "Xbox"
+    //     ],
+    //     "langues_interface": "Français, anglais, italien, allemand, espagnol (13 langues au total)",
+    //     "langues_voix": "Anglais"
+    // },
     {
-        "id": 30,
-        "slug": "grand-theft-auto-the-trilogy-definitive-edition",
-        "title": "Grand Theft Auto: The Trilogy",
-        "release": "11 novembre 2021 ; Steam : 19 janvier 2023",
+        "id": 32,
+        "slug": "grand-theft-auto-san-andreas",
+        "title": "Grand Theft Auto: San Andreas",
+        "release": "19 janvier 2023 ; Steam : 19 janvier 2023",
         "developer": "Rockstar Games; adaptation Grove Street Games",
         "publisher": "Rockstar Games",
-        "genre": "Action-aventure ; monde ouvert",
+        "genre": "Action-aventure en monde ouvert",
         "play_modes": "Solo",
         "category": "Grand Theft Auto",
-        "synopsis": "Compilation remastérisée de Grand Theft Auto III, Grand Theft Auto: Vice City et Grand Theft Auto: San Andreas.",
-        "play_time": "62|95|160",
-        "minimum_requirements": "Windows 10 64-bit; Core i5-6600K ou FX-6300; 8 GB RAM; GeForce GTX 760 (2 GB) ou Radeon R9 280 (3 GB); DirectX",
-        "recommended_requirements": "Windows 10 64-bit; Core i7-6600K ou Ryzen 5 2600; 16 GB RAM; GeForce GTX 970 ou Radeon RX 570 (4 GB); DirectX",
+        "synopsis": "Au début des années 1990, Carl « CJ » Johnson rentre à Los Santos après le meurtre de sa mère. Accusé à tort par deux policiers, il traverse l’État de San Andreas pour retrouver sa famille et reprendre le contrôle des rues.",
+        "play_time": "30|44|69",
+        "minimum_requirements": "Windows 10 64-bit; Core i5-6600K ou FX-6300; 8 GB RAM; GeForce GTX 760 (2 GB) ou Radeon R9 280 (3 GB); DirectX compatible",
+        "recommended_requirements": "Windows 10 64-bit; Core i7-6600K ou Ryzen 5 2600; 16 GB RAM; GeForce GTX 970 (4 GB) ou Radeon RX 570 (4 GB); DirectX compatible",
         "item_type": "game",
-        "coverUrl": "assets/covers/hd/grand-theft-auto-iii.webp",
-        "coverUrls": [
-            "assets/covers/hd/grand-theft-auto-iii.webp",
-            "assets/covers/hd/grand-theft-auto-vice-city.webp",
-            "assets/covers/hd/grand-theft-auto-san-andreas.webp"
-        ],
-        "coverFallbackUrl": "https://media-rockstargames-com.akamaized.net/mfe-r19/prod/__common/img/fabc3ff8a64105c4d8ac1aadbeffb3a9.jpg",
-        "coverProvider": "Rockstar Games",
-        "officialUrl": "https://www.rockstargames.com/GTATrilogy",
-        "officialLabel": "Page Rockstar Games",
+        "coverUrl": "assets/covers/hd/grand-theft-auto-san-andreas.webp",
+        "coverFallbackUrl": "assets/covers/grand-theft-auto-san-andreas.webp",
+        "coverProvider": "Steam",
+        "officialUrl": "https://store.steampowered.com/app/1547000/Grand_Theft_Auto_San_Andreas_The_Definitive_Edition/",
+        "officialLabel": "Boutique Steam",
         "edition": {
             "offered": "Definitive Edition",
             "reference": "Édition originale (référence)",
             "included": [
-                "Grand Theft Auto III – Definitive Edition",
-                "Grand Theft Auto: Vice City – Definitive Edition",
-                "Grand Theft Auto: San Andreas – Definitive Edition"
+                "Grand Theft Auto: San Andreas – The Definitive Edition"
             ],
-            "differences": "Le dossier comprend des fichiers de très petite taille; intégrité et état de l’installation à contrôler."
+            "differences": ""
         },
         "platform": {
             "name": "PC Windows",
@@ -800,14 +848,113 @@ const games = [
         },
         "age": 18,
         "serie": "Grand Theft Auto",
-        "heros": "Claude, Tommy Vercetti, Carl Johnson",
-        "content": "Violence, langage grossier, jeux d’argent",
+        "heros": "Carl « CJ » Johnson",
+        "content": "Violence fréquente ou gore, langage grossier, jeux d’argent, contenu sexuel, nudité",
         "highlights": [
-            "GTA III, Vice City et San Andreas remastérisés",
-            "Éclairage, textures et visée modernisés"
+            "Éclairage et environnements améliorés",
+            "Textures haute résolution et distance d’affichage augmentée",
+            "Commandes et ciblage inspirés de Grand Theft Auto V"
         ],
         "addons": [],
-        "tailleGo": 31.83,
+        "tailleGo": 19,
+        "manettes": [
+            "Xbox"
+        ],
+        "langues_interface": "Français, anglais, italien, allemand, espagnol (13 langues au total)",
+        "langues_voix": "Anglais"
+    },
+    {
+        "id": 33,
+        "slug": "grand-theft-auto-vice-city",
+        "title": "Grand Theft Auto: Vice City",
+        "release": "19 janvier 2023 ; Steam : 19 janvier 2023",
+        "developer": "Rockstar Games; adaptation Grove Street Games",
+        "publisher": "Rockstar Games",
+        "genre": "Action-aventure en monde ouvert",
+        "play_modes": "Solo",
+        "category": "Grand Theft Auto",
+        "synopsis": "Après un deal qui tourne mal, Tommy Vercetti se retrouve sans argent ni marchandise à Vice City. Entre les exigences de Sonny Forelli, les gangs de motards, les Cubains et les politiciens corrompus, il cherche à reprendre le contrôle de la ville.",
+        "play_time": "17|24|38",
+        "minimum_requirements": "Windows 10 64-bit; Core i5-6600K ou FX-6300; 8 GB RAM; GeForce GTX 760 (2 GB) ou Radeon R9 280 (3 GB); DirectX compatible",
+        "recommended_requirements": "Windows 10 64-bit; Core i7-6600K ou Ryzen 5 2600; 16 GB RAM; GeForce GTX 970 (4 GB) ou Radeon RX 570 (4 GB); DirectX compatible",
+        "item_type": "game",
+        "coverUrl": "assets/covers/hd/grand-theft-auto-vice-city.webp",
+        "coverFallbackUrl": "assets/covers/grand-theft-auto-vice-city.webp",
+        "coverProvider": "Steam",
+        "officialUrl": "https://store.steampowered.com/app/1546990/Grand_Theft_Auto_Vice_City__The_Definitive_Edition/",
+        "officialLabel": "Boutique Steam",
+        "edition": {
+            "offered": "Definitive Edition",
+            "reference": "Édition originale (référence)",
+            "included": [
+                "Grand Theft Auto: Vice City – The Definitive Edition"
+            ],
+            "differences": ""
+        },
+        "platform": {
+            "name": "PC Windows",
+            "pcCompatible": true
+        },
+        "age": 18,
+        "serie": "Grand Theft Auto",
+        "heros": "Tommy Vercetti",
+        "content": "Violence fréquente ou gore, langage grossier, contenu sexuel",
+        "highlights": [
+            "Éclairage et environnements améliorés",
+            "Textures haute résolution et distance d’affichage augmentée",
+            "Commandes et ciblage inspirés de Grand Theft Auto V"
+        ],
+        "addons": [],
+        "tailleGo": 10,
+        "manettes": [
+            "Xbox"
+        ],
+        "langues_interface": "Français, anglais, italien, allemand, espagnol (13 langues au total)",
+        "langues_voix": "Anglais"
+    },
+    {
+        "id": 34,
+        "slug": "grand-theft-auto-iii",
+        "title": "Grand Theft Auto III",
+        "release": "19 janvier 2023 ; Steam : 19 janvier 2023",
+        "developer": "Rockstar Games; adaptation Grove Street Games",
+        "publisher": "Rockstar Games",
+        "genre": "Action-aventure en monde ouvert",
+        "play_modes": "Solo",
+        "category": "Grand Theft Auto",
+        "synopsis": "Après avoir été trahi lors d’un braquage, Claude se retrouve dans Liberty City. Il se fraye un chemin dans le milieu criminel au fil des missions, au cœur d’une ville ouverte où il peut aller presque partout et s’emparer de nombreux véhicules.",
+        "play_time": "14|20|36",
+        "minimum_requirements": "Windows 10 64-bit; Core i5-6600K ou FX-6300; 8 GB RAM; GeForce GTX 760 (2 GB) ou Radeon R9 280 (3 GB); DirectX compatible; connexion Internet haut débit",
+        "recommended_requirements": "Windows 10 64-bit; Core i7-6600K ou Ryzen 5 2600; 16 GB RAM; GeForce GTX 970 (4 GB) ou Radeon RX 570 (4 GB); DirectX compatible",
+        "item_type": "game",
+        "coverUrl": "assets/covers/hd/grand-theft-auto-iii.webp",
+        "coverFallbackUrl": "assets/covers/grand-theft-auto-iii.webp",
+        "coverProvider": "Steam",
+        "officialUrl": "https://store.steampowered.com/app/1546970/Grand_Theft_Auto_III_The_Definitive_Edition/",
+        "officialLabel": "Boutique Steam",
+        "edition": {
+            "offered": "Definitive Edition",
+            "reference": "Édition originale (référence)",
+            "included": [
+                "Grand Theft Auto III – The Definitive Edition"
+            ],
+            "differences": ""
+        },
+        "platform": {
+            "name": "PC Windows",
+            "pcCompatible": true
+        },
+        "age": 18,
+        "serie": "Grand Theft Auto",
+        "heros": "Claude",
+        "content": "Violence fréquente ou gore, langage grossier, contenu sexuel, nudité",
+        "highlights": [
+            "Éclairage et environnements améliorés",
+            "Textures haute résolution et distance d’affichage augmentée",
+            "Commandes et ciblage inspirés de Grand Theft Auto V"
+        ],
+        "addons": [],
+        "tailleGo": 5,
         "manettes": [
             "Xbox"
         ],

@@ -292,6 +292,7 @@ function buildWelcome() {
 }
 /* Play time: only split when sentences are clearly delimited; "Libellé : valeur" becomes a row, anything else stays as written. */
 function renderTimes(t) {
+	if (!t) return "";
 	const v = String(t || "").split("|");
 	const rows =
 		v.length === 3
@@ -349,7 +350,7 @@ function videoSection(g) {
 	const v = gameVideos[g.slug];
 	if (!v) return "";
 	const note = "";
-	return `<section class="section" aria-labelledby="s-video"><div><h3 id="s-video">${ICONS.video}Vidéos</h3></div><div>${note}<div class="videos">${renderVideo(v.trailer, "Bande-annonce", g.title)}${renderVideo(v.gameplay, "Gameplay", g.title)}</div></div></section>`;
+	return `<section class="section" aria-labelledby="s-video"><div><h3 id="s-video">${ICONS.video}Vidéos</h3></div><div>${note}<div class="videos">${renderVideo(v.trailer, v.trailerLabel || "Bande-annonce", g.title)}${renderVideo(v.gameplay, v.gameplayLabel || "Gameplay", g.title)}</div></div></section>`;
 }
 function renderList() {
 	const q = normalized($("#search").value.trim());

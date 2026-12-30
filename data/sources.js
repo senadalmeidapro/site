@@ -105,6 +105,30 @@ const gameSources = {
         ],
         "localPackage": "Non vérifié automatiquement comme installation valide; données de dossier internes, non destinées à la fiche client."
     },
+    "grand-theft-auto-san-andreas": {
+        "sources": [
+            "https://store.steampowered.com/app/1547000/Grand_Theft_Auto_San_Andreas_The_Definitive_Edition/",
+            "https://isthereanydeal.com/game/grand-theft-auto-san-andreas/stats/",
+            "https://www.youtube.com/watch?v=H4rYVsJ4v9Y",
+            "https://www.youtube.com/watch?v=fKCDkZ1w_9M"
+        ]
+    },
+    "grand-theft-auto-vice-city": {
+        "sources": [
+            "https://store.steampowered.com/app/1546990/Grand_Theft_Auto_Vice_City__The_Definitive_Edition/",
+            "https://isthereanydeal.com/game/grand-theft-auto-vice-city/info/",
+            "https://www.youtube.com/watch?v=QYAMp13Yi04",
+            "https://www.youtube.com/watch?v=KDxKeWmOI7I"
+        ]
+    },
+    "grand-theft-auto-iii": {
+        "sources": [
+            "https://store.steampowered.com/app/1546970/Grand_Theft_Auto_III_The_Definitive_Edition/",
+            "https://games.acclaimedmedia.org/game/grand-theft-auto-iii/",
+            "https://www.youtube.com/watch?v=lEQ4XD8KuUs",
+            "https://www.youtube.com/watch?v=RbGUcGOW_4E"
+        ]
+    },
     "red-dead-redemption-ii": {
         "sources": [
             "https://store.rockstargames.com/game/buy-red-dead-redemption-2"
