@@ -69,12 +69,6 @@ const gameSources = {
         ],
         "localPackage": "Non vérifié automatiquement comme installation valide; données de dossier internes, non destinées à la fiche client."
     },
-    "mario-kart-world": {
-        "sources": [
-            "https://ec.nintendo.com/AU/en/titles/70010000096802"
-        ],
-        "localPackage": "Non vérifié automatiquement comme installation valide; données de dossier internes, non destinées à la fiche client."
-    },
     "watch-dogs-2": {
         "sources": [
             "https://www.ubisoft.com/en-ca/help/watch-dogs-2/purchases-and-rewards/article/contents-of-watch-dogs-2-editions/000061006"
@@ -89,12 +83,6 @@ const gameSources = {
         "sources": [
             "https://store.steampowered.com/app/48190/",
             "https://store.steampowered.com/app/48190/Assassins_Creed_Brotherhood/"
-        ],
-        "localPackage": "Non vérifié automatiquement comme installation valide; données de dossier internes, non destinées à la fiche client."
-    },
-    "blur": {
-        "sources": [
-            "https://investor.activision.com/news-releases/news-release-details/activisions-blur153-races-onto-store-shelves"
         ],
         "localPackage": "Non vérifié automatiquement comme installation valide; données de dossier internes, non destinées à la fiche client."
     },

@@ -55,8 +55,4 @@ const gameVideos = {
         "trailer": "T_hYEGJxX7M",
         "gameplay": "rfv--YmBXWs"
     },
-    "mario-kart-world": {
-        "trailer": "RLogERrKOrU",
-        "gameplay": "RnZzQztVdiQ"
-    }
 };

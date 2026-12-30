@@ -739,42 +739,6 @@ const games = [
         "langues_interface": "Français, anglais, allemand, néerlandais, danois (14 langues au total)"
     },
     {
-        "id": 29,
-        "slug": "blur",
-        "title": "Blur",
-        "release": "2010",
-        "developer": "Bizarre Creations",
-        "publisher": "Activision",
-        "genre": "Course arcade",
-        "play_modes": "Solo",
-        "category": "Jeux de course",
-        "synopsis": "Jeu de course arcade avec voitures sous licence, circuits inspirés de lieux réels et bonus à utiliser pendant les courses.",
-        "play_time": "8|11|18",
-        "minimum_requirements": "Windows XP/Vista/7; Core 2 Duo 2.0 GHz; 1-2 GB RAM; 256 MB DirectX 9 graphics; DirectX 9 compatible graphics.",
-        "recommended_requirements": "",
-        "item_type": "game",
-        "coverUrl": "https://cdn.akamai.steamstatic.com/steam/apps/42640/library_600x900.jpg",
-        "ogImageUrl": "assets/covers/og/blur.jpg",
-        "coverFallbackUrl": "https://cdn.akamai.steamstatic.com/steam/apps/42640/header.jpg",
-        "coverProvider": "Steam",
-        "officialUrl": "https://investor.activision.com/news-releases/news-release-details/activisions-blur153-races-onto-store-shelves",
-        "officialLabel": "Page Activision",
-        "edition": {
-            "offered": "Standard Edition",
-            "reference": "Standard Edition",
-            "included": [],
-            "differences": ""
-        },
-        "platform": {
-            "name": "PC Windows",
-            "pcCompatible": true
-        },
-        "age": 7,
-        "serie": null,
-        "heros": null,
-        "tailleGo": 7.3
-    },
-    {
         "id": 30,
         "slug": "grand-theft-auto-the-trilogy-definitive-edition",
         "title": "Grand Theft Auto: The Trilogy",
