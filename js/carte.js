@@ -217,6 +217,129 @@
 		});
 		return cv;
 	}
+	function drawEdition(g, img, logo) {
+		const cle = editionKey(g.edition?.offered),
+			bande = BANDE[cle] || BANDE.standard,
+			nom = g.edition?.offered || "Standard Edition";
+		const cv = Object.assign(document.createElement("canvas"), { width: W, height: H });
+		const c = cv.getContext("2d");
+		const bg = c.createLinearGradient(0, 0, W, H);
+		bg.addColorStop(0, "#181818");
+		bg.addColorStop(1, "#080808");
+		c.fillStyle = bg;
+		c.fillRect(0, 0, W, H);
+		if (img) {
+			c.save();
+			c.globalAlpha = 0.5;
+			c.filter = "blur(12px)";
+			cover(c, img, -30, -30, W + 60, H + 60);
+			c.restore();
+		}
+		const shade = c.createLinearGradient(0, H * 0.35, 0, H);
+		shade.addColorStop(0, "#0000");
+		shade.addColorStop(1, "#000c");
+		c.fillStyle = shade;
+		c.fillRect(0, 0, W, H);
+
+		const duration = String(g.play_time || "").split("|");
+		const sections = [
+			{ title: "L’HISTOIRE", items: [g.synopsis || "Synopsis non renseigné."] },
+			{
+				title: "DURÉE ESTIMÉE",
+				items: duration.length === 3
+					? [`Histoire principale : ${duration[0]} h`, `Avec les contenus secondaires : ${duration[1]} h`, `Complétion : ${duration[2]} h`]
+					: [g.play_time || "Durée non renseignée"],
+			},
+			{
+				title: `ÉDITION DE BASE · ${g.edition?.reference || "Standard Edition"}`,
+				items: [`Jeu de base : ${g.title}`],
+			},
+			{
+				title: `INCLUS DANS · ${nom}`,
+				items: g.edition?.included?.length ? g.edition.included : ["Jeu de base"],
+			},
+		];
+		if (g.edition?.differences)
+			sections.push({ title: "À SAVOIR", items: [g.edition.differences] });
+
+		const pages = [[]];
+		let used = 0;
+		const measureFont = 29;
+		const lineHeight = 50;
+		c.font = `700 54px ${F}`;
+		const contentStart = 110 + lines(c, g.title, 952).length * 62 + 62;
+		const available = H - 100 - contentStart - 14;
+		c.font = `500 ${measureFont}px ${F}`;
+		const nextPage = () => {
+			pages.push([]);
+			used = 0;
+		};
+		for (const section of sections) {
+			const headingHeight = 62;
+			if (used + headingHeight > available && pages.at(-1).length) nextPage();
+			pages.at(-1).push({ title: section.title, heading: true });
+			used += headingHeight;
+			for (const item of section.items) {
+				const wrapped = lines(c, String(item), 820);
+				for (const [index, line] of wrapped.entries()) {
+					if (used + lineHeight > available && pages.at(-1).length) {
+						nextPage();
+					}
+					pages.at(-1).push({ line, bullet: index === 0 });
+					used += lineHeight;
+				}
+			}
+		}
+
+		return pages.map((page, pageIndex) => {
+			const out = Object.assign(document.createElement("canvas"), { width: W, height: H });
+			const p = out.getContext("2d");
+			p.drawImage(cv, 0, 0);
+			p.textAlign = "right";
+			p.textAlign = "left";
+			p.fillStyle = "#fff";
+			p.font = `700 54px ${F}`;
+			const gameTitle = lines(p, g.title, 952);
+			let y = 110;
+			gameTitle.forEach((line) => {
+				p.fillText(line, 64, y);
+				y += 62;
+			});
+			p.fillStyle = bande[0];
+			p.font = `700 25px ${F}`;
+			p.fillText(nom.toUpperCase(), 64, y + 5);
+			y += 62;
+			const contentHeight = page.reduce((sum, entry) => sum + (entry.heading ? 62 : lineHeight), 0) + 44;
+			p.fillStyle = "#0005";
+			p.beginPath();
+			p.roundRect(64, y - 30, 952, contentHeight, 18);
+			p.fill();
+			page.forEach((entry) => {
+				if (entry.heading) {
+					p.fillStyle = bande[0];
+					p.font = `700 27px ${F}`;
+					p.fillText(entry.title, 88, y + 8);
+					y += 62;
+					return;
+				}
+				if (entry.bullet) {
+					p.fillStyle = bande[0];
+					p.beginPath();
+					p.arc(96, y - 9, 5, 0, Math.PI * 2);
+					p.fill();
+				}
+				p.fillStyle = "#fff";
+				p.font = `500 ${measureFont}px ${F}`;
+				p.fillText(entry.line, 116, y);
+				y += lineHeight;
+			});
+			p.fillStyle = "#ffffffdc";
+			p.font = `500 24px ${F}`;
+			p.textAlign = "center";
+			p.fillText("WhatsApp  +229 01 45 74 08 16   ·   Telegram  @senadalmeida", W / 2, H - 55);
+			return out;
+		});
+	}
 	const toBlob = (cv) =>
 		new Promise((ok, ko) => {
 			try {
@@ -225,18 +348,20 @@
 				ko(e);
 			}
 		});
-	async function make(g) {
+	async function make(g, editionCard = false) {
 		await styles;
 		const p = police(g);
-		if (p) await document.fonts.load(`${p[2]} 76px "${p[1]}"`).catch(() => {});
+		if (p) await document.fonts.load(`${p[2]} 76px "${p[1]}"`).catch(() => { });
 		await document.fonts?.ready;
 		const img = await load(coverUrl(g));
 		const logo = await load("assets/logo.svg");
 		try {
-			return { blob: await toBlob(draw(g, img, logo)), art: !!img };
+			if (editionCard) return { blobs: await Promise.all(drawEdition(g, img, logo).map(toBlob)) };
+			return { blob: await toBlob(draw(g, img, logo)) };
 		} catch {
-			return { blob: await toBlob(draw(g, null)), art: false };
-		} // image protégée (ouverture en file://)
+			if (editionCard) return { blobs: await Promise.all(drawEdition(g, null, logo).map(toBlob)) };
+			return { blob: await toBlob(draw(g, null, logo)) };
+		}
 	}
 	const save = (blob, name) => {
 		const a = Object.assign(document.createElement("a"), {
@@ -245,6 +370,78 @@
 		});
 		a.click();
 		setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+	};
+	const zipStore = async (files) => {
+		const encoder = new TextEncoder();
+		const crcTable = Array.from({ length: 256 }, (_, n) => {
+			let value = n;
+			for (let bit = 0; bit < 8; bit++)
+				value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
+			return value >>> 0;
+		});
+		const crc32 = (bytes) => {
+			let crc = 0xffffffff;
+			for (const byte of bytes) crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+			return (crc ^ 0xffffffff) >>> 0;
+		};
+		const local = [],
+			central = [];
+		let offset = 0;
+		for (const file of files) {
+			const name = encoder.encode(file.name),
+				data = new Uint8Array(await file.blob.arrayBuffer()),
+				crc = crc32(data);
+			const header = new Uint8Array(30 + name.length),
+				view = new DataView(header.buffer);
+			view.setUint32(0, 0x04034b50, true);
+			view.setUint16(4, 20, true);
+			view.setUint16(6, 0x0800, true);
+			view.setUint16(8, 0, true);
+			view.setUint16(10, 0, true);
+			view.setUint16(12, 0x21, true);
+			view.setUint32(14, crc, true);
+			view.setUint32(18, data.length, true);
+			view.setUint32(22, data.length, true);
+			view.setUint16(26, name.length, true);
+			view.setUint16(28, 0, true);
+			header.set(name, 30);
+			local.push(header, data);
+
+			const directory = new Uint8Array(46 + name.length),
+				directoryView = new DataView(directory.buffer);
+			directoryView.setUint32(0, 0x02014b50, true);
+			directoryView.setUint16(4, 20, true);
+			directoryView.setUint16(6, 20, true);
+			directoryView.setUint16(8, 0x0800, true);
+			directoryView.setUint16(10, 0, true);
+			directoryView.setUint16(12, 0, true);
+			directoryView.setUint16(14, 0x21, true);
+			directoryView.setUint32(16, crc, true);
+			directoryView.setUint32(20, data.length, true);
+			directoryView.setUint32(24, data.length, true);
+			directoryView.setUint16(28, name.length, true);
+			directoryView.setUint16(30, 0, true);
+			directoryView.setUint16(32, 0, true);
+			directoryView.setUint16(34, 0, true);
+			directoryView.setUint16(36, 0, true);
+			directoryView.setUint32(38, 0, true);
+			directoryView.setUint32(42, offset, true);
+			directory.set(name, 46);
+			central.push(directory);
+			offset += header.length + data.length;
+		}
+		const centralSize = central.reduce((sum, part) => sum + part.length, 0);
+		const end = new Uint8Array(22),
+			endView = new DataView(end.buffer);
+		endView.setUint32(0, 0x06054b50, true);
+		endView.setUint16(4, 0, true);
+		endView.setUint16(6, 0, true);
+		endView.setUint16(8, files.length, true);
+		endView.setUint16(10, files.length, true);
+		endView.setUint32(12, centralSize, true);
+		endView.setUint32(16, offset, true);
+		endView.setUint16(20, 0, true);
+		return new Blob([...local, ...central, end], { type: "application/zip" });
 	};
 
 	const detail = document.querySelector("#detail");
@@ -255,32 +452,33 @@
 		const box = detail.querySelector(".tech-actions");
 		if (!box) return;
 		hero.after(box); // rangée de boutons juste sous la jaquette
-		const add = (label, share) => {
-			const b = Object.assign(document.createElement("button"), {
-				type: "button",
-				className: "carte-btn",
-				textContent: label,
-			});
-			b.onclick = async () => {
-				b.disabled = true;
-				b.textContent = "Préparation…";
-				try {
-					const { blob } = await make(g),
-						name = g.slug + ".png",
-						file = new File([blob], name, { type: "image/png" });
-					if (share && navigator.canShare?.({ files: [file] }))
-						await navigator.share({ files: [file], title: g.title });
-					else save(blob, name);
-					b.textContent = label;
-				} catch (e) {
-					b.textContent = e?.name === "AbortError" ? label : "Échec, réessayer";
-				}
-				b.disabled = false;
-			};
-			box.append(b);
+		const b = Object.assign(document.createElement("button"), {
+			type: "button",
+			className: "carte-btn",
+			textContent: "Télécharger les cartes (.zip)",
+		});
+		b.onclick = async () => {
+			b.disabled = true;
+			b.textContent = "Préparation du ZIP…";
+			try {
+				const detailPages = await make(g, true);
+				const totalPages = detailPages.blobs.length + 1;
+				const main = await make(g);
+				const files = [
+					{ name: `${g.slug}-fiche-1-sur-${totalPages}.png`, blob: main.blob },
+					...detailPages.blobs.map((blob, index) => ({
+						name: `${g.slug}-fiche-${index + 2}-sur-${totalPages}.png`,
+						blob,
+					})),
+				];
+				save(await zipStore(files), `${g.slug}-cartes.zip`);
+				b.textContent = "Télécharger les cartes (.zip)";
+			} catch {
+				b.textContent = "Échec, réessayer";
+			}
+			b.disabled = false;
 		};
-		add("Obtenir la carte", false);
-		if (navigator.canShare) add("Partager", true);
+		box.append(b);
 	}
 	new MutationObserver(buttons).observe(detail, { childList: true });
 	buttons();

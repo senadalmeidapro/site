@@ -1776,6 +1776,12 @@ svg {
 	opacity: 0.6;
 }
 
+.carte-btn.edition {
+	background: #20233a;
+	border-color: #6f8cff;
+	color: #dfe5ff;
+}
+
 @media print {
 	.carte-btn {
 		display: none;
