@@ -163,21 +163,21 @@
 			// Verre dépoli : le décor derrière la case, flouté et légèrement assombri
 			c.save();
 			c.beginPath();
-			c.roundRect(x, haut, large, 96, 16);
+			c.roundRect(x, haut, large, 112, 18);
 			c.clip();
 			c.filter = "blur(16px)";
 			c.drawImage(cv, 0, 0);
 			c.filter = "none";
 			c.fillStyle = "#0007";
-			c.fillRect(x, haut, large, 96);
+			c.fillRect(x, haut, large, 112);
 			c.restore();
 			c.textAlign = "center";
 			c.fillStyle = "#fff";
-			c.font = `700 22px ${F}`;
-			c.fillText(titre, x + large / 2, haut + 34);
+			c.font = `700 27px ${F}`;
+			c.fillText(titre, x + large / 2, haut + 40);
 			c.fillStyle = bande[0];
-			c.font = `700 38px ${F}`;
-			c.fillText(valeur, x + large / 2, haut + 76);
+			c.font = `700 46px ${F}`;
+			c.fillText(valeur, x + large / 2, haut + 92);
 		});
 		c.textAlign = "left";
 		// Prix masqué sur la carte : décommente la ligne suivante pour le réafficher.
@@ -187,8 +187,8 @@
 		c.font = `700 34px ${F}`;
 		// Boutons de contact : même padding réduit autour du contenu
 		const PAD = 18,
-			BOUTON = 52 + 2 * PAD;
-		c.font = `700 30px ${F}`;
+			BOUTON = 58 + 2 * PAD;
+		c.font = `700 33px ${F}`;
 		c.textAlign = "left";
 		const boutons = [
 			[ICONES[0], "+229 01 45 74 08 16", "#25d366"],
@@ -197,11 +197,11 @@
 			icone,
 			contact,
 			fond,
-			large: PAD + 52 + 14 + c.measureText(contact).width + PAD + 6,
+			large: PAD + 58 + 14 + c.measureText(contact).width + PAD + 6,
 		}));
-		let x = (W - boutons[0].large - boutons[1].large - 140) / 2;
+		let x = (W - boutons[0].large - boutons[1].large - 110) / 2;
 		boutons.forEach(({ icone, contact, fond, large }) => {
-			const top = H - 152;
+			const top = H - 158;
 			c.fillStyle = fond;
 			c.beginPath();
 			c.roundRect(x, top, large, BOUTON, BOUTON / 2);
@@ -209,11 +209,11 @@
 			c.fillStyle = "#fff";
 			c.save();
 			c.translate(x + PAD, top + PAD);
-			c.scale(52 / 24, 52 / 24);
+			c.scale(58 / 24, 58 / 24);
 			c.fill(new Path2D(icone));
 			c.restore();
-			c.fillText(contact, x + PAD + 66, top + PAD + 37);
-			x += large + 140;
+			c.fillText(contact, x + PAD + 72, top + PAD + 41);
+			x += large + 110;
 		});
 		return cv;
 	}
@@ -228,7 +228,7 @@
 	async function make(g) {
 		await styles;
 		const p = police(g);
-		if (p) await document.fonts.load(`${p[2]} 76px "${p[1]}"`).catch(() => { });
+		if (p) await document.fonts.load(`${p[2]} 76px "${p[1]}"`).catch(() => {});
 		await document.fonts?.ready;
 		const img = await load(coverUrl(g));
 		const logo = await load("assets/logo.svg");
