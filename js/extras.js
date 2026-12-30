@@ -64,16 +64,6 @@
 			if (el.textContent.includes(en))
 				el.textContent = el.textContent.replaceAll(en, fr);
 		});
-	const badges = (dd) => {
-		const v = dd.textContent.split(/,\s*(?![^(]*\))/);
-		dd.innerHTML = "";
-		v.forEach((t) => {
-			const b = document.createElement("span");
-			b.className = "badge";
-			b.textContent = t;
-			dd.append(b);
-		});
-	};
 	const local = (src, done) => {
 		const i = new Image();
 		i.onload = () => done(src);
@@ -94,15 +84,12 @@
 				dd = r.querySelector("dd");
 			if (!dt || !dd) return;
 			const k = dt.textContent;
-			if (/manette|interface|voix/i.test(k)) badges(dd);
 			if (/^genre/i.test(k))
 				dd.textContent = dd.textContent
 					.split(/;\s*/)
 					.map((x) => FR[x] || x)
 					.join(" · ");
 			if (/sortie/i.test(k)) dates(dd);
-			const n = pick(k);
-			if (n) dt.insertAdjacentHTML("afterbegin", icon(n));
 		});
 		const slug = hero.id.replace("fiche-", ""),
 			cover = hero.querySelector(".cover");

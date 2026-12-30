@@ -1803,3 +1803,9 @@ svg {
 	border: 1px solid var(--ink);
 	background: #fff;
 }
+/* fiche technique : libellés en gras, valeurs en texte simple */
+.g-card:not(.g-time)>dl dt,
+.tech-more dt {
+	font-weight: 700;
+	color: inherit;
+}
