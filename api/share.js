@@ -24,7 +24,7 @@ module.exports = (req, res) => {
 	)[0];
 	const origin = `${protocol}://${req.headers.host}`;
 	const shareUrl = `${origin}/partage/${encodeURIComponent(game.slug)}`;
-	const gameUrl = `${origin}/#jeu-${encodeURIComponent(game.slug)}`;
+	const gameUrl = `${origin}/jeu/${encodeURIComponent(game.slug)}`;
 	const imageValue =
 		game.ogImageUrl || game.coverUrl || game.coverFallbackUrl || game.coverUrls?.[0] || "";
 	const image = /^https?:\/\//i.test(imageValue)

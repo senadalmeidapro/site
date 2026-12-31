@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<meta name="theme-color" content="#11111f" />
+	<meta name="description" content="Parcours le catalogue de jeux PC OrdiGame et ouvre une fiche détaillée pour chaque jeu." />
+	<meta property="og:title" content="Catalogue · OrdiGame" />
+	<meta property="og:description" content="Trouve un jeu et consulte sa fiche détaillée." />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="assets/og.png" />
+	<title>Catalogue · OrdiGame</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" />
+	<link rel="stylesheet" href="css/style.css" />
+	<link rel="stylesheet" href="css/pages.css" />
+</head>
+
+<body>
+	<nav class="site-nav" aria-label="Navigation principale">
+		<a class="site-brand" href="index.html" aria-label="OrdiGame, accueil"><img src="assets/logo.svg" alt="OrdiGame" /></a>
+		<div class="site-links">
+			<a href="index.html">Accueil</a>
+			<a href="catalogue.html" aria-current="page">Catalogue</a>
+			<a href="faq.html">FAQ</a>
+		</div>
+	</nav>
+
+	<main class="page-shell">
+		<header class="page-heading">
+			<p class="page-kicker">Tous les jeux</p>
+			<h1>Catalogue</h1>
+			<p>Recherche un titre, filtre par catégorie et ouvre sa fiche pour voir les détails.</p>
+		</header>
+		<div class="catalogue-tools">
+			<label class="sr" for="catalogue-search">Rechercher un jeu</label>
+			<input id="catalogue-search" type="search" placeholder="Titre, studio, genre…" autocomplete="off" />
+			<label class="sr" for="catalogue-category">Filtrer par catégorie</label>
+			<select id="catalogue-category"><option value="">Toutes les catégories</option></select>
+		</div>
+		<p id="catalogue-count" class="catalogue-count" aria-live="polite"></p>
+		<div id="catalogue-results" class="catalogue-grid"></div>
+		<footer class="site-footer"><p>Une question ? Consulte la <a href="faq.html">FAQ</a>.</p></footer>
+	</main>
+
+	<script src="data/jeux.js"></script>
+	<script src="js/catalogue.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<meta name="theme-color" content="#11111f" />
+	<meta name="description" content="Réponses aux questions sur les prix, les fiches de jeux et les commandes OrdiGame." />
+	<meta property="og:title" content="FAQ · OrdiGame" />
+	<meta property="og:description" content="Tout savoir sur les prix, les fiches et les commandes." />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="assets/og.png" />
+	<title>FAQ · OrdiGame</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" />
+	<link rel="stylesheet" href="css/style.css" />
+	<link rel="stylesheet" href="css/pages.css" />
+</head>
+
+<body>
+	<nav class="site-nav" aria-label="Navigation principale">
+		<a class="site-brand" href="index.html" aria-label="OrdiGame, accueil"><img src="assets/logo.svg" alt="OrdiGame" /></a>
+		<div class="site-links">
+			<a href="index.html">Accueil</a>
+			<a href="catalogue.html">Catalogue</a>
+			<a href="faq.html" aria-current="page">FAQ</a>
+		</div>
+	</nav>
+
+	<main class="page-shell">
+		<header class="page-heading">
+			<p class="page-kicker">Besoin d’une précision ?</p>
+			<h1>Questions fréquentes</h1>
+			<p>Les réponses sur les fiches de jeux, la configuration et les tarifs.</p>
+		</header>
+
+		<section class="faq-list" aria-label="Questions fréquentes">
+			<details><summary>Comment le prix d’un jeu est-il calculé ?</summary><p>Le prix dépend de la taille du jeu après installation. La grille ci-dessous indique le montant par tranche.</p></details>
+			<details><summary>Comment savoir si mon PC peut lancer un jeu ?</summary><p>Ouvre sa fiche et compare les caractéristiques de ton ordinateur aux configurations minimum et recommandée. Tu peux aussi nous envoyer les caractéristiques de ton PC.</p></details>
+			<details><summary>Que comprend l’édition indiquée sur la fiche ?</summary><p>La section « Inclus dans l’édition » décrit le contenu listé pour cette version du jeu.</p></details>
+			<details><summary>Les durées de jeu sont-elles exactes ?</summary><p>Ce sont des estimations. Le temps réel varie selon ton rythme, les missions secondaires et les objectifs de complétion.</p></details>
+			<details><summary>Comment commander ?</summary><p>Ouvre la fiche du jeu puis utilise le bouton WhatsApp ou Telegram. Le message contient le nom du jeu.</p></details>
+			<details><summary>Peut-on télécharger les fiches ?</summary><p>Oui. Le bouton « Télécharger les cartes (.zip) » sur une fiche prépare les cartes PNG correspondantes.</p></details>
+		</section>
+
+		<section class="home-section" aria-labelledby="faq-prices-title">
+			<div class="home-section-head"><div><p class="page-kicker">Tarification</p><h2 id="faq-prices-title">Grille des tarifs</h2></div></div>
+			<ul id="grille-tarifs" class="faq-prices"></ul>
+			<p id="regle-tarifs" class="catalogue-count"></p>
+		</section>
+
+		<div class="home-actions"><a class="page-cta" href="catalogue.html">Parcourir le catalogue</a></div>
+		<footer class="site-footer"><p>OrdiGame · Cotonou, Bénin</p></footer>
+	</main>
+
+	<script src="data/tarifs.js"></script>
+	<script src="js/faq.js"></script>
+</body>
+
+</html>

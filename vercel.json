@@ -3,6 +3,7 @@
   "framework": null,
   "outputDirectory": ".",
   "rewrites": [
+    { "source": "/jeu/:slug", "destination": "/jeu.html?slug=:slug" },
     { "source": "/partage/:slug", "destination": "/api/share?slug=:slug" }
   ],
   "headers": [

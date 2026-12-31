@@ -511,6 +511,7 @@ function renderDetail(g) {
 	}
 	$("#detail").setAttribute("aria-busy", "false");
 }
+window.renderGameDetail = renderDetail;
 let shuffled = [],
 	laneCount = 0;
 function shuffle(a) {
@@ -576,6 +577,7 @@ function selectGame(id, focusId, keepHash) {
 		b && b.focus();
 	}
 }
+if (document.querySelector("#game-list")) {
 $("#game-list").addEventListener("click", (event) => {
 	const row = event.target.closest("[data-id]");
 	if (!row) return;
@@ -646,9 +648,11 @@ addEventListener("hashchange", () => {
 	}
 });
 initialize();
+}
 
 (() => {
 	const cat = document.querySelector("#category");
+	if (!cat) return;
 	document.addEventListener(
 		"click",
 		(e) => {
@@ -686,7 +690,8 @@ initialize();
 })();
 
 // Grille des tarifs, générée depuis data/tarifs.js
-document.querySelector("#grille-tarifs").innerHTML = Array.from(
+const priceGrid = document.querySelector("#grille-tarifs");
+if (priceGrid) priceGrid.innerHTML = Array.from(
 	{ length: 12 },
 	(_, i) => {
 		const min = i ? i * tarifs.trancheGo + 1 : 0;
@@ -701,7 +706,8 @@ document.querySelector("#grille-tarifs").innerHTML = Array.from(
 		);
 	},
 ).join("");
-document.querySelector("#regle-tarifs").textContent =
+const priceRule = document.querySelector("#regle-tarifs");
+if (priceRule) priceRule.textContent =
 	"Au-delà de " +
 	12 * tarifs.trancheGo +
 	" Go : + " +

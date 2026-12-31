@@ -1,4 +1,5 @@
 (() => {
+    if (!document.querySelector(".w-hero")) return;
     const el = (tag, cls, html) =>
         Object.assign(document.createElement(tag), {
             className: cls,

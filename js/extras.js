@@ -101,9 +101,11 @@
 	new MutationObserver(enhance).observe(document.querySelector("#detail"), {
 		childList: true,
 	});
-	const list = document.querySelector("#game-list"),
-		meta = () => list.querySelectorAll(".row-meta").forEach(dates);
-	new MutationObserver(meta).observe(list, { childList: true });
-	meta();
+	const list = document.querySelector("#game-list");
+	if (list) {
+		const meta = () => list.querySelectorAll(".row-meta").forEach(dates);
+		new MutationObserver(meta).observe(list, { childList: true });
+		meta();
+	}
 	enhance();
 })();

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+	<meta charset="utf-8" />
+	<base href="/" />
+	<script>if (location.protocol === "file:") document.querySelector("base").href = new URL("./", location.href).href;</script>
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<meta name="theme-color" content="#11111f" />
+	<meta name="description" content="Informations, contenu, vidéos et configuration PC du jeu." />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="assets/og.png" />
+	<title>Fiche de jeu · OrdiGame</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" />
+	<link rel="stylesheet" href="css/style.css" />
+	<link rel="stylesheet" href="css/pages.css" />
+</head>
+
+<body>
+	<nav class="site-nav" aria-label="Navigation principale">
+		<a class="site-brand" href="index.html" aria-label="OrdiGame, accueil"><img src="assets/logo.svg" alt="OrdiGame" /></a>
+		<div class="site-links">
+			<a href="index.html">Accueil</a>
+			<a href="catalogue.html" aria-current="page">Catalogue</a>
+			<a href="faq.html">FAQ</a>
+		</div>
+	</nav>
+
+	<main class="page-shell fiche-page">
+		<a class="fiche-back" href="catalogue.html">← Retour au catalogue</a>
+		<article id="detail" class="sheet" aria-live="polite" aria-busy="true">
+			<div class="loading">Ouverture de la fiche…</div>
+		</article>
+		<footer class="site-footer"><p>Besoin d’aide ? Consulte la <a href="faq.html">FAQ</a>.</p></footer>
+	</main>
+
+	<script src="data/jeux.js"></script>
+	<script src="data/videos.js"></script>
+	<script src="data/tarifs.js"></script>
+	<script src="data/infos.js"></script>
+	<script src="data/captures.js"></script>
+	<script src="js/app.js"></script>
+	<script src="js/extras.js"></script>
+	<script src="js/vitrine.js"></script>
+	<script src="js/carte.js"></script>
+	<script src="js/fiche-page.js"></script>
+</body>
+
+</html>
