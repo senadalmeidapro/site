@@ -97,9 +97,12 @@ function renderSpecs(g) {
 	const parse = (text) => {
 		const html = renderReq(text, g.tailleGo);
 		const rows = [...html.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)];
-		return rows.length
-			? Object.fromEntries(rows.map((m) => [m[1], m[2]]))
-			: null;
+		if (!rows.length) return null;
+		return rows.reduce((result, match) => {
+			const [, label, value] = match;
+			result[label] = result[label] ? `${result[label]}<br>${value}` : value;
+			return result;
+		}, {});
 	};
 	const min = parse(g.minimum_requirements);
 	const rec = parse(g.recommended_requirements);
@@ -326,12 +329,16 @@ function renderReq(text, tailleGo) {
 	if (segs.length < 4 || segs.some((s) => s.length > 110 || /\.\s/.test(s)))
 		return `<p>${esc(body)}</p>`;
 	const kind = (s) =>
-		/DirectX/i.test(s)
-			? "DirectX"
+		/sound|carte son/i.test(s)
+			? "Audio"
+			: /DirectX/i.test(s)
+				? "DirectX"
 			: /\bRAM\b/.test(s)
 				? "Mémoire"
-				: /storage|disque/i.test(s)
+			: /storage|disque|stockage/i.test(s)
 					? "Stockage"
+				: /sound|carte son/i.test(s)
+					? "Audio"
 					: /Windows|Vista|\bXP\b/.test(s)
 						? "Système"
 						: /GeForce|GTX|RTX|Radeon|Arc A|Shader|\bGT \d/.test(s)

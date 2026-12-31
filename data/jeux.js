@@ -739,6 +739,62 @@ const games = [
         "langues_interface": "Français, anglais, allemand, néerlandais, danois (14 langues au total)"
     },
     {
+        "id": 35,
+        "slug": "assassins-creed-revelations",
+        "title": "Assassin's Creed Revelations",
+        "release": "30 novembre 2011 (Steam)",
+        "developer": "Ubisoft Montreal",
+        "publisher": "Ubisoft",
+        "genre": "Action-aventure historique ; monde ouvert ; infiltration ; parkour",
+        "play_modes": "Solo ; multijoueur (services en ligne arrêtés depuis le 25 janvier 2024)",
+        "category": "Assassin's Creed",
+        "synopsis": "En 1511, Ezio Auditore quitte l’Italie pour Constantinople afin de retrouver les cinq sceaux qui ouvrent la bibliothèque secrète d’Altaïr, à Masyaf. Dans une ville ottomane disputée entre les héritiers du sultan Bayezid II et les Templiers, Ezio enquête, noue des alliances et affronte les forces de Manuel Palaiologos. En parallèle, les souvenirs d’Altaïr révèlent les choix qui ont façonné la Confrérie, tandis que Desmond, prisonnier de l’Animus, tente de réunir ses propres mémoires et de sortir de son coma. Les trois parcours se rejoignent autour de la transmission du savoir et de l’avenir des Assassins. Le joueur explore Constantinople et la Cappadoce, infiltre des lieux contrôlés par les Templiers, recrute des Assassins et personnalise ses bombes pour adapter ses approches.",
+        "play_time": "12|21|35",
+        "minimum_requirements": "Windows XP SP3 ou Vista SP2 ; Core 2 Duo E4400 2,0 GHz ou Athlon 64 X2 4000+ 2,1 GHz ; 1,5 GB RAM (XP) ou 2 GB (Vista/7) ; carte graphique 256 MB, Shader Model 4.0+ (GeForce 8600 GTS ou Radeon HD 2600 XT) ; DirectX June 2010 ; carte son DirectX 9 ; clavier/souris, manette facultative ; Internet haut débit pour l’activation initiale, permanent historiquement pour le multijoueur",
+        "recommended_requirements": "Windows XP SP3 ou Vista SP2 ; Core 2 Duo E6700 2,6 GHz ou Athlon 64 X2 6000+ 3,0 GHz ; 2 GB RAM (XP/Vista/7) ; carte graphique 512 MB, Shader Model 5.0+ ; DirectX June 2010 ; carte son 5.1 ; clavier/souris ou joystick, manette Xbox 360 recommandée ; Internet haut débit historiquement requis pour le multijoueur",
+        "item_type": "game",
+        "coverUrl": "assets/covers/hd/assassins-creed-revelations.webp",
+        "ogImageUrl": "assets/covers/og/assassins-creed-revelations.jpg",
+        "coverFallbackUrl": "assets/covers/assassins-creed-revelations.webp",
+        "coverProvider": "Steam",
+        "officialUrl": "https://store.steampowered.com/app/201870/Assassins_Creed_Revelations/",
+        "officialLabel": "Boutique Steam",
+        "edition": {
+            "offered": "Standard Edition",
+            "reference": "Standard Edition",
+            "included": [
+                "Jeu de base et campagne solo avec Ezio, Altaïr et Desmond",
+                "Mode multijoueur d’origine ; services en ligne Ubisoft arrêtés le 25 janvier 2024"
+            ],
+            "differences": "Les trois DLC listés séparément ne sont pas annoncés comme inclus dans cette édition standard."
+        },
+        "platform": {
+            "name": "PC Windows",
+            "pcCompatible": true
+        },
+        "age": 18,
+        "serie": "Assassin's Creed",
+        "heros": "Ezio Auditore, Altaïr Ibn-La'Ahad, Desmond Miles",
+        "content": "PEGI 18 : violence, langage grossier",
+        "highlights": [
+            "Le chapitre qui conclut l’histoire d’Ezio Auditore et fait le lien avec Altaïr",
+            "Constantinople et la Cappadoce à explorer, avec parkour et infiltration",
+            "Lame crochet, fabrication de bombes et missions de défense de repaires",
+            "48 succès Steam ; le multijoueur et les fonctions en ligne ne sont plus disponibles depuis le 25 janvier 2024"
+        ],
+        "addons": [
+            "The Ancestors Character Pack : quatre personnages pour le multijoueur",
+            "Mediterranean Traveler Map Pack : six cartes multijoueur",
+            "The Lost Archive : extension solo centrée sur les souvenirs de Sujet 16"
+        ],
+        "tailleGo": 12,
+        "manettes": [
+            "Manette Xbox 360"
+        ],
+        "langues_interface": "Anglais, danois, néerlandais, français, allemand, italien, norvégien, polonais, portugais (Portugal), espagnol (Espagne), suédois, russe, coréen, chinois simplifié et chinois traditionnel (15 langues ; interface et sous-titres)",
+        "langues_voix": ""
+    },
+    {
         "id": 32,
         "slug": "grand-theft-auto-san-andreas",
         "title": "Grand Theft Auto: San Andreas",

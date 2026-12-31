@@ -7,6 +7,10 @@ const gameVideos = {
         "trailer": "4rWU9PB-3Ns",
         "gameplay": "pNT2j_isyBc"
     },
+    "assassins-creed-revelations": {
+        "trailer": "ZtmpPRyBgAs",
+        "gameplay": "k96A_MRFyUw"
+    },
     "call-of-duty-black-ops-ii": {
         "trailer": "x3tedlWs1XY",
         "gameplay": "bjROV3rebfE"
